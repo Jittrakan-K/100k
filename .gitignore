@@ -1,0 +1,6 @@
+.firebase/
+.env
+.env.*
+*.zip
+.DS_Store
+Thumbs.db
