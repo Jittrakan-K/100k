@@ -18,7 +18,7 @@
     { id: "code", label: "โค้ดเอง / แกะโค้ด (60 นาที)", xp: 15 },
     { id: "shadow", label: "Shadowing อังกฤษออกเสียง (15 นาที)", xp: 15 },
     { id: "voice", label: "พูดคุยกับ AI Voice (15 นาที)", xp: 15 },
-    { id: "log", label: "จดสิ่งที่เข้าใจวันนี้ (5 นาที)", xp: 10 }
+    { id: "log", label: "สรุปสิ่งที่เรียนจากความจำ ไม่เปิดดู (5 นาที)", xp: 10 }
   ];
 
   const MONTHS = [
@@ -481,6 +481,27 @@
     setTimeout(() => el.remove(), 2800);
   }
 
+  // A small 2D reward: "+15" floats up from what you just ticked, with a few squares flying out.
+  function pop(target, text, big) {
+    if (!target || reduceMotion.matches) return;
+    const r = target.getBoundingClientRect();
+    const fx = document.createElement("div");
+    fx.className = "pop" + (big ? " pop-big" : "");
+    fx.style.left = `${r.left + r.width / 2}px`;
+    fx.style.top = `${r.top + r.height / 2}px`;
+    fx.setAttribute("aria-hidden", "true");
+    const n = big ? 10 : 6;
+    let html = `<span class="pop-text">${esc(text)}</span>`;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const d = big ? 56 : 32;
+      html += `<i style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d)}px"></i>`;
+    }
+    fx.innerHTML = html;
+    document.body.appendChild(fx);
+    setTimeout(() => fx.remove(), 900);
+  }
+
   // ---------- Calculations ----------
   const weekDone = (w) => w.tasks.filter((t) => state.completedTasks[t.id]).length;
   const isWeekDone = (w) => weekDone(w) === w.tasks.length;
@@ -566,6 +587,7 @@
     $("xp-bar-fill").style.transform = `scaleX(${Math.min(1, pct)})`;
 
     $("stat-streak").textContent = m.streak;
+    $("streak-card").classList.toggle("lit", m.streak > 0);
     $("overall-pct").textContent = `เสร็จแล้ว ${m.overallPct}% ของแผน`;
     $("stat-done").textContent = m.doneCount;
     $("stat-bosses").textContent = `บอส ${m.bossDone}/6, ${m.overallPct}% ของแผน`;
@@ -688,7 +710,10 @@
       <div class="prompt">
         <div class="prompt-head">
           <h3>Prompt สำหรับ AI Tutor</h3>
-          <button type="button" class="btn copy-prompt-btn">คัดลอก Prompt</button>
+          <div class="prompt-actions">
+            <button type="button" class="btn copy-prompt-btn">คัดลอก Prompt สอน</button>
+            <button type="button" class="btn copy-quiz-btn">ให้ AI ทดสอบฉัน</button>
+          </div>
         </div>
         <p class="prompt-text">${esc(w.prompt)}</p>
       </div>
@@ -716,6 +741,10 @@
       b.addEventListener("click", () => selectWeek(selectedWeek + Number(b.dataset.step)));
     });
     panel.querySelector(".copy-prompt-btn").addEventListener("click", () => copyText(w.prompt));
+    // Retrieval practice: being asked beats re-reading.
+    panel.querySelector(".copy-quiz-btn").addEventListener("click", () =>
+      copyText(`ฉันกำลังเรียนหัวข้อ "${w.title}" ช่วยทดสอบความเข้าใจฉันด้วยคำถาม 5 ข้อ ถามทีละข้อ ให้ฉันตอบเองก่อนเสมอ แล้วค่อยบอกว่าถูกหรือผิด อธิบายสั้นๆ จุดที่ฉันยังพลาด ข้อท้ายๆ ให้เป็นโจทย์เขียนโค้ดสั้นๆ หรือสถานการณ์จริงในงาน`)
+    );
     const note = panel.querySelector(".note-input");
     note.value = state.weekNotes[w.week] || "";
     note.addEventListener("input", () => {
@@ -742,8 +771,13 @@
     renderHUD();
     renderPath();
     renderWeek();
+    renderRoadmap();
     const again = $(`chk-${t.id}`);
     if (again) again.focus({ preventScroll: true });
+    if (checked) {
+      pop(again, `+${t.xp} XP`);
+      if (!wasDone && isWeekDone(w)) pop($("week-title"), w.boss ? "ปราบบอสแล้ว!" : "สัปดาห์นี้ครบ!", true);
+    }
   }
 
   function copyText(text) {
@@ -775,6 +809,10 @@
     const todayKey = getTodayKey();
     const log = state.dailyLogs[todayKey] || {};
     $("today-date-label").textContent = thaiDate(todayKey);
+    const n = habitsDone(log);
+    $("today-count").textContent = `${n}/${DAILY_HABITS.length}`;
+    $("today-bar").style.transform = `scaleX(${n / DAILY_HABITS.length})`;
+    box.closest(".today").classList.toggle("all-done", n === DAILY_HABITS.length);
     box.innerHTML = "";
     DAILY_HABITS.forEach((h) => {
       const done = Boolean(log[h.id]);
@@ -802,6 +840,9 @@
     const again = document.querySelector(`[data-habit="${id}"]`);
     if (again) again.focus();
     if (state.dailyLogs[key] && state.dailyLogs[key][id]) {
+      const h = DAILY_HABITS.find((x) => x.id === id);
+      const all = habitsDone(state.dailyLogs[key]) === DAILY_HABITS.length;
+      pop(again && again.querySelector(".box"), all ? "ครบวันนี้!" : `+${h.xp} XP`, all);
       if (habitsDone(state.dailyLogs[key]) === DAILY_HABITS.length) {
         showToast("ครบภารกิจประจำวันแล้ว");
         playTone("boss");
@@ -852,12 +893,61 @@
     return n >= 1 && n <= 24 ? n : null;
   }
 
+
+  // ---------- Roadmap (6 months on one rail) ----------
+  const AVATAR_SVG = `<svg class="avatar" viewBox="0 0 12 16" aria-hidden="true"><rect x="3" y="0" width="6" height="6" rx="1"/><rect x="2" y="7" width="8" height="5" rx="1"/><rect x="3" y="12" width="2" height="4"/><rect x="7" y="12" width="2" height="4"/></svg>`;
+
+  function renderRoadmap() {
+    const list = $("roadmap-list");
+    if (!list) return;
+    const cur = currentWeek();
+    const curMonth = cur ? ALL_WEEKS.find((w) => w.week === cur).month : 7;
+    list.innerHTML = "";
+    MONTHS.forEach((mo) => {
+      const total = mo.weeks.reduce((a, w) => a + w.tasks.length, 0);
+      const done = mo.weeks.reduce((a, w) => a + weekDone(w), 0);
+      const st = mo.month < curMonth ? "done" : mo.month === curMonth ? "now" : "next";
+      const li = document.createElement("li");
+      li.className = `rm-month rm-${st}`;
+      li.innerHTML = `
+        <span class="rm-node" aria-hidden="true">${st === "now" ? AVATAR_SVG : ""}</span>
+        <div class="rm-body">
+          <p class="label">เดือน ${mo.month} · ${done}/${total} ภารกิจ${st === "now" ? " · คุณอยู่ตรงนี้" : ""}</p>
+          <h3>${esc(mo.title.replace(/^เดือนที่ \d+:\s*/, ""))}</h3>
+          <p class="goal">${esc(mo.goal)}</p>
+          <ul class="rm-weeks"></ul>
+        </div>`;
+      const ul = li.querySelector(".rm-weeks");
+      mo.weeks.forEach((w) => {
+        const d = weekDone(w);
+        const item = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "rm-week" + (d === w.tasks.length ? " done" : "") + (w.week === cur ? " now" : "");
+        b.innerHTML = `<span class="rm-wk">${w.week}</span><span class="rm-title">${esc(w.title.replace(/^(FINAL )?BOSS เดือนที่ \d+:\s*/, ""))}</span>${w.boss ? '<span class="rm-boss">บอส</span>' : ""}<span class="measured">${d}/${w.tasks.length}</span>`;
+        b.setAttribute("aria-label", `เปิดสัปดาห์ที่ ${w.week} ${w.title}, ${d}/${w.tasks.length} ภารกิจ`);
+        b.addEventListener("click", () => {
+          selectWeek(w.week);
+          $("week-panel").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+        });
+        item.appendChild(b);
+        ul.appendChild(item);
+      });
+      list.appendChild(li);
+    });
+    const goal = document.createElement("li");
+    goal.className = "rm-month rm-goal" + (curMonth > 6 ? " rm-done" : "");
+    goal.innerHTML = `<span class="rm-node" aria-hidden="true"></span><div class="rm-body"><p class="label">ปลายทาง</p><h3>งาน Remote Full-Stack / AI Engineer</h3></div>`;
+    list.appendChild(goal);
+  }
+
   function renderAll() {
     renderHUD();
     renderPath();
     renderWeek();
     renderDailyHabits();
     renderHeatmap();
+    renderRoadmap();
   }
 
   // Returns true (and redraws) if the date rolled over since the last draw.

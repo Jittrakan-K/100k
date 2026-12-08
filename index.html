@@ -26,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="tokens.css?v=20261208f" />
-  <link rel="stylesheet" href="base.css?v=20261208f" />
-  <link rel="stylesheet" href="styles.css?v=20261208f" />
+  <link rel="stylesheet" href="tokens.css?v=20261208g" />
+  <link rel="stylesheet" href="base.css?v=20261208g" />
+  <link rel="stylesheet" href="styles.css?v=20261208g" />
 </head>
 <body>
   <a class="skip" href="#week-panel">ข้ามไปที่ภารกิจสัปดาห์นี้</a>
@@ -36,6 +36,10 @@
   <header class="bar">
     <div class="container bar-inner">
       <a class="wordmark" href="#" aria-label="100K หน้าแรก">100K<span class="wordmark-sub">แผน 24 สัปดาห์</span></a>
+      <nav class="bar-nav" aria-label="หลัก">
+        <a class="btn btn-quiet" href="#roadmap">Roadmap</a>
+        <a class="btn btn-quiet" href="#helpers">ตัวช่วยเรียน</a>
+      </nav>
       <details id="data-menu" class="menu">
         <summary class="btn btn-quiet">ตั้งค่า</summary>
         <div class="menu-panel">
@@ -69,9 +73,11 @@
         <p class="stat-value"><span id="stat-done">0</span><span class="unit">/74</span></p>
         <p id="stat-bosses" class="stat-sub">บอส 0/6</p>
       </div>
-      <div class="card stat">
+      <div id="streak-card" class="card stat streak">
         <p class="label">ทำต่อเนื่อง</p>
-        <p class="stat-value"><span id="stat-streak">0</span><span class="unit">วัน</span></p>
+        <p class="stat-value">
+          <svg class="flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c.6 2.6 4 4.3 4 8a4 4 0 0 1-8 0c0-1.8.9-3 2-3.8-.1 1.4.5 2.3 1.3 2.6C7 5.8 7.2 3.2 8 1z"/></svg><span id="stat-streak">0</span><span class="unit">วัน</span>
+        </p>
       </div>
     </section>
 
@@ -102,14 +108,25 @@
         </section>
 
         <section id="week-panel" class="card week" aria-labelledby="week-title"></section>
+
+        <section id="roadmap" class="card roadmap" aria-labelledby="roadmap-title">
+          <div class="card-head">
+            <div>
+              <h2 id="roadmap-title">Roadmap 6 เดือน</h2>
+              <p class="muted small">กดสัปดาห์ไหนก็ได้เพื่อเปิดภารกิจของสัปดาห์นั้น</p>
+            </div>
+          </div>
+          <ol id="roadmap-list" class="roadmap-list"></ol>
+        </section>
       </div>
 
       <aside class="col-side">
         <section class="card today" aria-labelledby="today-title">
           <div class="card-head">
-            <h2 id="today-title">วันนี้</h2>
+            <h2 id="today-title">วันนี้ <span id="today-count" class="today-count">0/4</span></h2>
             <p class="muted small"><span id="today-date-label"></span></p>
           </div>
+          <div class="track today-track"><div id="today-bar" class="fill"></div></div>
           <div id="daily-habits-grid" class="habits"></div>
         </section>
 
@@ -144,17 +161,30 @@
       </aside>
     </div>
 
-    <details class="card resources">
-      <summary><h2 id="res-title">แหล่งเรียนฟรี</h2></summary>
-      <ul class="res-list" aria-labelledby="res-title">
-        <li><a href="https://www.theodinproject.com" target="_blank" rel="noopener">The Odin Project</a><span>เรียน Web, JS และ React แบบลงมือทำจริง เป็นภาษาอังกฤษ</span></li>
-        <li><a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp</a><span>แบบฝึกหัด HTML, CSS และ JS แบบโต้ตอบทีละขั้น เหมาะกับมือใหม่</span></li>
-        <li><a href="https://react.dev/learn" target="_blank" rel="noopener">React Docs</a><span>คู่มือ React ทางการ อ่านง่าย มีสนามลองเขียนโค้ดในหน้าเว็บ</span></li>
-        <li><a href="https://www.totaltypescript.com/tutorials/beginners-typescript" target="_blank" rel="noopener">Total TypeScript</a><span>ฝึก TypeScript จากโจทย์จริง สั้นและกระชับ</span></li>
-        <li><a href="https://sqlbolt.com" target="_blank" rel="noopener">SQLBolt</a><span>เรียนคำสั่ง SQL ผ่านแบบฝึกหัดโต้ตอบ จบพื้นฐานได้ในไม่กี่ชั่วโมง</span></li>
-        <li><a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Gemini API Docs</a><span>สร้างฟีเจอร์ AI, Structured Output และ RAG สำหรับเดือนที่ 5</span></li>
+    <section id="helpers" class="card helpers" aria-labelledby="helpers-title">
+      <h2 id="helpers-title">ตัวช่วยให้เก่งไว</h2>
+      <ol class="methods">
+        <li><strong>ลงมือก่อน ค่อยดูเฉลย</strong><span>เขียนเองให้ติดก่อน ติดเกิน 20 นาทีค่อยถาม AI ให้ใบ้ทีละขั้น ไม่ขอโค้ดทั้งก้อน</span></li>
+        <li><strong>ทดสอบตัวเองทุกวัน</strong><span>กด "ให้ AI ทดสอบฉัน" ในการ์ดสัปดาห์ และสรุปจากความจำก่อนนอน การดึงความรู้ออกมาเองช่วยให้จำได้นานกว่าการอ่านซ้ำ</span></li>
+        <li><strong>ทบทวนแบบเว้นระยะ</strong><span>ต้นสัปดาห์ทวนโจทย์ของ 1 และ 3 สัปดาห์ก่อนสั้นๆ หรือทำ flashcard คำสั่งที่ลืมบ่อยใน Anki</span></li>
+        <li><strong>ส่งงานจริงทุกสัปดาห์</strong><span>push ขึ้น GitHub ทุกสัปดาห์ แปะลิงก์ในบันทึก แล้วขอ feedback จาก mentor หรือ community</span></li>
+      </ol>
+      <h3 class="sub-title">เครื่องมือฟรีที่คัดมาแล้ว</h3>
+      <ul class="res-list">
+        <li><a href="https://exercism.org/tracks/javascript" target="_blank" rel="noopener">Exercism</a><span>โจทย์ JavaScript และ TypeScript ฟรี มีตรวจโค้ดอัตโนมัติและขอ mentor ได้ ใช้เดือน 2 ถึง 3</span></li>
+        <li><a href="https://www.frontendmentor.io/challenges" target="_blank" rel="noopener">Frontend Mentor</a><span>โจทย์ทำเว็บจากดีไซน์จริง ทำเสร็จเอาไปใส่ Portfolio ได้ ใช้เดือน 1 ถึง 3</span></li>
+        <li><a href="https://roadmap.sh/frontend-beginner" target="_blank" rel="noopener">roadmap.sh</a><span>แผนที่สกิลสาย Frontend, Backend และ AI เอาไว้เช็กว่าขาดเรื่องไหน</span></li>
+        <li><a href="https://www.theodinproject.com" target="_blank" rel="noopener">The Odin Project</a><span>หลักสูตร Web, JS และ React แบบลงมือทำจริง</span></li>
+        <li><a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp</a><span>แบบฝึกหัด HTML, CSS และ JS ทีละขั้น เหมาะกับช่วงเริ่ม</span></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN</a><span>คู่มืออ้างอิงเว็บที่แม่นที่สุด ติดอะไรเปิดที่นี่ก่อน</span></li>
+        <li><a href="https://react.dev/learn" target="_blank" rel="noopener">React Docs</a><span>คู่มือ React ทางการ มีสนามลองโค้ดในหน้าเว็บ</span></li>
+        <li><a href="https://www.totaltypescript.com/tutorials/beginners-typescript" target="_blank" rel="noopener">Total TypeScript</a><span>ฝึก TypeScript จากโจทย์สั้นๆ</span></li>
+        <li><a href="https://sqlbolt.com" target="_blank" rel="noopener">SQLBolt</a><span>เรียนคำสั่ง SQL ผ่านแบบฝึกหัดโต้ตอบ</span></li>
+        <li><a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Gemini API Docs</a><span>สร้างฟีเจอร์ AI, Structured Output และ RAG ในเดือน 5</span></li>
+        <li><a href="https://youglish.com" target="_blank" rel="noopener">YouGlish</a><span>พิมพ์คำหรือประโยค แล้วฟังคนจริงพูดจากคลิป YouTube ใช้ฝึก Shadowing</span></li>
+        <li><a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a><span>Flashcard ที่เลือกวันทบทวนให้เอง ใช้จำคำสั่ง ศัพท์ และคำตอบสัมภาษณ์</span></li>
       </ul>
-    </details>
+    </section>
   </main>
 
   <footer class="foot container">
@@ -164,6 +194,6 @@
   <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
 
   <noscript><p class="container">หน้านี้ต้องเปิด JavaScript เพื่อเก็บความคืบหน้า</p></noscript>
-  <script src="app.js?v=20261208f"></script>
+  <script src="app.js?v=20261208g"></script>
 </body>
 </html>
