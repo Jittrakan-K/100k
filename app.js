@@ -483,15 +483,16 @@
 
   // A small 2D reward: "+15" floats up from what you just ticked, with a few squares flying out.
   function pop(target, text, big) {
-    if (!target || reduceMotion.matches) return;
+    if (!target) return;
+    const calm = reduceMotion.matches; // reduce motion: the label fades in place, nothing flies
     const r = target.getBoundingClientRect();
     const fx = document.createElement("div");
-    fx.className = "pop" + (big ? " pop-big" : "");
+    fx.className = "pop" + (big ? " pop-big" : "") + (calm ? " pop-calm" : "");
     fx.style.left = `${r.left + r.width / 2}px`;
     fx.style.top = `${r.top + r.height / 2}px`;
     fx.setAttribute("aria-hidden", "true");
-    const n = big ? 10 : 6;
-    let html = `<span class="pop-text">${esc(text)}</span>`;
+    const n = calm ? 0 : big ? 10 : 6;
+    let html = `<span class="pop-text keep-motion">${esc(text)}</span>`;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2;
       const d = big ? 56 : 32;
@@ -499,7 +500,7 @@
     }
     fx.innerHTML = html;
     document.body.appendChild(fx);
-    setTimeout(() => fx.remove(), 900);
+    setTimeout(() => fx.remove(), calm ? 1200 : 900);
   }
 
   // ---------- Calculations ----------
