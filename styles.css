@@ -208,6 +208,9 @@ main { padding-block: var(--space-xl) var(--space-2xl); }
 .tutor-log { display: flex; flex-direction: column; gap: var(--space-xs); max-height: 420px; overflow-y: auto; margin-top: var(--space-md); padding-right: var(--space-2xs); }
 .tutor-log[hidden] { display: none; }
 .msg { max-width: 85%; padding: var(--space-sm) var(--space-md); border: var(--line) solid var(--color-rule); border-radius: 14px; font-size: var(--text-sm); line-height: 1.6; overflow-wrap: anywhere; }
+.msg code { padding: 1px 5px; border-radius: 4px; background: var(--color-surface-2); font-size: 0.85em; }
+.msg pre { margin: var(--space-xs) 0; padding: var(--space-sm); border-radius: 8px; background: #141414; color: #f4f4f5; overflow-x: auto; font-size: var(--text-xs); line-height: 1.5; }
+.msg pre code { padding: 0; background: none; font-size: inherit; }
 .msg-me { align-self: flex-end; background: var(--color-sky); color: #141414; border-bottom-right-radius: 4px; }
 .msg-ai { align-self: flex-start; background: var(--color-surface); border-bottom-left-radius: 4px; }
 .tutor-form { display: flex; gap: var(--space-xs); align-items: flex-end; margin-top: var(--space-md); }

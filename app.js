@@ -1607,10 +1607,18 @@
   };
   function drawLog(panel, entry) {
     const log = panel.querySelector(".tutor-log");
-    log.innerHTML = entry.log.map((m) => `<div class="msg msg-${m.who}">${esc(m.text).replace(/\n/g, "<br>")}</div>`).join("");
+    log.innerHTML = entry.log.map((m) => `<div class="msg msg-${m.who}">${m.who === "ai" ? md(m.text) : esc(m.text).replace(/\n/g, "<br>")}</div>`).join("");
     log.hidden = !entry.log.length;
     log.scrollTop = log.scrollHeight;
   }
+  // Just enough markdown for tutor replies: code blocks, `code`, **bold**, line breaks. Escapes first, so no HTML gets through.
+  function md(text) {
+    return esc(text)
+      .split(/```[a-zA-Z]*\n?/)
+      .map((part, i) => (i % 2 ? `<pre><code>${part.replace(/\n$/, "")}</code></pre>` : part.replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>")))
+      .join("");
+  }
+  console.assert(md("**a** `b`\n```js\nx<1\n```") === "<strong>a</strong> <code>b</code><br><pre><code>x&lt;1</code></pre>", "md()");
   let tutorBusy = false;
   function askTutor(w, text) {
     const panel = $("week-panel");
