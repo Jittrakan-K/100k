@@ -4,21 +4,21 @@
   const STORAGE_KEY = "roadmap_100k_quest_v1";
 
   const RANKS = [
-    { level: 1, minXp: 0, title: "CAD Apprentice (20K)", icon: "📐" },
-    { level: 2, minXp: 250, title: "HTML & CSS Forger", icon: "🎨" },
-    { level: 3, minXp: 600, title: "JS Mechanic", icon: "⚙️" },
-    { level: 4, minXp: 1050, title: "React Builder", icon: "⚛️" },
-    { level: 5, minXp: 1550, title: "SQL & API Architect", icon: "🗄️" },
-    { level: 6, minXp: 2100, title: "AI Systems Crafter", icon: "🤖" },
-    { level: 7, minXp: 2650, title: "Remote Ready (50K+)", icon: "🌍" },
-    { level: 8, minXp: 3200, title: "100K Challenger", icon: "👑" }
+    { level: 1, minXp: 0, title: "CAD Apprentice (20K)" },
+    { level: 2, minXp: 250, title: "HTML & CSS Forger" },
+    { level: 3, minXp: 600, title: "JS Mechanic" },
+    { level: 4, minXp: 1050, title: "React Builder" },
+    { level: 5, minXp: 1550, title: "SQL & API Architect" },
+    { level: 6, minXp: 2100, title: "AI Systems Crafter" },
+    { level: 7, minXp: 2650, title: "Remote Ready (50K+)" },
+    { level: 8, minXp: 3200, title: "100K Challenger" }
   ];
 
   const DAILY_HABITS = [
-    { id: "code", label: "💻 โค้ดเอง / แกะโค้ด (60 นาที)", xp: 15 },
-    { id: "shadow", label: "🎧 Shadowing อังกฤษออกเสียง (15 นาที)", xp: 15 },
-    { id: "voice", label: "🗣️ พูดคุยกับ AI Voice (15 นาที)", xp: 15 },
-    { id: "log", label: "📝 จดสิ่งที่เข้าใจวันนี้ (5 นาที)", xp: 10 }
+    { id: "code", label: "โค้ดเอง / แกะโค้ด (60 นาที)", xp: 15 },
+    { id: "shadow", label: "Shadowing อังกฤษออกเสียง (15 นาที)", xp: 15 },
+    { id: "voice", label: "พูดคุยกับ AI Voice (15 นาที)", xp: 15 },
+    { id: "log", label: "จดสิ่งที่เข้าใจวันนี้ (5 นาที)", xp: 10 }
   ];
 
   const MONTHS = [
@@ -68,8 +68,8 @@
           boss: true,
           prompt: "ฉันพร้อมทำ Boss Project เดือนที่ 1 คือเว็บ Personal Portfolio + Engineering Reference Page ขึ้น GitHub Pages ช่วยรีวิวโครงสร้างไฟล์และตรวจโค้ดแบบ Senior Mentor ให้หน่อย",
           tasks: [
-            { id: "w4_1", cat: "boss", skill: "js", xp: 100, text: "🏆 สร้างเว็บ Personal Portfolio + Engineering Reference Page ออนไลน์บน GitHub Pages" },
-            { id: "w4_2", cat: "english", skill: "en", xp: 60, text: "🏆 อัดคลิปสั้น 1 นาที แนะนำตัวเองเป็นภาษาอังกฤษ (ชื่อ, เครื่องกล, งานปัจจุบัน, เป้าหมาย)" },
+            { id: "w4_1", cat: "boss", skill: "js", xp: 100, text: "สร้างเว็บ Personal Portfolio + Engineering Reference Page ออนไลน์บน GitHub Pages" },
+            { id: "w4_2", cat: "english", skill: "en", xp: 60, text: "อัดคลิปสั้น 1 นาที แนะนำตัวเองเป็นภาษาอังกฤษ (ชื่อ, เครื่องกล, งานปัจจุบัน, เป้าหมาย)" },
             { id: "w4_3", cat: "handson", skill: "js", xp: 25, text: "ทบทวนสิ่งที่ติดขัดในเดือนที่ 1 และจดสรุปในช่องบันทึกสัปดาห์นี้" }
           ]
         }
@@ -119,9 +119,9 @@
           boss: true,
           prompt: "ฉันจะทำ Boss Project เดือนที่ 2 คือ Mini Inspection Check Sheet ด้วย Vanilla JS (กรอกค่า, เช็ก Pass/Fail ตาม Spec, เก็บประวัติ, Export CSV) ช่วยวางสเปกแล้วให้ฉันลงมือเขียนเองทีละโมดูล",
           tasks: [
-            { id: "w8_1", cat: "boss", skill: "js", xp: 110, text: "🏆 สร้างเว็บ Mini Inspection Check Sheet (เช็ก Spec Pass/Fail + เก็บประวัติ + Export CSV)" },
+            { id: "w8_1", cat: "boss", skill: "js", xp: 110, text: "สร้างเว็บ Mini Inspection Check Sheet (เช็ก Spec Pass/Fail + เก็บประวัติ + Export CSV)" },
             { id: "w8_2", cat: "coding", skill: "js", xp: 40, text: "ไล่อ่านโค้ดทุกบรรทัดในโปรเจคตัวเองจนอธิบายได้ครบทุกฟังก์ชัน" },
-            { id: "w8_3", cat: "english", skill: "en", xp: 60, text: "🏆 อัดคลิป Demo 1.5 นาที อธิบาย Mini Check Sheet เป็นภาษาอังกฤษ" }
+            { id: "w8_3", cat: "english", skill: "en", xp: 60, text: "อัดคลิป Demo 1.5 นาที อธิบาย Mini Check Sheet เป็นภาษาอังกฤษ" }
           ]
         }
       ]
@@ -170,9 +170,9 @@
           boss: true,
           prompt: "ฉันจะสร้างระบบ Job Request / Check Sheet เวอร์ชัน React + TypeScript + Tailwind แบบแยก Component สะอาด ช่วยออกแบบโครงสร้างโฟลเดอร์และตรวจ Code Quality ให้หน่อย",
           tasks: [
-            { id: "w12_1", cat: "boss", skill: "react", xp: 120, text: "🏆 สร้างระบบโรงงานเวอร์ชัน React + TypeScript + Tailwind โครงสร้างสะอาดแยก Component ชัด" },
+            { id: "w12_1", cat: "boss", skill: "react", xp: 120, text: "สร้างระบบโรงงานเวอร์ชัน React + TypeScript + Tailwind โครงสร้างสะอาดแยก Component ชัด" },
             { id: "w12_2", cat: "handson", skill: "react", xp: 50, text: "ปิด AI แล้วเพิ่มฟีเจอร์ใหม่ 1 อย่างด้วยมือตัวเอง (เช่น ตัวกรองสถานะ + ช่องค้นหา)" },
-            { id: "w12_3", cat: "english", skill: "en", xp: 60, text: "🏆 พูดสรุปโครงสร้างโปรเจค React + TypeScript เป็นภาษาอังกฤษ 2 นาที" }
+            { id: "w12_3", cat: "english", skill: "en", xp: 60, text: "พูดสรุปโครงสร้างโปรเจค React + TypeScript เป็นภาษาอังกฤษ 2 นาที" }
           ]
         }
       ]
@@ -221,9 +221,9 @@
           boss: true,
           prompt: "ช่วยทำ Security & Architecture Review ให้ Full-Stack App ของฉัน (React+TS+Supabase/API) ตรวจว่ามีช่องโหว่ API Key หรือสิทธิ์ RLS ตรงไหนบ้าง",
           tasks: [
-            { id: "w16_1", cat: "boss", skill: "react", xp: 130, text: "🏆 อัปเกรดระบบโรงงานเชื่อม PostgreSQL มี Login แยกสิทธิ์ บันทึก/แก้/ลบข้อมูลจริง" },
+            { id: "w16_1", cat: "boss", skill: "react", xp: 130, text: "อัปเกรดระบบโรงงานเชื่อม PostgreSQL มี Login แยกสิทธิ์ บันทึก/แก้/ลบข้อมูลจริง" },
             { id: "w16_2", cat: "coding", skill: "react", xp: 40, text: "ตรวจ Security: ไม่มี secret key หลุดฝั่ง Frontend และ RLS/Rules แน่นหนา" },
-            { id: "w16_3", cat: "english", skill: "en", xp: 60, text: "🏆 อัดคลิปอธิบาย Architecture (Frontend ↔ API ↔ DB) เป็นภาษาอังกฤษ 2 นาที" }
+            { id: "w16_3", cat: "english", skill: "en", xp: 60, text: "อัดคลิปอธิบาย Architecture (Frontend ↔ API ↔ DB) เป็นภาษาอังกฤษ 2 นาที" }
           ]
         }
       ]
@@ -272,9 +272,9 @@
           boss: true,
           prompt: "ช่วยตรวจ Flagship Project ของฉันให้พร้อมโชว์สมัครงาน (Architecture, README อังกฤษ, Impact Metrics, Live Demo Checklist)",
           tasks: [
-            { id: "w20_1", cat: "boss", skill: "ai", xp: 150, text: "🏆 รวมทุกอย่างเป็น Flagship Project: TS + React + SQL + Auth + AI + Test + Live URL" },
+            { id: "w20_1", cat: "boss", skill: "ai", xp: 150, text: "รวมทุกอย่างเป็น Flagship Project: TS + React + SQL + Auth + AI + Test + Live URL" },
             { id: "w20_2", cat: "handson", skill: "ai", xp: 45, text: "สรุป Impact Metrics (ลดเวลาทำงาน/ลดข้อผิดพลาดได้กี่ %) ใส่หน้าเว็บและ README" },
-            { id: "w20_3", cat: "english", skill: "en", xp: 65, text: "🏆 เขียน README ภาษาอังกฤษระดับมืออาชีพ (Problem, Architecture, Tech Stack, Demo)" }
+            { id: "w20_3", cat: "english", skill: "en", xp: 65, text: "เขียน README ภาษาอังกฤษระดับมืออาชีพ (Problem, Architecture, Tech Stack, Demo)" }
           ]
         }
       ]
@@ -323,60 +323,97 @@
           boss: true,
           prompt: "ช่วยวางแผนกลยุทธ์การสมัครงาน Remote 20-30 บริษัท (วิธีคัดบริษัท, จดหมายแนะนำตัวสั้นๆ, วิธีติดตามผล และวิธีปรับปรุงหลังการสัมภาษณ์แต่ละรอบ)",
           tasks: [
-            { id: "w24_1", cat: "boss", skill: "ai", xp: 150, text: "🏆 คัดรายชื่อ 20–30 บริษัท Tech Remote (ไทย/เชียงใหม่/ต่างชาติ) และเริ่มส่งใบสมัครจริง" },
+            { id: "w24_1", cat: "boss", skill: "ai", xp: 150, text: "คัดรายชื่อ 20–30 บริษัท Tech Remote (ไทย/เชียงใหม่/ต่างชาติ) และเริ่มส่งใบสมัครจริง" },
             { id: "w24_2", cat: "handson", skill: "ai", xp: 50, text: "สร้างตารางติดตามใบสมัครและจดทุกคำถามสัมภาษณ์เพื่ออัปเกรดตัวเองทุกสัปดาห์" },
-            { id: "w24_3", cat: "english", skill: "en", xp: 70, text: "🏆 ประเมินผลครบ 6 เดือน ฉลองความก้าวหน้า และตั้งเป้าเฟสถัดไปสู่ 100K+" }
+            { id: "w24_3", cat: "english", skill: "en", xp: 70, text: "ประเมินผลครบ 6 เดือน ฉลองความก้าวหน้า และตั้งเป้าเฟสถัดไปสู่ 100K+" }
           ]
         }
       ]
     }
   ];
 
-  // State management
-  function getTodayKey() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+
+  const ALL_WEEKS = MONTHS.flatMap((m) => m.weeks.map((w) => ({ ...w, month: m.month, monthGoal: m.goal })));
+  const ALL_TASKS = ALL_WEEKS.flatMap((w) => w.tasks);
+  const CATEGORY = { coding: "Coding", handson: "Hands-on", english: "English", boss: "Boss" };
+  const FOCUS_XP = 15;
+  const DAY_MS = 86400000;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- Dates (local time) ----------
+  function dateKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
+  function getTodayKey() {
+    return dateKey(new Date());
+  }
+  function parseKey(k) {
+    const [y, m, d] = k.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function daysBetween(fromKey, toKey) {
+    return Math.round((parseKey(toKey) - parseKey(fromKey)) / DAY_MS);
+  }
+  function thaiDate(k) {
+    return parseKey(k).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  // ---------- State ----------
+  const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 
   function defaultState() {
     return {
       completedTasks: {},
       weekNotes: {},
-      collapsedWeeks: {},
       dailyLogs: {}, // { 'YYYY-MM-DD': { code: true, shadow: true, ... } }
+      focusLog: {}, // { 'YYYY-MM-DD': minutes }
       bonusXp: 0,
-      theme: "dark",
+      startDate: "",
+      lastBackup: "",
+      theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
       sound: true
     };
   }
 
+  // Accepts anything (old saves, hand-edited backups) and returns a well-formed state.
+  function normalize(raw) {
+    const s = defaultState();
+    if (!isObj(raw)) return s;
+    ["completedTasks", "weekNotes", "dailyLogs", "focusLog"].forEach((k) => {
+      if (isObj(raw[k])) s[k] = raw[k];
+    });
+    if (Number.isFinite(raw.bonusXp)) s.bonusXp = raw.bonusXp;
+    if (typeof raw.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.startDate)) s.startDate = raw.startDate;
+    if (typeof raw.lastBackup === "string") s.lastBackup = raw.lastBackup;
+    if (raw.theme === "light" || raw.theme === "dark") s.theme = raw.theme;
+    if (typeof raw.sound === "boolean") s.sound = raw.sound;
+    return s;
+  }
+
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      return Object.assign(defaultState(), JSON.parse(raw));
+      return normalize(JSON.parse(localStorage.getItem(STORAGE_KEY)));
     } catch (e) {
       return defaultState();
     }
   }
 
   let state = loadState();
-  let activeMonth = "all";
-  let activeFilter = "all";
+  let selectedWeek = 1;
   let lastRankLevel = 1;
+  let renderedDay = getTodayKey();
 
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      // ignore storage quota errors
+      showToast("บันทึกไม่ได้ พื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม");
     }
   }
 
-  // Audio feedback via Web Audio API
+  // ---------- Sound ----------
   let audioCtx = null;
   function playTone(type) {
     if (!state.sound) return;
@@ -385,36 +422,32 @@
       if (!AudioContext) return;
       if (!audioCtx) audioCtx = new AudioContext();
       if (audioCtx.state === "suspended") audioCtx.resume();
-
       const now = audioCtx.currentTime;
-      const notes = type === "boss"
-        ? [523.25, 659.25, 783.99, 1046.5]
-        : type === "timer"
-          ? [659.25, 783.99, 1046.5]
-          : [587.33, 880];
-
-      notes.forEach((freq, idx) => {
+      const notes = type === "boss" ? [523.25, 659.25, 783.99, 1046.5] : type === "timer" ? [659.25, 783.99, 1046.5] : [587.33, 880];
+      notes.forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = type === "boss" ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-        gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.08 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.28);
+        const t = now + i * 0.08;
+        osc.type = "square"; // 8-bit voice, to match the pixel map
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.04, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.08);
-        osc.stop(now + idx * 0.08 + 0.3);
+        osc.start(t);
+        osc.stop(t + 0.25);
       });
     } catch (e) {
-      // ignore audio errors
+      // audio is optional
     }
   }
 
-  // Confetti Engine
-  const canvas = document.getElementById("confetti-canvas");
+  // ---------- Pixel confetti ----------
+  const canvas = $("confetti-canvas");
   const ctx = canvas ? canvas.getContext("2d") : null;
-  let confettiPieces = [];
+  const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  let pieces = [];
   let confettiAnim = null;
 
   function resizeCanvas() {
@@ -426,514 +459,566 @@
   resizeCanvas();
 
   function launchConfetti(count) {
-    if (!canvas || !ctx) return;
-    const colors = ["#38bdf8", "#a855f7", "#10b981", "#fbbf24", "#f43f5e", "#ffffff"];
-    for (let i = 0; i < (count || 80); i++) {
-      confettiPieces.push({
+    if (!ctx || reduceMotion.matches) return;
+    const cs = getComputedStyle(document.documentElement);
+    const colors = ["--color-accent", "--color-accent-2", "--color-ink"].map((v) => cs.getPropertyValue(v).trim());
+    for (let i = 0; i < count; i++) {
+      pieces.push({
         x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 120,
-        w: 6 + Math.random() * 6,
-        h: 4 + Math.random() * 5,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vx: (Math.random() - 0.5) * 4,
-        vy: 2.5 + Math.random() * 4.5,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.2,
-        life: 160 + Math.random() * 60
+        y: -10 - Math.random() * 120,
+        s: 4 + Math.floor(Math.random() * 3) * 2,
+        color: colors[i % colors.length],
+        vx: (Math.random() - 0.5) * 3,
+        vy: 2 + Math.random() * 3,
+        life: 150 + Math.random() * 60
       });
     }
     if (!confettiAnim) animateConfetti();
   }
 
   function animateConfetti() {
-    if (!ctx || !canvas) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    confettiPieces = confettiPieces.filter((p) => p.life > 0 && p.y < canvas.height + 30);
-    confettiPieces.forEach((p) => {
+    pieces = pieces.filter((p) => p.life > 0 && p.y < canvas.height + 20);
+    pieces.forEach((p) => {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.05;
-      p.rot += p.vrot;
+      p.vy += 0.06;
       p.life -= 1;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.color;
       ctx.globalAlpha = Math.min(1, p.life / 40);
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
     });
-    if (confettiPieces.length > 0) {
-      confettiAnim = requestAnimationFrame(animateConfetti);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      confettiAnim = null;
-    }
+    ctx.globalAlpha = 1;
+    confettiAnim = pieces.length ? requestAnimationFrame(animateConfetti) : null;
   }
 
-  // Toast
-  function showToast(message, isBoss) {
-    const container = document.getElementById("toast-container");
-    if (!container) return;
+  // ---------- Toast ----------
+  function showToast(message) {
+    const box = $("toast-container");
+    if (!box) return;
     const el = document.createElement("div");
-    el.className = "toast" + (isBoss ? " boss" : "");
+    el.className = "toast";
     el.textContent = message;
-    container.appendChild(el);
-    setTimeout(() => {
-      el.remove();
-    }, 2800);
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 2800);
   }
 
-  // Calculations
-  function getAllTasks() {
-    const list = [];
-    MONTHS.forEach((m) => {
-      m.weeks.forEach((w) => {
-        w.tasks.forEach((t) => list.push({ ...t, month: m.month, week: w.week, bossWeek: w.boss }));
-      });
-    });
-    return list;
+  // ---------- Calculations ----------
+  const weekDone = (w) => w.tasks.filter((t) => state.completedTasks[t.id]).length;
+  const isWeekDone = (w) => weekDone(w) === w.tasks.length;
+  const habitsDone = (log) => DAILY_HABITS.filter((h) => log && log[h.id]).length;
+
+  // First week with something left; null once all 24 are done.
+  function currentWeek() {
+    const w = ALL_WEEKS.find((x) => !isWeekDone(x));
+    return w ? w.week : null;
+  }
+
+  // The week the calendar says you should be on, from the plan's start date.
+  function scheduledWeek() {
+    if (!state.startDate) return null;
+    const days = daysBetween(state.startDate, getTodayKey());
+    if (days < 0) return 0;
+    return Math.min(24, Math.floor(days / 7) + 1);
   }
 
   function calculateStreak() {
-    const dates = Object.keys(state.dailyLogs).filter((dateKey) => {
-      const log = state.dailyLogs[dateKey];
-      return log && Object.values(log).some(Boolean);
-    }).sort();
-
-    if (dates.length === 0) return 0;
-
-    let streak = 0;
+    const active = new Set(Object.keys(state.dailyLogs).filter((k) => habitsDone(state.dailyLogs[k]) > 0));
     const cursor = new Date();
-    const todayKey = getTodayKey();
-    const hasToday = dates.includes(todayKey);
-    if (!hasToday) {
+    if (!active.has(dateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+    let streak = 0;
+    while (active.has(dateKey(cursor))) {
+      streak += 1;
       cursor.setDate(cursor.getDate() - 1);
-    }
-
-    while (true) {
-      const y = cursor.getFullYear();
-      const m = String(cursor.getMonth() + 1).padStart(2, "0");
-      const d = String(cursor.getDate()).padStart(2, "0");
-      const key = `${y}-${m}-${d}`;
-      if (dates.includes(key)) {
-        streak += 1;
-        cursor.setDate(cursor.getDate() - 1);
-      } else {
-        break;
-      }
     }
     return streak;
   }
 
   function computeMetrics() {
-    const allTasks = getAllTasks();
+    const skills = { js: { done: 0, total: 0 }, react: { done: 0, total: 0 }, ai: { done: 0, total: 0 }, en: { done: 0, total: 0 } };
     let taskXp = 0;
     let doneCount = 0;
-    let bossDone = 0;
-
-    const skills = {
-      js: { done: 0, total: 0 },
-      react: { done: 0, total: 0 },
-      ai: { done: 0, total: 0 },
-      en: { done: 0, total: 0 }
-    };
-
-    allTasks.forEach((t) => {
-      if (skills[t.skill]) skills[t.skill].total += 1;
+    ALL_TASKS.forEach((t) => {
+      skills[t.skill].total += 1;
       if (state.completedTasks[t.id]) {
         taskXp += t.xp;
         doneCount += 1;
-        if (skills[t.skill]) skills[t.skill].done += 1;
+        skills[t.skill].done += 1;
       }
     });
-
-    MONTHS.forEach((m) => {
-      const bossWeek = m.weeks.find((w) => w.boss);
-      if (bossWeek && bossWeek.tasks.every((t) => state.completedTasks[t.id])) {
-        bossDone += 1;
-      }
-    });
-
     let dailyXp = 0;
-    Object.values(state.dailyLogs).forEach((dayLog) => {
+    Object.values(state.dailyLogs).forEach((log) => {
       DAILY_HABITS.forEach((h) => {
-        if (dayLog && dayLog[h.id]) dailyXp += h.xp;
+        if (log && log[h.id]) dailyXp += h.xp;
       });
     });
-
     const totalXp = taskXp + dailyXp + (state.bonusXp || 0);
-    let rank = RANKS[0];
-    let nextRank = RANKS[1];
-    for (let i = 0; i < RANKS.length; i++) {
-      if (totalXp >= RANKS[i].minXp) {
-        rank = RANKS[i];
-        nextRank = RANKS[i + 1] || null;
-      }
-    }
-
-    const overallPct = allTasks.length ? Math.round((doneCount / allTasks.length) * 100) : 0;
-
+    let i = 0;
+    while (i + 1 < RANKS.length && totalXp >= RANKS[i + 1].minXp) i += 1;
     return {
       totalXp,
       doneCount,
-      totalTasks: allTasks.length,
-      overallPct,
-      bossDone,
+      overallPct: Math.round((doneCount / ALL_TASKS.length) * 100),
+      bossDone: ALL_WEEKS.filter((w) => w.boss && isWeekDone(w)).length,
       streak: calculateStreak(),
-      rank,
-      nextRank,
+      rank: RANKS[i],
+      nextRank: RANKS[i + 1] || null,
       skills
     };
   }
 
-  // Rendering
+  // ---------- Rendering ----------
+  function setFigure(id, value, unit) {
+    const el = $(id);
+    el.textContent = value;
+    if (unit) {
+      const u = document.createElement("span");
+      u.className = "unit";
+      u.textContent = unit;
+      el.appendChild(u);
+    }
+  }
+
   function renderHUD() {
     const m = computeMetrics();
-
     if (m.rank.level > lastRankLevel) {
-      showToast(`🎉 LEVEL UP! Lv.${m.rank.level} ${m.rank.icon} ${m.rank.title}`, true);
+      showToast(`เลื่อนระดับ! Lv.${m.rank.level} ${m.rank.title}`);
       launchConfetti(110);
       playTone("boss");
     }
     lastRankLevel = m.rank.level;
 
-    document.getElementById("rank-badge").textContent = `Lv.${m.rank.level} ${m.rank.icon} ${m.rank.title}`;
-
+    $("rank-badge").textContent = `Lv.${m.rank.level} ${m.rank.title}`;
+    let pct = 1;
     if (m.nextRank) {
-      const span = m.nextRank.minXp - m.rank.minXp;
-      const into = m.totalXp - m.rank.minXp;
-      const pct = Math.min(100, Math.round((into / span) * 100));
-      document.getElementById("xp-text").textContent = `${m.totalXp} / ${m.nextRank.minXp} XP (อีก ${m.nextRank.minXp - m.totalXp} XP)`;
-      document.getElementById("xp-bar-fill").style.width = `${pct}%`;
+      pct = (m.totalXp - m.rank.minXp) / (m.nextRank.minXp - m.rank.minXp);
+      $("xp-text").textContent = `${m.totalXp} / ${m.nextRank.minXp} XP, อีก ${m.nextRank.minXp - m.totalXp} XP ถึง Lv.${m.nextRank.level}`;
     } else {
-      document.getElementById("xp-text").textContent = `${m.totalXp} XP — MAX RANK! 👑`;
-      document.getElementById("xp-bar-fill").style.width = "100%";
+      $("xp-text").textContent = `${m.totalXp} XP, ระดับสูงสุดแล้ว`;
     }
+    $("xp-bar-fill").style.transform = `scaleX(${Math.min(1, pct)})`;
 
-    document.getElementById("stat-xp").textContent = m.totalXp;
-    document.getElementById("stat-quests").textContent = `${m.doneCount}/${m.totalTasks}`;
-    document.getElementById("stat-bosses").textContent = `${m.bossDone}/6`;
-    document.getElementById("stat-streak").textContent = `${m.streak} วัน`;
-    document.getElementById("overall-pct").textContent = `${m.overallPct}% ของแผน 6 เดือน`;
+    setFigure("stat-xp", m.totalXp, "XP");
+    setFigure("stat-quests", m.doneCount, `/${ALL_TASKS.length}`);
+    setFigure("stat-bosses", m.bossDone, "/6");
+    setFigure("stat-streak", m.streak, "วัน");
+    $("overall-pct").textContent = `เสร็จแล้ว ${m.overallPct}% ของแผน`;
 
-    // Salary milestones visual
-    const ms1 = document.getElementById("ms-1");
-    const ms2 = document.getElementById("ms-2");
-    const ms3 = document.getElementById("ms-3");
-    const ms4 = document.getElementById("ms-4");
-    [ms1, ms2, ms3, ms4].forEach((el) => el && el.classList.remove("active", "current"));
-    if (ms1) ms1.classList.add("active");
-    if (m.overallPct >= 100) {
-      if (ms2) ms2.classList.add("active");
-      if (ms3) ms3.classList.add("current");
-    } else if (m.overallPct >= 50) {
-      if (ms2) ms2.classList.add("current");
-    } else {
-      if (ms1) ms1.classList.add("current");
-    }
-
-    // Skill bars
     ["js", "react", "ai", "en"].forEach((key) => {
       const s = m.skills[key];
-      const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
-      const bar = document.getElementById(`skill-bar-${key}`);
-      const lbl = document.getElementById(`skill-pct-${key}`);
-      if (bar) bar.style.width = `${pct}%`;
-      if (lbl) lbl.textContent = `${pct}% (${s.done}/${s.total})`;
+      $(`skill-bar-${key}`).style.transform = `scaleX(${s.total ? s.done / s.total : 0})`;
+      $(`skill-pct-${key}`).textContent = `${s.done}/${s.total}`;
     });
+
+    renderSchedule();
+    renderBackupNote();
   }
 
-  function renderDailyHabits() {
-    const container = document.getElementById("daily-habits-grid");
-    const todayKey = getTodayKey();
-    const todayLog = state.dailyLogs[todayKey] || {};
-    document.getElementById("today-date-label").textContent = `วันนี้ (${todayKey})`;
+  function renderSchedule() {
+    const el = $("schedule-text");
+    const sched = scheduledWeek();
+    const cur = currentWeek();
+    if (sched === null) {
+      el.textContent = "ใส่วันเริ่มแผน แล้วจะรู้ว่าเร็วหรือช้ากว่าแผนกี่สัปดาห์";
+    } else if (sched === 0) {
+      el.textContent = `แผนจะเริ่ม ${thaiDate(state.startDate)}`;
+    } else if (cur === null) {
+      el.textContent = "ครบทั้ง 24 สัปดาห์แล้ว";
+    } else if (cur < sched) {
+      el.textContent = `ตามปฏิทินควรอยู่สัปดาห์ที่ ${sched}, ช้ากว่าแผน ${sched - cur} สัปดาห์`;
+    } else if (cur > sched) {
+      el.textContent = `ตามปฏิทินอยู่สัปดาห์ที่ ${sched}, เร็วกว่าแผน ${cur - sched} สัปดาห์`;
+    } else {
+      el.textContent = `ตรงตามแผน สัปดาห์ที่ ${sched}`;
+    }
+    el.dataset.state = sched && cur && cur < sched ? "behind" : "";
+  }
 
-    container.innerHTML = "";
-    DAILY_HABITS.forEach((h) => {
-      const done = Boolean(todayLog[h.id]);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "habit-btn" + (done ? " done" : "");
-      btn.innerHTML = `
-        <span class="habit-check">${done ? "✓" : ""}</span>
-        <span>${h.label}</span>
-        <span class="habit-xp">+${h.xp}</span>
-      `;
-      btn.addEventListener("click", () => {
-        if (!state.dailyLogs[todayKey]) state.dailyLogs[todayKey] = {};
-        const nextVal = !state.dailyLogs[todayKey][h.id];
-        state.dailyLogs[todayKey][h.id] = nextVal;
-        saveState();
-        renderDailyHabits();
-        renderHUD();
-        if (nextVal) {
-          playTone("check");
-          const allDoneToday = DAILY_HABITS.every((item) => state.dailyLogs[todayKey][item.id]);
-          if (allDoneToday) {
-            showToast("🔥 ครบภารกิจประจำวัน 100%! สุดยอดมาก!", true);
-            launchConfetti(60);
-            playTone("boss");
-          } else {
-            showToast(`+${h.xp} XP! เก็บวินัยวันนี้สำเร็จ`);
-          }
-        }
+  function renderBackupNote() {
+    const el = $("backup-note");
+    const hasProgress = Object.keys(state.completedTasks).length > 0 || Object.keys(state.dailyLogs).length > 0;
+    if (!state.lastBackup) {
+      el.textContent = hasProgress ? "ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น และยังไม่เคยดาวน์โหลด Backup" : "ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น";
+      el.dataset.state = hasProgress ? "stale" : "";
+      return;
+    }
+    const days = daysBetween(state.lastBackup, getTodayKey());
+    el.textContent = `Backup ล่าสุด ${thaiDate(state.lastBackup)}${days > 0 ? ` (${days} วันก่อน)` : ""}`;
+    el.dataset.state = days >= 7 ? "stale" : "";
+  }
+
+  // 7 x 7 pixel walker and flag, drawn on a grid so they stay crisp at any size.
+  const px = (cells, cls) => cells.map(([x, y, w, h]) => `<rect class="${cls}" x="${x}" y="${y}" width="${w || 1}" height="${h || 1}"/>`).join("");
+  const SPRITE_SVG = `<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">${px([[2, 0, 3, 2], [2, 4, 1, 2], [4, 4, 1, 2], [1, 6, 2, 1], [4, 6, 2, 1]], "px-ink")}${px([[1, 2, 5, 2], [0, 3, 1, 1], [6, 3, 1, 1]], "px-acc")}</svg>`;
+  const FLAG_SVG = `<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">${px([[2, 0, 1, 7]], "px-pole")}${px([[3, 0, 3, 3]], "px-flag")}</svg>`;
+
+  const sprite = document.createElement("div");
+  sprite.className = "sprite";
+  sprite.innerHTML = SPRITE_SVG;
+  let spriteWeek = null;
+
+  function renderPath() {
+    const path = $("path");
+    const cur = currentWeek();
+    const sched = scheduledWeek();
+    path.innerHTML = "";
+    MONTHS.forEach((mo) => {
+      const group = document.createElement("div");
+      group.className = "month";
+      const row = document.createElement("div");
+      row.className = "month-weeks";
+      let monthDone = 0;
+      let monthTotal = 0;
+      mo.weeks.forEach((w) => {
+        const done = weekDone(w);
+        monthDone += done;
+        monthTotal += w.tasks.length;
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        const slot = document.createElement("div");
+        slot.className = "slot";
+        if (w.week === cur) slot.appendChild(sprite);
+        else if (w.boss) slot.innerHTML = FLAG_SVG;
+        if (w.boss && done === w.tasks.length) slot.classList.add("won");
+
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "tile" + (done === w.tasks.length ? " done" : "") + (w.boss ? " boss" : "");
+        tile.dataset.week = w.week;
+        tile.style.setProperty("--p", done / w.tasks.length);
+        tile.setAttribute("aria-pressed", String(w.week === selectedWeek));
+        const notes = [`${done}/${w.tasks.length} ภารกิจ`];
+        if (w.week === cur) notes.push("สัปดาห์ปัจจุบัน");
+        if (w.week === sched) notes.push("ตามปฏิทิน");
+        tile.setAttribute("aria-label", `สัปดาห์ที่ ${w.week} ${w.title}, ${notes.join(", ")}`);
+        tile.title = `สัปดาห์ที่ ${w.week}: ${w.title}`;
+        const num = document.createElement("span");
+        num.className = "tile-num";
+        num.textContent = w.week;
+        tile.appendChild(num);
+
+        const mark = document.createElement("span");
+        mark.className = "sched" + (w.week === sched ? " on" : "");
+        mark.setAttribute("aria-hidden", "true");
+        cell.append(slot, tile, mark);
+        row.appendChild(cell);
       });
-      container.appendChild(btn);
+      const label = document.createElement("p");
+      label.className = "month-label";
+      label.innerHTML = `เดือน ${mo.month} <span class="measure">${Math.round((monthDone / monthTotal) * 100)}%</span>`;
+      group.append(row, label);
+      path.appendChild(group);
+    });
+    if (spriteWeek !== null && spriteWeek !== cur) replay(sprite, "land");
+    spriteWeek = cur;
+  }
+
+  function replay(el, cls) {
+    el.classList.remove("land", "hop");
+    void el.offsetWidth; // restart the keyframe
+    el.classList.add(cls);
+  }
+
+  function renderWeek() {
+    const w = ALL_WEEKS.find((x) => x.week === selectedWeek);
+    const done = weekDone(w);
+    const panel = $("week-panel");
+    panel.innerHTML = `
+      <div class="week-top">
+        <p class="label">สัปดาห์ที่ ${w.week} จาก 24, เดือนที่ ${w.month}${w.boss ? ", สัปดาห์บอส" : ""}</p>
+        <div class="week-nav">
+          <button type="button" class="btn" data-step="-1"${w.week === 1 ? " disabled" : ""}>สัปดาห์ก่อน</button>
+          <button type="button" class="btn" data-step="1"${w.week === 24 ? " disabled" : ""}>สัปดาห์ถัดไป</button>
+        </div>
+      </div>
+      <h2 id="week-title" tabindex="-1">${esc(w.title)}</h2>
+      <p class="goal">เป้าหมายเดือนนี้: ${esc(w.monthGoal)}</p>
+      <p class="week-count"><span class="measure">${done}/${w.tasks.length}</span> ภารกิจเสร็จแล้ว</p>
+      <ul class="tasks"></ul>
+      <div class="prompt">
+        <div class="prompt-head">
+          <h3>Prompt สำหรับ AI Tutor</h3>
+          <button type="button" class="btn copy-prompt-btn">คัดลอก Prompt</button>
+        </div>
+        <p class="prompt-text">${esc(w.prompt)}</p>
+      </div>
+      <label class="note">
+        <span class="label">บันทึกของสัปดาห์นี้</span>
+        <textarea class="note-input" rows="3" placeholder="สิ่งที่ได้เรียนรู้ หรือลิงก์ GitHub repo ของสัปดาห์นี้"></textarea>
+      </label>`;
+
+    const ul = panel.querySelector(".tasks");
+    w.tasks.forEach((t) => {
+      const isDone = Boolean(state.completedTasks[t.id]);
+      const li = document.createElement("li");
+      li.className = "task" + (isDone ? " done" : "");
+      li.innerHTML = `
+        <input type="checkbox" id="chk-${t.id}"${isDone ? " checked" : ""} />
+        <label for="chk-${t.id}">
+          <span class="task-text">${esc(t.text)}</span>
+          <span class="task-meta">${CATEGORY[t.cat]} <span class="measure">+${t.xp} XP</span></span>
+        </label>`;
+      li.querySelector("input").addEventListener("change", (e) => toggleTask(w, t, e.target.checked));
+      ul.appendChild(li);
+    });
+
+    panel.querySelectorAll("[data-step]").forEach((b) => {
+      b.addEventListener("click", () => selectWeek(selectedWeek + Number(b.dataset.step)));
+    });
+    panel.querySelector(".copy-prompt-btn").addEventListener("click", () => copyText(w.prompt));
+    const note = panel.querySelector(".note-input");
+    note.value = state.weekNotes[w.week] || "";
+    note.addEventListener("input", () => {
+      if (note.value) state.weekNotes[w.week] = note.value;
+      else delete state.weekNotes[w.week];
+      saveState();
     });
   }
 
-  function getCategoryBadge(cat) {
-    if (cat === "coding") return '<span class="cat-badge cat-coding">💻 Coding</span>';
-    if (cat === "handson") return '<span class="cat-badge cat-handson">🛠️ Hands-on</span>';
-    if (cat === "english") return '<span class="cat-badge cat-english">🗣️ English</span>';
-    return '<span class="cat-badge cat-boss">🏆 Boss</span>';
+  function toggleTask(w, t, checked) {
+    const wasDone = isWeekDone(w);
+    if (checked) state.completedTasks[t.id] = true;
+    else delete state.completedTasks[t.id];
+    saveState();
+
+    if (checked) {
+      if (!wasDone && isWeekDone(w)) {
+        playTone("boss");
+        launchConfetti(w.boss ? 120 : 60);
+        showToast(w.boss ? `ปราบบอสเดือนที่ ${w.month} สำเร็จ` : `เคลียร์สัปดาห์ที่ ${w.week} ครบแล้ว`);
+      } else {
+        playTone("check");
+        showToast(`+${t.xp} XP`);
+      }
+    }
+    renderHUD();
+    renderPath();
+    renderWeek();
+    if (checked) replay(sprite, "hop");
+    const again = $(`chk-${t.id}`);
+    if (again) again.focus({ preventScroll: true });
   }
 
-  function renderRoadmap() {
-    const container = document.getElementById("roadmap-container");
-    container.innerHTML = "";
-
-    let visibleWeeksCount = 0;
-
-    MONTHS.forEach((monthObj) => {
-      if (activeMonth !== "all" && Number(activeMonth) !== monthObj.month) return;
-
-      const monthTasks = monthObj.weeks.flatMap((w) => w.tasks);
-      const monthDone = monthTasks.filter((t) => state.completedTasks[t.id]).length;
-      const monthPct = Math.round((monthDone / monthTasks.length) * 100);
-
-      const weeksHtmlNodes = [];
-
-      monthObj.weeks.forEach((w) => {
-        const filteredTasks = w.tasks.filter((t) => {
-          if (activeFilter === "all") return true;
-          if (activeFilter === "todo") return !state.completedTasks[t.id];
-          return t.cat === activeFilter;
-        });
-
-        if (filteredTasks.length === 0) return;
-        visibleWeeksCount += 1;
-
-        const weekDoneCount = w.tasks.filter((t) => state.completedTasks[t.id]).length;
-        const weekPct = Math.round((weekDoneCount / w.tasks.length) * 100);
-        const isWeekComplete = weekDoneCount === w.tasks.length;
-        const isCollapsed = Boolean(state.collapsedWeeks[w.week]);
-
-        const card = document.createElement("article");
-        card.id = `week-card-${w.week}`;
-        card.className = "week-card"
-          + (w.boss ? " boss-week" : "")
-          + (isWeekComplete ? " completed" : "")
-          + (isCollapsed ? " collapsed" : "");
-
-        const head = document.createElement("div");
-        head.className = "week-head";
-        head.innerHTML = `
-          <div>
-            <div class="week-tag-row">
-              <span class="week-num">${w.boss ? "🏆 " : ""}WEEK ${w.week}</span>
-              <span class="week-status-pill">${isWeekComplete ? "✓ เคลียร์แล้ว" : `${weekDoneCount}/${w.tasks.length} ภารกิจ`}</span>
-            </div>
-            <h3 class="week-title">${w.title}</h3>
-          </div>
-          <span class="week-chevron">▼</span>
-        `;
-        head.addEventListener("click", () => {
-          state.collapsedWeeks[w.week] = !state.collapsedWeeks[w.week];
-          saveState();
-          card.classList.toggle("collapsed");
-        });
-
-        const miniBar = document.createElement("div");
-        miniBar.className = "week-mini-bar";
-        miniBar.innerHTML = `<div class="week-mini-fill" style="width:${weekPct}%"></div>`;
-
-        const body = document.createElement("div");
-        body.className = "week-body";
-
-        const ul = document.createElement("ul");
-        ul.className = "task-list";
-
-        filteredTasks.forEach((t) => {
-          const isDone = Boolean(state.completedTasks[t.id]);
-          const li = document.createElement("li");
-          li.className = "task-item" + (isDone ? " done" : "");
-
-          const checkbox = document.createElement("input");
-          checkbox.type = "checkbox";
-          checkbox.checked = isDone;
-          checkbox.id = `chk-${t.id}`;
-
-          const content = document.createElement("div");
-          content.className = "task-content";
-          content.innerHTML = `
-            <div class="task-meta">
-              ${getCategoryBadge(t.cat)}
-              <span class="xp-tag">+${t.xp} XP</span>
-            </div>
-            <div class="task-text">${t.text}</div>
-          `;
-
-          const toggleTask = () => {
-            const wasWeekDone = w.tasks.every((item) => state.completedTasks[item.id]);
-            const nextState = !state.completedTasks[t.id];
-            if (nextState) {
-              state.completedTasks[t.id] = true;
-            } else {
-              delete state.completedTasks[t.id];
-            }
-            saveState();
-
-            const nowWeekDone = w.tasks.every((item) => state.completedTasks[item.id]);
-            if (nextState) {
-              if (!wasWeekDone && nowWeekDone) {
-                playTone("boss");
-                launchConfetti(w.boss ? 120 : 65);
-                showToast(
-                  w.boss
-                    ? `🏆 ปราบบอสเดือนที่ ${monthObj.month} สำเร็จ! (+${t.xp} XP)`
-                    : `🎉 เคลียร์สัปดาห์ที่ ${w.week} ครบ 100%!`,
-                  w.boss
-                );
-              } else {
-                playTone("check");
-                showToast(`+${t.xp} XP! ไปต่อได้เลย`);
-              }
-            }
-
-            renderHUD();
-            renderRoadmap();
-          };
-
-          checkbox.addEventListener("click", (e) => {
-            e.stopPropagation();
-            toggleTask();
-          });
-          li.addEventListener("click", () => toggleTask());
-
-          li.appendChild(checkbox);
-          li.appendChild(content);
-          ul.appendChild(li);
-        });
-
-        const footer = document.createElement("div");
-        footer.className = "week-footer";
-
-        const tutorBox = document.createElement("div");
-        tutorBox.className = "tutor-box";
-        tutorBox.innerHTML = `
-          <div class="tutor-top">
-            <span class="tutor-label">🤖 AI Tutor Prompt สัปดาห์นี้</span>
-            <button type="button" class="copy-prompt-btn">📋 คัดลอก Prompt</button>
-          </div>
-          <p class="tutor-text">${w.prompt}</p>
-        `;
-        const copyBtn = tutorBox.querySelector(".copy-prompt-btn");
-        copyBtn.addEventListener("click", () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(w.prompt).then(() => {
-              showToast("📋 คัดลอก Prompt แล้ว เอาไปวางใน AI ได้เลย!");
-            }).catch(() => {
-              fallbackCopy(w.prompt);
-            });
-          } else {
-            fallbackCopy(w.prompt);
-          }
-        });
-
-        const note = document.createElement("textarea");
-        note.className = "note-input";
-        note.placeholder = "📝 บันทึกสิ่งที่ได้เรียนรู้ / ลิงก์ GitHub Repo ของสัปดาห์นี้...";
-        note.value = state.weekNotes[w.week] || "";
-        note.addEventListener("input", () => {
-          state.weekNotes[w.week] = note.value;
-          saveState();
-        });
-
-        footer.appendChild(tutorBox);
-        footer.appendChild(note);
-        body.appendChild(ul);
-        body.appendChild(footer);
-
-        card.appendChild(head);
-        card.appendChild(miniBar);
-        card.appendChild(body);
-        weeksHtmlNodes.push(card);
-      });
-
-      if (weeksHtmlNodes.length === 0) return;
-
-      const section = document.createElement("section");
-      section.className = "month-group";
-      section.innerHTML = `
-        <div class="month-header">
-          <div>
-            <h2>${monthObj.title}</h2>
-            <p>🎯 เป้าหมาย: ${monthObj.goal}</p>
-          </div>
-          <span class="month-badge">${monthPct}% (${monthDone}/${monthTasks.length})</span>
-        </div>
-      `;
-      const grid = document.createElement("div");
-      grid.className = "weeks-grid";
-      weeksHtmlNodes.forEach((n) => grid.appendChild(n));
-      section.appendChild(grid);
-      container.appendChild(section);
-    });
-
-    if (visibleWeeksCount === 0) {
-      container.innerHTML = `
-        <div class="empty-state">
-          🎉 ไม่มีภารกิจค้างในตัวกรองนี้แล้ว! ลองเปลี่ยนตัวกรองเพื่อดูภารกิจทั้งหมดครับ
-        </div>
-      `;
+  function copyText(text) {
+    const ok = () => showToast("คัดลอก Prompt แล้ว วางในแชต AI ได้เลย");
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, () => fallbackCopy(text, ok));
+    } else {
+      fallbackCopy(text, ok);
     }
   }
 
-  function fallbackCopy(text) {
+  function fallbackCopy(text, ok) {
     const ta = document.createElement("textarea");
     ta.value = text;
+    ta.className = "visually-hidden";
     document.body.appendChild(ta);
     ta.select();
     try {
-      document.execCommand("copy");
-      showToast("📋 คัดลอก Prompt แล้ว เอาไปวางใน AI ได้เลย!");
+      if (!document.execCommand("copy")) throw new Error("copy refused");
+      ok();
     } catch (e) {
-      showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาก๊อปข้อความด้านบน");
+      showToast("คัดลอกอัตโนมัติไม่ได้ เลือกข้อความแล้วกดคัดลอกเองนะครับ");
     }
     ta.remove();
   }
 
-  // Focus Timer (Pomodoro)
+  function renderDailyHabits() {
+    const box = $("daily-habits-grid");
+    const todayKey = getTodayKey();
+    const log = state.dailyLogs[todayKey] || {};
+    $("today-date-label").textContent = thaiDate(todayKey);
+    box.innerHTML = "";
+    DAILY_HABITS.forEach((h) => {
+      const done = Boolean(log[h.id]);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.habit = h.id;
+      btn.className = "habit" + (done ? " done" : "");
+      btn.setAttribute("aria-pressed", String(done));
+      btn.innerHTML = `<span class="box" aria-hidden="true"></span><span class="habit-label">${esc(h.label)}</span><span class="measure">+${h.xp}</span>`;
+      box.appendChild(btn);
+    });
+  }
+
+  function toggleHabit(id) {
+    if (checkDayChange()) return; // the page was opened yesterday: redraw for today first
+    const key = getTodayKey();
+    const log = state.dailyLogs[key] || (state.dailyLogs[key] = {});
+    log[id] = !log[id];
+    if (!log[id]) delete log[id];
+    if (!Object.keys(log).length) delete state.dailyLogs[key];
+    saveState();
+    renderDailyHabits();
+    renderHeatmap();
+    renderHUD();
+    const again = document.querySelector(`[data-habit="${id}"]`);
+    if (again) again.focus();
+    if (state.dailyLogs[key] && state.dailyLogs[key][id]) {
+      if (habitsDone(state.dailyLogs[key]) === DAILY_HABITS.length) {
+        showToast("ครบภารกิจประจำวันแล้ว");
+        launchConfetti(50);
+        playTone("boss");
+      } else {
+        playTone("check");
+        showToast(`+${DAILY_HABITS.find((h) => h.id === id).xp} XP`);
+      }
+    }
+  }
+
+  // 12 weeks of daily habits, Monday rows on top, today last.
+  function renderHeatmap() {
+    const el = $("heatmap");
+    const todayKey = getTodayKey();
+    const today = parseKey(todayKey);
+    const start = new Date(today);
+    start.setDate(today.getDate() - ((today.getDay() + 6) % 7) - 77);
+    let active = 0;
+    let focusMins = 0;
+    el.innerHTML = "";
+    for (let i = 0; i < 84; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      const k = dateKey(d);
+      const n = habitsDone(state.dailyLogs[k]);
+      const mins = state.focusLog[k] || 0;
+      const c = document.createElement("span");
+      c.className = "day" + (k === todayKey ? " today" : "") + (d > today ? " future" : "");
+      c.dataset.level = n;
+      c.title = `${thaiDate(k)}: ${n}/${DAILY_HABITS.length} ภารกิจ${mins ? `, โฟกัส ${mins} นาที` : ""}`;
+      el.appendChild(c);
+      if (n && d <= today) active += 1;
+      if (d <= today) focusMins += mins;
+    }
+    el.setAttribute("aria-label", `12 สัปดาห์ล่าสุด ทำภารกิจประจำวัน ${active} วัน`);
+    $("heatmap-caption").textContent = `${active} วันที่ลงมือทำ, โฟกัสรวม ${focusMins} นาที`;
+  }
+
+  function selectWeek(n) {
+    selectedWeek = Math.min(24, Math.max(1, n));
+    history.replaceState(null, "", `#week-${selectedWeek}`);
+    renderPath();
+    renderWeek();
+  }
+
+  function weekFromHash() {
+    const m = /^#week-(\d+)$/.exec(location.hash);
+    const n = m ? Number(m[1]) : 0;
+    return n >= 1 && n <= 24 ? n : null;
+  }
+
+  function renderAll() {
+    renderHUD();
+    renderPath();
+    renderWeek();
+    renderDailyHabits();
+    renderHeatmap();
+  }
+
+  // Returns true (and redraws) if the date rolled over since the last draw.
+  function checkDayChange() {
+    const k = getTodayKey();
+    if (k === renderedDay) return false;
+    renderedDay = k;
+    renderAll();
+    return true;
+  }
+
+  // ---------- Focus timer ----------
+  // Counts down to a fixed end time (saved to localStorage), so a throttled
+  // background tab, a locked phone or a reload doesn't make it drift or vanish.
+  const TIMER_KEY = "roadmap_100k_timer_v1";
   let timerDuration = 25 * 60;
   let timerRemaining = timerDuration;
+  let timerEndAt = 0;
   let timerInterval = null;
   let timerModeLabel = "โค้ด 25 นาที";
+  let timerIsFocus = true;
 
   function formatTime(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
   }
 
   function updateTimerUI() {
-    document.getElementById("timer-display").textContent = formatTime(timerRemaining);
-    if (timerInterval) {
-      document.title = `⏱ ${formatTime(timerRemaining)} | Quest to 100K`;
-    } else {
-      document.title = "Quest to 100K | แผน 6 เดือน Remote Tech & AI";
+    $("timer-display").textContent = formatTime(timerRemaining);
+    $("timer-bar").style.transform = `scaleX(${1 - timerRemaining / timerDuration})`;
+    document.title = timerInterval ? `${formatTime(timerRemaining)} ${timerModeLabel} | 100K` : DEFAULT_TITLE;
+    const mins = state.focusLog[getTodayKey()] || 0;
+    $("focus-today").textContent = mins ? `วันนี้โฟกัสไปแล้ว ${mins} นาที` : "รอบโฟกัสที่จบครบได้ +15 XP (รอบพักไม่นับ)";
+  }
+
+  function saveTimer() {
+    try {
+      if (timerEndAt) {
+        localStorage.setItem(TIMER_KEY, JSON.stringify({ endAt: timerEndAt, duration: timerDuration, label: timerModeLabel, focus: timerIsFocus }));
+      } else {
+        localStorage.removeItem(TIMER_KEY);
+      }
+    } catch (e) {
+      // the timer still runs for this visit
     }
   }
 
   function stopTimer() {
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    }
-    document.getElementById("timer-start-btn").textContent = "▶ เริ่มโฟกัส";
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerEndAt = 0;
+    saveTimer();
+    $("timer-start-btn").textContent = "เริ่ม";
     updateTimerUI();
+  }
+
+  function finishTimer() {
+    stopTimer();
+    timerRemaining = timerDuration;
+    let msg = `จบรอบ ${timerModeLabel}`;
+    if (timerIsFocus) {
+      const key = getTodayKey();
+      state.focusLog[key] = (state.focusLog[key] || 0) + Math.round(timerDuration / 60);
+      state.bonusXp = (state.bonusXp || 0) + FOCUS_XP;
+      saveState();
+      renderHUD();
+      renderHeatmap();
+      launchConfetti(40);
+      msg += `, +${FOCUS_XP} XP`;
+    } else {
+      msg += " ได้เวลากลับมาโฟกัส";
+    }
+    updateTimerUI();
+    playTone("timer");
+    showToast(msg);
+    if (document.hidden && "Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification("100K", { body: msg });
+      } catch (e) {
+        // some mobile browsers only allow notifications from a service worker
+      }
+    }
+  }
+
+  function tick() {
+    timerRemaining = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+    if (timerRemaining <= 0) finishTimer();
+    else updateTimerUI();
+  }
+
+  function runTimer(endAt) {
+    timerEndAt = endAt;
+    saveTimer();
+    $("timer-start-btn").textContent = "หยุดชั่วคราว";
+    timerInterval = setInterval(tick, 1000);
+    tick();
+  }
+
+  function markActive(nodes, activeEl) {
+    nodes.forEach((n) => n.setAttribute("aria-pressed", String(n === activeEl)));
+  }
+
+  function applyPreset(btn) {
+    timerDuration = Number(btn.dataset.mins) * 60;
+    timerRemaining = timerDuration;
+    timerModeLabel = btn.textContent.trim();
+    timerIsFocus = btn.dataset.kind !== "break";
   }
 
   function initTimer() {
@@ -941,220 +1026,199 @@
     presets.forEach((btn) => {
       btn.addEventListener("click", () => {
         stopTimer();
-        presets.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        timerDuration = Number(btn.dataset.mins) * 60;
-        timerRemaining = timerDuration;
-        timerModeLabel = btn.textContent.trim();
+        markActive(presets, btn);
+        applyPreset(btn);
         updateTimerUI();
       });
     });
 
-    document.getElementById("timer-start-btn").addEventListener("click", () => {
+    $("timer-start-btn").addEventListener("click", () => {
       if (timerInterval) {
         stopTimer();
         return;
       }
-      document.getElementById("timer-start-btn").textContent = "⏸ หยุดชั่วคราว";
-      timerInterval = setInterval(() => {
-        timerRemaining -= 1;
-        updateTimerUI();
-        if (timerRemaining <= 0) {
-          stopTimer();
-          timerRemaining = timerDuration;
-          updateTimerUI();
-          state.bonusXp = (state.bonusXp || 0) + 15;
-          saveState();
-          renderHUD();
-          playTone("timer");
-          launchConfetti(50);
-          showToast(`⏱ จบรอบ "${timerModeLabel}" สำเร็จ! รับโบนัส +15 XP`, true);
-        }
-      }, 1000);
-      updateTimerUI();
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+      runTimer(Date.now() + timerRemaining * 1000);
     });
 
-    document.getElementById("timer-reset-btn").addEventListener("click", () => {
+    $("timer-reset-btn").addEventListener("click", () => {
       stopTimer();
       timerRemaining = timerDuration;
       updateTimerUI();
     });
+
+    // Resume a round that was running before a reload (or award it if it ended meanwhile).
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(TIMER_KEY) || "null");
+    } catch (e) {
+      saved = null;
+    }
+    if (saved && saved.endAt && saved.duration) {
+      const match = Array.from(presets).find((b) => Number(b.dataset.mins) * 60 === saved.duration);
+      if (match) {
+        markActive(presets, match);
+        applyPreset(match);
+      }
+      timerDuration = saved.duration;
+      timerModeLabel = saved.label || timerModeLabel;
+      timerIsFocus = saved.focus !== false;
+      runTimer(saved.endAt);
+    } else {
+      updateTimerUI();
+    }
   }
 
-  // Controls & Toolbar
+  // ---------- Controls ----------
   function initControls() {
-    // Theme
     const applyTheme = () => {
       document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("theme-toggle-btn").textContent =
-        state.theme === "dark" ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+      $("theme-toggle-btn").textContent = state.theme === "dark" ? "โหมดสว่าง" : "โหมดมืด";
+    };
+    const applySound = () => {
+      $("sound-toggle-btn").textContent = state.sound ? "ปิดเสียง" : "เปิดเสียง";
     };
     applyTheme();
-    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+    applySound();
+
+    $("theme-toggle-btn").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       saveState();
       applyTheme();
     });
-
-    // Sound
-    const applySound = () => {
-      document.getElementById("sound-toggle-btn").textContent =
-        state.sound ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
-    };
-    applySound();
-    document.getElementById("sound-toggle-btn").addEventListener("click", () => {
+    $("sound-toggle-btn").addEventListener("click", () => {
       state.sound = !state.sound;
       saveState();
       applySound();
       if (state.sound) playTone("check");
     });
 
-    // Month tabs
-    const monthTabs = document.getElementById("month-tabs");
-    const allBtn = document.createElement("button");
-    allBtn.type = "button";
-    allBtn.className = "tab-btn active";
-    allBtn.dataset.month = "all";
-    allBtn.textContent = "🗺️ ทั้งหมด 6 เดือน";
-    monthTabs.appendChild(allBtn);
-
-    MONTHS.forEach((m) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tab-btn";
-      btn.dataset.month = String(m.month);
-      btn.textContent = `เดือน ${m.month}`;
-      monthTabs.appendChild(btn);
+    // Week map: click a tile to open it; arrow keys walk the map.
+    const path = $("path");
+    path.addEventListener("click", (e) => {
+      const tile = e.target.closest(".tile");
+      if (tile) selectWeek(Number(tile.dataset.week));
+    });
+    path.addEventListener("keydown", (e) => {
+      const tile = e.target.closest(".tile");
+      if (!tile || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      e.preventDefault();
+      selectWeek(Number(tile.dataset.week) + (e.key === "ArrowRight" ? 1 : -1));
+      path.querySelector(`[data-week="${selectedWeek}"]`).focus();
+    });
+    window.addEventListener("hashchange", () => {
+      const n = weekFromHash();
+      if (n && n !== selectedWeek) selectWeek(n);
     });
 
-    monthTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      monthTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeMonth = btn.dataset.month;
-      renderRoadmap();
+    $("jump-next-btn").addEventListener("click", () => {
+      const cur = currentWeek();
+      selectWeek(cur || 24);
+      if (!cur) showToast("ครบทั้ง 24 สัปดาห์แล้ว");
+      $("week-panel").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+      $("week-title").focus({ preventScroll: true });
     });
 
-    // Filter pills
-    const filterPills = document.getElementById("filter-pills");
-    filterPills.addEventListener("click", (e) => {
-      const pill = e.target.closest(".pill");
-      if (!pill) return;
-      filterPills.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      activeFilter = pill.dataset.filter;
-      renderRoadmap();
+    const startInput = $("start-date-input");
+    startInput.value = state.startDate;
+    startInput.addEventListener("change", () => {
+      state.startDate = /^\d{4}-\d{2}-\d{2}$/.test(startInput.value) ? startInput.value : "";
+      saveState();
+      renderHUD();
+      renderPath();
     });
 
-    // Jump to next incomplete week
-    document.getElementById("jump-next-btn").addEventListener("click", () => {
-      activeMonth = "all";
-      activeFilter = "all";
-      monthTabs.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.month === "all");
-      });
-      filterPills.querySelectorAll(".pill").forEach((p) => {
-        p.classList.toggle("active", p.dataset.filter === "all");
-      });
+    $("daily-habits-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".habit");
+      if (btn) toggleHabit(btn.dataset.habit);
+    });
 
-      let targetWeek = 1;
-      for (const m of MONTHS) {
-        for (const w of m.weeks) {
-          if (w.tasks.some((t) => !state.completedTasks[t.id])) {
-            targetWeek = w.week;
-            state.collapsedWeeks[w.week] = false;
-            saveState();
-            break;
-          }
-        }
-        if (targetWeek > 1 || MONTHS[0].weeks[0].tasks.some((t) => !state.completedTasks[t.id])) {
-          break;
-        }
-      }
-
-      renderRoadmap();
-      const el = document.getElementById(`week-card-${targetWeek}`);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        showToast(`🎯 พามาที่สัปดาห์ที่ ${targetWeek} (ภารกิจปัจจุบัน)`);
+    // Data menu: close on outside click or Escape.
+    const menu = $("data-menu");
+    document.addEventListener("click", (e) => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
       }
     });
 
-    // Expand / Collapse all
-    document.getElementById("expand-all-btn").addEventListener("click", () => {
-      state.collapsedWeeks = {};
+    $("export-btn").addEventListener("click", () => {
+      state.lastBackup = getTodayKey();
       saveState();
-      renderRoadmap();
-    });
-
-    document.getElementById("collapse-all-btn").addEventListener("click", () => {
-      MONTHS.forEach((m) => m.weeks.forEach((w) => {
-        state.collapsedWeeks[w.week] = true;
-      }));
-      saveState();
-      renderRoadmap();
-    });
-
-    // Backup Export
-    document.getElementById("export-btn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = `roadmap-100k-backup-${getTodayKey()}.json`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
-      showToast("💾 ดาวน์โหลดไฟล์ Backup เรียบร้อย");
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      menu.open = false;
+      renderBackupNote();
+      showToast("ดาวน์โหลดไฟล์ Backup แล้ว");
     });
 
-    // Backup Import
-    const fileInput = document.getElementById("import-file-input");
-    document.getElementById("import-btn").addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
+    const fileInput = $("import-file-input");
+    $("import-btn").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      fileInput.value = "";
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
+        let parsed;
         try {
-          const parsed = JSON.parse(String(reader.result));
-          state = Object.assign(defaultState(), parsed);
-          saveState();
-          applyTheme();
-          applySound();
-          renderHUD();
-          renderDailyHabits();
-          renderRoadmap();
-          showToast("📂 กู้คืนข้อมูลความคืบหน้าสำเร็จ!", true);
+          parsed = JSON.parse(String(reader.result));
+          if (!isObj(parsed) || !isObj(parsed.completedTasks)) throw new Error("not a backup");
         } catch (err) {
-          showToast("❌ ไฟล์ Backup ไม่ถูกต้อง");
+          showToast("ไฟล์นี้ไม่ใช่ Backup ของ 100K");
+          return;
         }
+        if (!confirm("ข้อมูลในเครื่องนี้จะถูกแทนที่ด้วยไฟล์ Backup ทั้งหมด ดำเนินการต่อไหมครับ?")) return;
+        state = normalize(parsed);
+        lastRankLevel = computeMetrics().rank.level; // no level-up fanfare for restored XP
+        saveState();
+        applyTheme();
+        applySound();
+        $("start-date-input").value = state.startDate;
+        menu.open = false;
+        renderAll();
+        showToast("กู้คืนความคืบหน้าแล้ว");
       };
       reader.readAsText(file);
-      fileInput.value = "";
     });
 
-    // Reset
-    document.getElementById("reset-btn").addEventListener("click", () => {
-      if (!confirm("ต้องการล้างความคืบหน้าทั้งหมดเพื่อเริ่มนับ 1 ใหม่ใช่ไหมครับ?")) return;
-      state = defaultState();
+    $("reset-btn").addEventListener("click", () => {
+      if (!confirm("ล้างความคืบหน้าทั้งหมดเพื่อเริ่มใหม่ใช่ไหมครับ? (แนะนำให้ดาวน์โหลด Backup ก่อน)")) return;
+      state = Object.assign(defaultState(), { theme: state.theme, sound: state.sound });
       lastRankLevel = 1;
       saveState();
-      applyTheme();
-      applySound();
-      renderHUD();
-      renderDailyHabits();
-      renderRoadmap();
-      showToast("🔄 รีเซ็ตข้อมูลเรียบร้อย พร้อมลุยใหม่!");
+      stopTimer();
+      $("start-date-input").value = "";
+      menu.open = false;
+      selectWeek(1);
+      renderAll();
+      showToast("ล้างข้อมูลแล้ว เริ่มใหม่ได้เลย");
     });
+
+    // Keep "today" honest when the tab stays open past midnight.
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) checkDayChange();
+    });
+    setInterval(checkDayChange, 60000);
   }
 
-  // Boot
-  const initial = computeMetrics();
-  lastRankLevel = initial.rank.level;
+  // ---------- Boot ----------
+  const DEFAULT_TITLE = document.title;
+  lastRankLevel = computeMetrics().rank.level;
+  selectedWeek = weekFromHash() || currentWeek() || 24;
   initControls();
   initTimer();
-  renderHUD();
-  renderDailyHabits();
-  renderRoadmap();
+  renderAll();
 })();

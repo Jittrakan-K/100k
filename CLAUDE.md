@@ -6,8 +6,8 @@ Personal 6-month (24-week) learning roadmap and interactive gamified HTML5 track
 ## Architecture & Key Files
 - `ROADMAP_100K.md` — Complete 6-month (24-week) Markdown checklist covering HTML/CSS, JS Core, React+TypeScript, SQL/PostgreSQL/API, AI Engineering (LLM API + RAG), and Portfolio/Interview prep + daily English speaking drills.
 - `index.html` — Static HTML5 entry point for the interactive gamified tracker (works offline directly via `file://` and ready for GitHub Pages / Firebase Hosting).
-- `styles.css` — Responsive dark/light theme styles (cache-busted via `?v=`).
-- `app.js` — Vanilla JS app logic: XP/Level rank system, 4 skill progress bars, daily habit tracker + consecutive streak, Pomodoro focus timer (`+15 XP`), 24-week collapsible quest cards with 1-click copyable AI Tutor Prompts, weekly notes, HTML5 Canvas confetti, Web Audio feedback, and `localStorage` + JSON Backup/Restore.
+- `styles.css` — Page styles (cache-busted via `?v=`), starting with the Hallmark stamp; imports `tokens.css` (every colour/font as a token, dark + light colourways) and `base.css` (shared reset). Theme: Rim (warm black, one orange signal, square hairlines, Switzer + IBM Plex Sans Thai + Geist Mono for numbers). No literal colours outside `tokens.css`, no emoji icons, animate only `transform`/`opacity`.
+- `app.js` — Vanilla JS app logic: XP/Level ranks, 24-week pixel map (click a tile to open that week, `#week-N` in the URL, walker sprite on the current week, flags on boss weeks), plan start date with ahead/behind-schedule line, one-week panel (tasks, copyable AI Tutor prompt, notes), daily habits + streak + 12-week heatmap, focus timer (+15 XP for focus rounds only, minutes logged per day), 4 skill bars, pixel confetti, 8-bit Web Audio, `localStorage` + JSON Backup/Restore with a last-backup reminder.
 - `firebase.json` — Firebase Hosting config (ignores `CLAUDE.md`, `AGENTS.md`, `.agents/**`, and `ROADMAP_100K.md` if needed, or keeps internal rules excluded).
 - `.agents/rules/auto-deploy.md` — Matching Antigravity project rules.
 
@@ -18,9 +18,9 @@ Personal 6-month (24-week) learning roadmap and interactive gamified HTML5 track
 
 ## Latest Status
 - **Date:** 2026-12-08
-- **Completed:** Created initial 6-month roadmap (`ROADMAP_100K.md`) and gamified HTML5 tracker (`index.html`, `styles.css`, `app.js` with `?v=20261207a`), configured Firebase (`roadto100k`) + GitHub (`Jittrakan-K/100k`), and deployed live. 2026-12-08: added GitHub Actions auto-deploy to Firebase on push to `main`.
+- **Completed:** Created initial 6-month roadmap (`ROADMAP_100K.md`) and gamified HTML5 tracker, configured Firebase (`roadto100k`) + GitHub (`Jittrakan-K/100k`), and deployed live. 2026-12-08: GitHub Actions auto-deploy on push to `main`; accessibility + quick fixes (`?v=20261208a`). 2026-12-08 (`?v=20261208b`): full minimal redesign (Hallmark, theme Rim) with a 24-week pixel map, plan start date + schedule tracking, habit heatmap, focus minutes log, backup reminder; removed month tabs/filters/expand-collapse and the salary ladder (it showed employer + pay publicly). Fixed: habits logged to yesterday when the tab stayed open past midnight, break timer awarding XP, "jump to current week" when everything is done, level-up fanfare after Restore, Restore crashing on malformed fields.
 - **Live URLs:**
   - GitHub Repo: https://github.com/Jittrakan-K/100k
   - Firebase Hosting: https://roadto100k.web.app
   - GitHub Pages (if enabled): https://jittrakan-k.github.io/100k/
-- **Pending:** Optional cloud sync of checklist progress to Firestore (currently saved in `localStorage` with JSON Backup/Restore).
+- **Pending:** Installable PWA; optional cloud sync of progress to Firestore (currently `localStorage` + JSON Backup/Restore). The week 22 AI prompt still names the current employer.
