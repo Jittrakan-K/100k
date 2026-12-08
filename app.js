@@ -380,7 +380,8 @@
       lastBackup: "",
       theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
       sound: false, // off by default: it is mostly used late at night
-      updatedAt: 0 // ms of the last change, used by cloud sync
+      updatedAt: 0, // ms of the last change, used by cloud sync
+      reviews: {} // taskId -> { box: 1..5, due: "YYYY-MM-DD" }, spaced review of finished tasks
     };
   }
 
@@ -400,6 +401,7 @@
     if (raw.theme === "light" || raw.theme === "dark") s.theme = raw.theme;
     if (typeof raw.sound === "boolean") s.sound = raw.sound;
     if (Number.isFinite(raw.updatedAt) && raw.updatedAt > 0) s.updatedAt = raw.updatedAt;
+    s.reviews = pick(raw.reviews, (v) => isObj(v) && Number.isInteger(v.box) && v.box >= 1 && v.box <= 5 && isDateKey(v.due));
     return s;
   }
 
@@ -589,9 +591,11 @@
 
     $("stat-streak").textContent = m.streak;
     $("streak-card").classList.toggle("lit", m.streak > 0);
-    $("overall-pct").textContent = `เสร็จแล้ว ${m.overallPct}% ของแผน`;
+    $("overall-pct").textContent = `เรียนไปแล้ว ${m.overallPct}%`;
     $("stat-done").textContent = m.doneCount;
-    $("stat-bosses").textContent = `บอส ${m.bossDone}/6, ${m.overallPct}% ของแผน`;
+    $("stat-bosses").textContent = `บอส ${m.bossDone}/6`;
+    const cw = ALL_WEEKS.find((w) => w.week === currentWeek());
+    $("hero-week").textContent = cw ? `สัปดาห์ที่ ${cw.week}: ${cw.title.replace(/^(FINAL )?BOSS เดือนที่ \d+:\s*/, "บอส: ")}` : "จบแผน 24 สัปดาห์แล้ว!";
 
     ["js", "react", "ai", "en"].forEach((key) => {
       const s = m.skills[key];
@@ -708,15 +712,22 @@
       <p class="goal">เป้าหมายเดือนนี้: ${esc(w.monthGoal)}</p>
       <p class="week-count"><span class="measured">${done}/${w.tasks.length}</span> ภารกิจเสร็จแล้ว</p>
       <ul class="tasks"></ul>
-      <div class="prompt">
+      <div class="tutor">
         <div class="prompt-head">
-          <h3>Prompt สำหรับ AI Tutor</h3>
-          <div class="prompt-actions">
-            <button type="button" class="btn copy-prompt-btn">คัดลอก Prompt สอน</button>
-            <button type="button" class="btn copy-quiz-btn">ให้ AI ทดสอบฉัน</button>
-          </div>
+          <h3><span class="hl">AI Tutor</span> ของสัปดาห์นี้</h3>
+          <button type="button" class="link-btn copy-prompt-btn">คัดลอก prompt ไปใช้ที่อื่น</button>
         </div>
-        <p class="prompt-text">${esc(w.prompt)}</p>
+        <div class="tutor-chips">
+          <button type="button" class="chip-btn" data-ask="teach">สอนหัวข้อนี้</button>
+          <button type="button" class="chip-btn" data-ask="quiz">ทดสอบฉัน 5 ข้อ</button>
+          <button type="button" class="chip-btn" data-ask="review">ตรวจโค้ดของฉัน</button>
+          ${w.boss ? '<button type="button" class="chip-btn" data-ask="project">วางแผนโปรเจคบอส</button>' : ""}
+        </div>
+        <div class="tutor-log" aria-live="polite"></div>
+        <form class="tutor-form">
+          <textarea class="tutor-input" rows="2" placeholder="ถามอะไรก็ได้เกี่ยวกับสัปดาห์นี้ หรือวางโค้ดให้ตรวจ" aria-label="ข้อความถึง AI Tutor"></textarea>
+          <button type="submit" class="btn btn-primary">ส่ง</button>
+        </form>
       </div>
       <label class="note">
         <span class="label">บันทึกของสัปดาห์นี้</span>
@@ -742,10 +753,7 @@
       b.addEventListener("click", () => selectWeek(selectedWeek + Number(b.dataset.step)));
     });
     panel.querySelector(".copy-prompt-btn").addEventListener("click", () => copyText(w.prompt));
-    // Retrieval practice: being asked beats re-reading.
-    panel.querySelector(".copy-quiz-btn").addEventListener("click", () =>
-      copyText(`ฉันกำลังเรียนหัวข้อ "${w.title}" ช่วยทดสอบความเข้าใจฉันด้วยคำถาม 5 ข้อ ถามทีละข้อ ให้ฉันตอบเองก่อนเสมอ แล้วค่อยบอกว่าถูกหรือผิด อธิบายสั้นๆ จุดที่ฉันยังพลาด ข้อท้ายๆ ให้เป็นโจทย์เขียนโค้ดสั้นๆ หรือสถานการณ์จริงในงาน`)
-    );
+    bindTutor(panel, w);
     const note = panel.querySelector(".note-input");
     note.value = state.weekNotes[w.week] || "";
     note.addEventListener("input", () => {
@@ -757,9 +765,12 @@
 
   function toggleTask(w, t, checked) {
     const wasDone = isWeekDone(w);
-    if (checked) state.completedTasks[t.id] = true;
-    else delete state.completedTasks[t.id];
+    if (checked) {
+      state.completedTasks[t.id] = true;
+      if (!state.reviews[t.id]) state.reviews[t.id] = { box: 1, due: addDays(getTodayKey(), 1) };
+    } else delete state.completedTasks[t.id];
     saveState();
+    renderReview();
 
     if (checked) {
       if (!wasDone && isWeekDone(w)) {
@@ -929,17 +940,28 @@
         b.setAttribute("aria-label", `เปิดสัปดาห์ที่ ${w.week} ${w.title}, ${d}/${w.tasks.length} ภารกิจ`);
         b.addEventListener("click", () => {
           selectWeek(w.week);
-          $("week-panel").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+          showView("week");
         });
         item.appendChild(b);
         ul.appendChild(item);
       });
       list.appendChild(li);
     });
+    renderJourney(curMonth);
     const goal = document.createElement("li");
     goal.className = "rm-month rm-goal" + (curMonth > 6 ? " rm-done" : "");
     goal.innerHTML = `<span class="rm-node" aria-hidden="true"></span><div class="rm-body"><p class="label">ปลายทาง</p><h3>งาน Remote Full-Stack / AI Engineer</h3></div>`;
     list.appendChild(goal);
+  }
+
+  // Today's hero: six segments, one per month, the figure stands on the month you're in.
+  function renderJourney(curMonth) {
+    const bar = $("journey-bar");
+    bar.innerHTML = MONTHS.map((mo) => {
+      const total = mo.weeks.reduce((a, w) => a + w.tasks.length, 0);
+      const done = mo.weeks.reduce((a, w) => a + weekDone(w), 0);
+      return `<span class="seg${mo.month === curMonth ? " seg-now" : ""}" style="--p:${done / total}" title="เดือน ${mo.month}: ${done}/${total}">${mo.month === curMonth ? AVATAR_SVG : ""}<i>เดือน ${mo.month}</i></span>`;
+    }).join("");
   }
 
   function renderAll() {
@@ -949,6 +971,7 @@
     renderDailyHabits();
     renderHeatmap();
     renderRoadmap();
+    renderReview();
   }
 
   // Returns true (and redraws) if the date rolled over since the last draw.
@@ -1144,21 +1167,18 @@
       selectWeek(Number(tile.dataset.week) + step);
       path.querySelector(`[data-week="${selectedWeek}"]`).focus();
     });
-    window.addEventListener("hashchange", () => {
-      const n = weekFromHash();
-      if (n && n !== selectedWeek) selectWeek(n);
-    });
+    window.addEventListener("hashchange", route);
 
     $("jump-next-btn").addEventListener("click", () => {
       const cur = currentWeek();
       selectWeek(cur || 24);
       if (!cur) showToast("ครบทั้ง 24 สัปดาห์แล้ว");
-      $("week-panel").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
       $("week-title").focus({ preventScroll: true });
     });
 
     $("schedule-text").addEventListener("click", (e) => {
       if (!e.target.closest("[data-set-start]")) return;
+      showView("roadmap");
       const input = $("start-date-input");
       input.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
       input.focus({ preventScroll: true });
@@ -1286,7 +1306,8 @@
     authDomain: "roadto100k.firebaseapp.com",
     projectId: "roadto100k",
     storageBucket: "roadto100k.firebasestorage.app",
-    messagingSenderId: "236811558375"
+    messagingSenderId: "236811558375",
+    appId: "1:236811558375:web:3ec77d79b1e7ddda84b142"
   };
   const LOCAL_ONLY = ["theme", "sound"];
 
@@ -1330,6 +1351,7 @@
     m.bonusXp = Math.max(local.bonusXp, m.bonusXp);
     m.startDate = local.startDate || m.startDate;
     if (local.lastBackup > m.lastBackup) m.lastBackup = local.lastBackup;
+    for (const [k, r] of Object.entries(local.reviews)) if (!m.reviews[k] || r.due > m.reviews[k].due) m.reviews[k] = r;
     m.theme = local.theme;
     m.sound = local.sound;
     return m;
@@ -1393,7 +1415,7 @@
   function loadFirebase() {
     return Promise.all(["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map((f) => import(FIREBASE_SDK + f))).then(([appMod, authMod, fs]) => {
       const app = appMod.initializeApp(FIREBASE_CONFIG);
-      return { auth: authMod.getAuth(app), authMod, db: fs.getFirestore(app), fs };
+      return { app, auth: authMod.getAuth(app), authMod, db: fs.getFirestore(app), fs };
     });
   }
 
@@ -1460,6 +1482,185 @@
     });
   }
 
+
+  // ---------- Views (วันนี้ / สัปดาห์ / Roadmap / ตัวช่วย) ----------
+  const VIEWS = ["today", "week", "roadmap", "help"];
+  let currentView = "today";
+  function showView(v) {
+    if (!VIEWS.includes(v)) v = "today";
+    const changed = v !== currentView;
+    currentView = v;
+    document.querySelectorAll(".view").forEach((el) => (el.hidden = el.dataset.view !== v));
+    document.querySelectorAll(".tab").forEach((t) => {
+      if (t.dataset.view === v) t.setAttribute("aria-current", "page");
+      else t.removeAttribute("aria-current");
+    });
+    const want = v === "week" ? `#week-${selectedWeek}` : `#${v}`;
+    if (location.hash !== want) history.replaceState(null, "", want);
+    if (changed) window.scrollTo(0, 0);
+  }
+  function route() {
+    const n = weekFromHash();
+    if (n) {
+      if (n !== selectedWeek) selectWeek(n);
+      showView("week");
+    } else showView(location.hash.slice(1) || "today");
+  }
+
+  // ---------- Spaced review: finished tasks come back after 1, 3, 7, 21 and 60 days ----------
+  const REVIEW_GAPS = [0, 1, 3, 7, 21, 60];
+  const REVIEW_XP = 5;
+  function addDays(key, n) {
+    const [y, m, d] = key.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + n);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  }
+  console.assert(addDays("2026-12-30", 3) === "2027-01-02", "addDays crosses the year");
+  function dueReviews() {
+    const today = getTodayKey();
+    return ALL_TASKS.filter((t) => state.completedTasks[t.id]).filter((t) => {
+      const r = state.reviews[t.id];
+      return !r || r.due <= today; // tasks ticked before reviews existed are due once
+    });
+  }
+  function renderReview() {
+    const box = $("review-box");
+    if (!box) return;
+    const due = dueReviews();
+    $("review-count").textContent = due.length ? `${due.length} ข้อ` : "";
+    if (!due.length) {
+      const any = Object.keys(state.completedTasks).length;
+      box.innerHTML = `<p class="empty">${any ? "วันนี้ทบทวนครบแล้ว เรื่องที่เรียนไปจะวนกลับมาให้ทวนตามรอบ 1, 3, 7 และ 21 วัน" : "ติ๊กภารกิจในหน้าสัปดาห์ก่อน แล้วพรุ่งนี้มันจะกลับมาให้ทวนที่นี่"}</p>`;
+      return;
+    }
+    const t = due[0];
+    const w = ALL_WEEKS.find((x) => x.tasks.includes(t));
+    box.innerHTML = `
+      <p class="label">สัปดาห์ที่ ${w.week} · ${esc(w.title)}</p>
+      <p class="review-q">${esc(t.text)}</p>
+      <p class="muted small">อธิบายออกมาจากความจำ 1 นาที ว่าทำอะไรไป และทำไมทำแบบนั้น แล้วค่อยกดตอบ</p>
+      <div class="review-actions">
+        <button type="button" class="btn btn-primary" data-rev="ok">จำได้</button>
+        <button type="button" class="btn" data-rev="again">ยังไม่แน่ใจ</button>
+        <button type="button" class="link-btn" data-rev="ai">ให้ AI ถามฉัน</button>
+      </div>`;
+    box.querySelectorAll("[data-rev]").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (b.dataset.rev === "ai") {
+          selectWeek(w.week);
+          showView("week");
+          askTutor(w, `ถามคำถามฉัน 3 ข้อทีละข้อ เกี่ยวกับภารกิจนี้: "${t.text}" รอให้ฉันตอบก่อนทุกข้อ`);
+          return;
+        }
+        const prev = state.reviews[t.id] || { box: 1 };
+        const ok = b.dataset.rev === "ok";
+        const nb = ok ? Math.min(5, prev.box + (state.reviews[t.id] ? 1 : 0)) : 1;
+        state.reviews[t.id] = { box: nb, due: addDays(getTodayKey(), REVIEW_GAPS[nb]) };
+        state.bonusXp += REVIEW_XP;
+        saveState();
+        pop(b, ok ? `+${REVIEW_XP} XP` : "อีกพรุ่งนี้นะ");
+        renderReview();
+        renderHUD();
+      })
+    );
+  }
+
+  // ---------- AI Tutor (Gemini via Firebase AI Logic, guarded by App Check) ----------
+  const TUTOR_MODEL = "gemini-3.8-flash";
+  const RECAPTCHA_KEY = "6LeqaEIuAAAAACQpavc9Lbkwp7V8Q0d16I8lkzdE";
+  let aiReady = null;
+  const chats = {}; // week -> { chat, log: [{who, text}] }, this tab only
+  function loadAI() {
+    if (!aiReady) {
+      aiReady = connectCloud()
+        .then((c) => Promise.all([c, import(FIREBASE_SDK + "firebase-ai.js"), import(FIREBASE_SDK + "firebase-app-check.js")]))
+        .then(([c, aiMod, ac]) => {
+          ac.initializeAppCheck(c.app, { provider: new ac.ReCaptchaEnterpriseProvider(RECAPTCHA_KEY), isTokenAutoRefreshEnabled: true });
+          return { ai: aiMod.getAI(c.app, { backend: new aiMod.GoogleAIBackend() }), aiMod };
+        });
+      aiReady.catch(() => (aiReady = null));
+    }
+    return aiReady;
+  }
+  function tutorFor(w) {
+    if (chats[w.week]) return Promise.resolve(chats[w.week]);
+    return loadAI().then(({ ai, aiMod }) => {
+      const model = aiMod.getGenerativeModel(ai, {
+        model: TUTOR_MODEL,
+        systemInstruction:
+          `คุณคือติวเตอร์เขียนโปรแกรมของผู้เรียนที่เป็นวิศวกรเครื่องกล กำลังเปลี่ยนสายไปเป็น Remote Full-Stack / AI Engineer ภายใน 6 เดือน ` +
+          `ตอนนี้อยู่สัปดาห์ที่ ${w.week}: ${w.title} (เป้าหมายเดือนนี้: ${w.monthGoal}) ภารกิจสัปดาห์นี้: ${w.tasks.map((t) => t.text).join("; ")}. ` +
+          `ตอบเป็นภาษาไทย กระชับ ใช้ตัวอย่างจากงานโรงงานหรือวิศวกรรมเมื่อช่วยให้เข้าใจ ห้ามเฉลยโค้ดทั้งหมดในครั้งเดียว ให้ใบ้ทีละขั้นและถามกลับให้ผู้เรียนคิดเอง ` +
+          `ถ้าผู้เรียนขอให้ทดสอบ ให้ถามทีละข้อและรอคำตอบก่อนเสมอ ถ้าตรวจโค้ด ให้ชี้ปัญหา 3 อันดับแรกพร้อมเหตุผล แล้วให้ผู้เรียนแก้เอง`
+      });
+      chats[w.week] = { chat: model.startChat(), log: [] };
+      return chats[w.week];
+    });
+  }
+  const ASKS = {
+    teach: (w) => `สอนหัวข้อ "${w.title}" แบบเข้าใจง่าย เริ่มจากภาพรวม แล้วให้โจทย์เล็กๆ ข้อแรกให้ฉันลองทำ`,
+    quiz: (w) => `ทดสอบความเข้าใจฉันเรื่อง "${w.title}" 5 ข้อ ถามทีละข้อ รอฉันตอบก่อน แล้วค่อยบอกว่าถูกหรือผิดพร้อมอธิบายสั้นๆ ข้อท้ายๆ ให้เป็นโจทย์เขียนโค้ดหรือสถานการณ์จริง`,
+    review: () => `ฉันจะวางโค้ดหรือลิงก์ GitHub ในข้อความถัดไป ช่วยรีวิวให้หน่อย บอกปัญหา 3 อันดับแรก จุดที่ดีแล้ว และสิ่งที่บริษัทจะดูตอนสัมภาษณ์`,
+    project: (w) => `ช่วยวางแผนโปรเจค "${w.title}" ให้หน่อย แตกเป็นขั้นเล็กๆ ที่ทำเสร็จได้ทีละ 1 ถึง 2 ชั่วโมง บอก feature ขั้นต่ำที่ต้องมี และโครง README ที่ทำให้ดูเป็นมืออาชีพ แต่ไม่ต้องเขียนโค้ดให้`
+  };
+  function drawLog(panel, entry) {
+    const log = panel.querySelector(".tutor-log");
+    log.innerHTML = entry.log.map((m) => `<div class="msg msg-${m.who}">${esc(m.text).replace(/\n/g, "<br>")}</div>`).join("");
+    log.hidden = !entry.log.length;
+    log.scrollTop = log.scrollHeight;
+  }
+  let tutorBusy = false;
+  function askTutor(w, text) {
+    const panel = $("week-panel");
+    if (tutorBusy || !text.trim()) return;
+    tutorBusy = true;
+    panel.querySelectorAll(".tutor button, .tutor-input").forEach((el) => (el.disabled = true));
+    const pending = { log: [...((chats[w.week] && chats[w.week].log) || []), { who: "me", text }, { who: "ai", text: "กำลังคิด…" }] };
+    drawLog(panel, pending);
+    tutorFor(w)
+      .then((entry) => {
+        entry.log.push({ who: "me", text });
+        const reply = { who: "ai", text: "" };
+        entry.log.push(reply);
+        return entry.chat.sendMessageStream(text).then(async (res) => {
+          for await (const chunk of res.stream) {
+            reply.text += chunk.text();
+            if (selectedWeek === w.week) drawLog($("week-panel"), entry);
+          }
+        });
+      })
+      .catch((err) => {
+        const msg = String((err && (err.code || err.message)) || err);
+        const why = /quota|429|exhausted/i.test(msg) ? "ใช้โควตาฟรีวันนี้หมดแล้ว ลองใหม่พรุ่งนี้" : /app-check|appCheck|recaptcha/i.test(msg) ? "ระบบป้องกันการใช้ผิด (App Check) ยังไม่ผ่าน ลองรีเฟรชหน้า" : "เรียก AI ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่";
+        const entry = chats[w.week];
+        if (entry) {
+          if (entry.log.length && !entry.log[entry.log.length - 1].text) entry.log.pop();
+          entry.log.push({ who: "ai", text: `${why} (${msg.slice(0, 80)})` });
+          drawLog($("week-panel"), entry);
+        } else drawLog($("week-panel"), { log: [{ who: "me", text }, { who: "ai", text: `${why} (${msg.slice(0, 80)})` }] });
+      })
+      .finally(() => {
+        tutorBusy = false;
+        $("week-panel").querySelectorAll(".tutor button, .tutor-input").forEach((el) => (el.disabled = false));
+      });
+  }
+  function bindTutor(panel, w) {
+    if (chats[w.week]) drawLog(panel, chats[w.week]);
+    else panel.querySelector(".tutor-log").hidden = true;
+    panel.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => askTutor(w, ASKS[b.dataset.ask](w))));
+    const form = panel.querySelector(".tutor-form");
+    const input = panel.querySelector(".tutor-input");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = input.value;
+      input.value = "";
+      askTutor(w, text);
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) form.requestSubmit();
+    });
+  }
+
   // ---------- Install (PWA) ----------
   function initInstall() {
     if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return; // file:// stays a plain page
@@ -1495,4 +1696,5 @@
   renderAll();
   initSync();
   initInstall();
+  route();
 })();

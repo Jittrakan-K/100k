@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="dark">
+<html lang="th" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>100K | แผน 24 สัปดาห์สู่ Remote Full-Stack / AI Engineer</title>
   <meta name="description" content="แผน 24 สัปดาห์ จากวิศวกรออกแบบเครื่องกลสู่ Remote Full-Stack / AI Engineer พร้อมเช็กลิสต์รายสัปดาห์ ภารกิจประจำวัน และตัวจับเวลาโฟกัส" />
-  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
   <meta property="og:title" content="100K, แผน 24 สัปดาห์" />
   <meta property="og:description" content="แผน 24 สัปดาห์สู่งาน Remote Full-Stack / AI Engineer" />
   <meta property="og:type" content="website" />
@@ -19,29 +19,26 @@
     (function () {
       var t;
       try { t = (JSON.parse(localStorage.getItem("roadmap_100k_quest_v1")) || {}).theme; } catch (e) {}
-      if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) t = "light";
-      document.documentElement.setAttribute("data-theme", t || "dark");
+      if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+      document.documentElement.setAttribute("data-theme", t || "light");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="tokens.css?v=20261208h" />
-  <link rel="stylesheet" href="base.css?v=20261208h" />
-  <link rel="stylesheet" href="styles.css?v=20261208h" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css?v=20261208i" />
+  <link rel="stylesheet" href="base.css?v=20261208i" />
+  <link rel="stylesheet" href="styles.css?v=20261208i" />
 </head>
 <body>
-  <a class="skip" href="#week-panel">ข้ามไปที่ภารกิจสัปดาห์นี้</a>
+  <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
 
   <header class="bar">
     <div class="container bar-inner">
-      <a class="wordmark" href="#" aria-label="100K หน้าแรก">100K<span class="wordmark-sub">แผน 24 สัปดาห์</span></a>
-      <nav class="bar-nav" aria-label="หลัก">
-        <a class="btn btn-quiet" href="#roadmap">Roadmap</a>
-        <a class="btn btn-quiet" href="#helpers">ตัวช่วยเรียน</a>
-      </nav>
+      <a class="wordmark" href="#today" aria-label="100K หน้าแรก"><span class="mark">100K</span></a>
+      <nav class="tabs" aria-label="หน้า"><a class="tab" href="#today" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>วันนี้</span></a><a class="tab" href="#week" data-view="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>สัปดาห์</span></a><a class="tab" href="#roadmap" data-view="roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c4 0 4-6 8-6s4-8 6-10"/><path d="M19 4v5M19 4h-4"/><circle cx="5" cy="20" r="1.5"/></svg><span>Roadmap</span></a><a class="tab" href="#help" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>ตัวช่วย</span></a></nav>
       <details id="data-menu" class="menu">
-        <summary class="btn btn-quiet">ตั้งค่า</summary>
+        <summary class="btn btn-quiet" aria-label="ตั้งค่า"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="menu-label">ตั้งค่า</span></summary>
         <div class="menu-panel">
           <button type="button" id="sync-btn" class="menu-item">เข้าสู่ระบบ Google เพื่อ sync</button>
           <button type="button" id="install-btn" class="menu-item" hidden>ติดตั้งเป็นแอป</button>
@@ -56,82 +53,54 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="stats" aria-label="ภาพรวม">
-      <div class="card stat stat-rank">
-        <p class="label">ระดับ</p>
-        <h1 id="rank-badge">Lv.1 CAD Apprentice</h1>
-        <div class="track"><div id="xp-bar-fill" class="fill"></div></div>
-        <p id="xp-text" class="stat-sub">0 / 250 XP</p>
-      </div>
-      <div class="card stat">
-        <p class="label">XP สะสม</p>
-        <p class="stat-value"><span id="xp-total">0</span></p>
-      </div>
-      <div class="card stat">
-        <p class="label">ภารกิจที่เสร็จ</p>
-        <p class="stat-value"><span id="stat-done">0</span><span class="unit">/74</span></p>
-        <p id="stat-bosses" class="stat-sub">บอส 0/6</p>
-      </div>
-      <div id="streak-card" class="card stat streak">
-        <p class="label">ทำต่อเนื่อง</p>
-        <p class="stat-value">
-          <svg class="flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c.6 2.6 4 4.3 4 8a4 4 0 0 1-8 0c0-1.8.9-3 2-3.8-.1 1.4.5 2.3 1.3 2.6C7 5.8 7.2 3.2 8 1z"/></svg><span id="stat-streak">0</span><span class="unit">วัน</span>
-        </p>
-      </div>
-    </section>
-
-    <div class="layout">
-      <div class="col-main">
-        <section class="card map" aria-labelledby="map-title">
-          <div class="card-head">
-            <div>
-              <h2 id="map-title">แผน 24 สัปดาห์</h2>
-              <p id="overall-pct" class="muted small">เสร็จแล้ว 0% ของแผน</p>
-            </div>
-            <div class="map-tools">
-              <label class="field">
-                <span class="label">วันเริ่มแผน</span>
-                <input type="date" id="start-date-input" />
-              </label>
-              <button type="button" id="jump-next-btn" class="btn">ไปสัปดาห์ปัจจุบัน</button>
-            </div>
-          </div>
+  <main id="main" class="container">
+    <!-- ===== วันนี้ ===== -->
+    <section id="view-today" class="view" data-view="today" aria-label="วันนี้">
+      <div class="card hero">
+        <img class="illo hero-illo" src="illo/study.svg" alt="" width="320" height="240" />
+        <div class="hero-body">
+          <p class="eyebrow"><span id="rank-badge">Lv.1 CAD Apprentice</span></p>
+          <h1 id="hero-week">สัปดาห์ที่ 1</h1>
           <p id="schedule-text" class="schedule" aria-live="polite"></p>
-          <div id="path" class="path" role="group" aria-label="เลือกสัปดาห์"></div>
-          <p class="legend muted">
-            <span><span class="key key-done" aria-hidden="true"></span>เสร็จ</span>
-            <span><span class="key key-part" aria-hidden="true"></span>ทำไปบางส่วน</span>
-            <span><span class="key key-now" aria-hidden="true"></span>สัปดาห์ที่ทำอยู่</span>
-            <span><span class="key key-sched" aria-hidden="true"></span>ตามปฏิทิน</span>
-          </p>
-        </section>
-
-        <section id="week-panel" class="card week" aria-labelledby="week-title"></section>
-
-        <section id="roadmap" class="card roadmap" aria-labelledby="roadmap-title">
-          <div class="card-head">
-            <div>
-              <h2 id="roadmap-title">Roadmap 6 เดือน</h2>
-              <p class="muted small">กดสัปดาห์ไหนก็ได้เพื่อเปิดภารกิจของสัปดาห์นั้น</p>
-            </div>
+          <div class="journey" aria-label="ความคืบหน้า 6 เดือน">
+            <div id="journey-bar" class="journey-bar"></div>
+            <p class="journey-meta"><span id="overall-pct">เรียนไปแล้ว 0%</span><span><span id="stat-done">0</span>/74 ภารกิจ · <span id="stat-bosses">บอส 0/6</span></span></p>
           </div>
-          <ol id="roadmap-list" class="roadmap-list"></ol>
-        </section>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#week">ทำภารกิจสัปดาห์นี้</a>
+            <a class="btn" href="#roadmap">ดู Roadmap</a>
+          </div>
+        </div>
+        <ul class="chips" aria-label="สถิติ">
+          <li><span class="chip-k">XP</span><span id="xp-total" class="chip-v">0</span></li>
+          <li id="streak-card" class="streak"><span class="chip-k"><svg class="flame" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c.6 2.6 4 4.3 4 8a4 4 0 0 1-8 0c0-1.8.9-3 2-3.8-.1 1.4.5 2.3 1.3 2.6C7 5.8 7.2 3.2 8 1z"/></svg>ต่อเนื่อง</span><span class="chip-v"><span id="stat-streak">0</span> วัน</span></li>
+          <li class="chip-xp"><span class="chip-k">ถึงเลเวลถัดไป</span><div class="track"><div id="xp-bar-fill" class="fill"></div></div><span id="xp-text" class="chip-sub">0 / 250 XP</span></li>
+        </ul>
       </div>
 
-      <aside class="col-side">
+      <div class="grid-3">
         <section class="card today" aria-labelledby="today-title">
           <div class="card-head">
-            <h2 id="today-title">วันนี้ <span id="today-count" class="today-count">0/4</span></h2>
+            <h2 id="today-title"><span class="hl">วันนี้</span> <span id="today-count" class="today-count">0/4</span></h2>
             <p class="muted small"><span id="today-date-label"></span></p>
           </div>
           <div class="track today-track"><div id="today-bar" class="fill"></div></div>
           <div id="daily-habits-grid" class="habits"></div>
         </section>
 
+        <section class="card review" aria-labelledby="review-title">
+          <div class="card-head">
+            <h2 id="review-title"><span class="hl">ทบทวน</span> <span id="review-count" class="today-count"></span></h2>
+            <img class="illo illo-sm" src="illo/review.svg" alt="" width="200" height="160" />
+          </div>
+          <div id="review-box" class="review-box" aria-live="polite"></div>
+        </section>
+
         <section class="card timer" aria-labelledby="timer-title">
-          <h2 id="timer-title">จับเวลาโฟกัส</h2>
+          <div class="card-head">
+            <h2 id="timer-title"><span class="hl">โฟกัส</span></h2>
+            <img class="illo illo-sm" src="illo/focus.svg" alt="" width="200" height="160" />
+          </div>
           <div class="presets" role="group" aria-label="ความยาวรอบ">
             <button type="button" class="preset-btn" data-mins="25" aria-pressed="true">โค้ด 25</button>
             <button type="button" class="preset-btn" data-mins="15" aria-pressed="false">อังกฤษ 15</button>
@@ -145,12 +114,45 @@
           </div>
           <p id="focus-today" class="muted small"></p>
         </section>
+      </div>
+    </section>
 
+    <!-- ===== สัปดาห์ ===== -->
+    <section id="view-week" class="view" data-view="week" aria-label="สัปดาห์" hidden>
+      <div class="card strip-card">
+        <div class="card-head">
+          <h2 id="map-title"><span class="hl">24 สัปดาห์</span></h2>
+          <button type="button" id="jump-next-btn" class="btn btn-small">ไปสัปดาห์ปัจจุบัน</button>
+        </div>
+        <div id="path" class="path" role="group" aria-label="เลือกสัปดาห์"></div>
+      </div>
+      <section id="week-panel" class="card week" aria-labelledby="week-title"></section>
+    </section>
+
+    <!-- ===== Roadmap ===== -->
+    <section id="view-roadmap" class="view" data-view="roadmap" aria-label="Roadmap" hidden>
+      <div class="card roadmap" aria-labelledby="roadmap-title">
+        <div class="card-head roadmap-head">
+          <div>
+            <h2 id="roadmap-title"><span class="hl">Roadmap 6 เดือน</span></h2>
+            <p class="muted small">กดสัปดาห์ไหนก็ได้เพื่อเปิดภารกิจ</p>
+          </div>
+          <label class="field">
+            <span class="label">วันเริ่มแผน</span>
+            <input type="date" id="start-date-input" />
+          </label>
+          <img class="illo illo-md" src="illo/roadmap.svg" alt="" width="320" height="200" />
+        </div>
+        <ol id="roadmap-list" class="roadmap-list"></ol>
+      </div>
+      <div class="grid-2">
         <section class="card" aria-labelledby="history-title">
-          <h2 id="history-title">12 สัปดาห์ล่าสุด</h2>
+          <h2 id="history-title"><span class="hl">12 สัปดาห์ล่าสุด</span></h2>
           <div id="heatmap" class="heatmap" role="img" aria-label="ประวัติภารกิจประจำวัน"></div>
           <p id="heatmap-caption" class="muted small"></p>
-          <h3 class="sub-title">ทักษะ 4 ด้าน</h3>
+        </section>
+        <section class="card" aria-labelledby="skills-title">
+          <h2 id="skills-title"><span class="hl">ทักษะ 4 ด้าน</span></h2>
           <ul class="skills">
             <li><span>Web, JS และ TypeScript</span><span id="skill-pct-js" class="measured">0/0</span><div class="track"><div id="skill-bar-js" class="fill"></div></div></li>
             <li><span>React, SQL และ Backend API</span><span id="skill-pct-react" class="measured">0/0</span><div class="track"><div id="skill-bar-react" class="fill"></div></div></li>
@@ -158,11 +160,16 @@
             <li><span>English Speaking และ Interview</span><span id="skill-pct-en" class="measured">0/0</span><div class="track"><div id="skill-bar-en" class="fill"></div></div></li>
           </ul>
         </section>
-      </aside>
-    </div>
+      </div>
+    </section>
 
+    <!-- ===== ตัวช่วย ===== -->
+    <section id="view-help" class="view" data-view="help" aria-label="ตัวช่วย" hidden>
     <section id="helpers" class="card helpers" aria-labelledby="helpers-title">
-      <h2 id="helpers-title">ตัวช่วยให้เก่งไว</h2>
+      <div class="card-head">
+        <h2 id="helpers-title"><span class="hl">ตัวช่วยให้เก่งไว</span></h2>
+        <img class="illo illo-sm" src="illo/helpers.svg" alt="" width="200" height="160" />
+      </div>
       <ol class="methods">
         <li><strong>ลงมือก่อน ค่อยดูเฉลย</strong><span>เขียนเองให้ติดก่อน ติดเกิน 20 นาทีค่อยถาม AI ให้ใบ้ทีละขั้น ไม่ขอโค้ดทั้งก้อน</span></li>
         <li><strong>ทดสอบตัวเองทุกวัน</strong><span>กด "ให้ AI ทดสอบฉัน" ในการ์ดสัปดาห์ และสรุปจากความจำก่อนนอน การดึงความรู้ออกมาเองช่วยให้จำได้นานกว่าการอ่านซ้ำ</span></li>
@@ -185,15 +192,19 @@
         <li><a href="https://apps.ankiweb.net" target="_blank" rel="noopener">Anki</a><span>Flashcard ที่เลือกวันทบทวนให้เอง ใช้จำคำสั่ง ศัพท์ และคำตอบสัมภาษณ์</span></li>
       </ul>
     </section>
+    </section>
   </main>
 
   <footer class="foot container">
     <p id="backup-note" class="muted small"></p>
+    <p class="muted small">AI Tutor ใช้ Gemini ผ่าน Firebase และป้องกันการใช้ผิดด้วย reCAPTCHA (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a>, <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a>) · ภาพประกอบวาดใหม่ในสไตล์ line spot illustration</p>
   </footer>
+
+  <nav class="bottom-tabs" aria-label="หน้า"><a class="tab" href="#today" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>วันนี้</span></a><a class="tab" href="#week" data-view="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>สัปดาห์</span></a><a class="tab" href="#roadmap" data-view="roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c4 0 4-6 8-6s4-8 6-10"/><path d="M19 4v5M19 4h-4"/><circle cx="5" cy="20" r="1.5"/></svg><span>Roadmap</span></a><a class="tab" href="#help" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>ตัวช่วย</span></a></nav>
 
   <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
 
   <noscript><p class="container">หน้านี้ต้องเปิด JavaScript เพื่อเก็บความคืบหน้า</p></noscript>
-  <script src="app.js?v=20261208h"></script>
+  <script src="app.js?v=20261208i"></script>
 </body>
 </html>
