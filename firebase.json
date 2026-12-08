@@ -12,7 +12,8 @@
       "**/node_modules/**",
       "CLAUDE.md",
       "AGENTS.md",
-      ".agents/**"
+      ".agents/**",
+      "ROADMAP_100K.md"
     ]
   }
 }

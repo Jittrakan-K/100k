@@ -4,13 +4,13 @@
   const STORAGE_KEY = "roadmap_100k_quest_v1";
 
   const RANKS = [
-    { level: 1, minXp: 0, title: "CAD Apprentice (20K)" },
+    { level: 1, minXp: 0, title: "CAD Apprentice" },
     { level: 2, minXp: 250, title: "HTML & CSS Forger" },
     { level: 3, minXp: 600, title: "JS Mechanic" },
     { level: 4, minXp: 1050, title: "React Builder" },
     { level: 5, minXp: 1550, title: "SQL & API Architect" },
     { level: 6, minXp: 2100, title: "AI Systems Crafter" },
-    { level: 7, minXp: 2650, title: "Remote Ready (50K+)" },
+    { level: 7, minXp: 2650, title: "Remote Ready" },
     { level: 8, minXp: 3200, title: "100K Challenger" }
   ];
 
@@ -299,7 +299,7 @@
           week: 22,
           title: "Resume + LinkedIn สาย Tech/AI (ภาษาอังกฤษ)",
           boss: false,
-          prompt: "ช่วยแปลงประสบการณ์ Design Engineer (Orbray) + โปรเจค Full-Stack/AI ของฉันให้เป็น Resume 1 หน้าภาษาอังกฤษแบบ ATS-friendly และร่าง Headline/About สำหรับ LinkedIn",
+          prompt: "ช่วยแปลงประสบการณ์ Design Engineer (ออกแบบเครื่องกล) + โปรเจค Full-Stack/AI ของฉันให้เป็น Resume 1 หน้าภาษาอังกฤษแบบ ATS-friendly และร่าง Headline/About สำหรับ LinkedIn",
           tasks: [
             { id: "w22_1", cat: "handson", skill: "ai", xp: 50, text: "ทำ Resume 1 หน้าภาษาอังกฤษ (ATS-friendly) เน้นผลงานจริง + Tech Stack + ตัวเลข" },
             { id: "w22_2", cat: "handson", skill: "ai", xp: 40, text: "อัปเดต LinkedIn เป็นอังกฤษทั้งหมด และโพสต์แชร์โปรเจค Flagship พร้อมคลิป Demo" },
@@ -346,8 +346,13 @@
   function dateKey(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
+  // The study day ends at 04:00, so a session that runs past midnight still counts for that evening.
+  const DAY_START_HOUR = 4;
+  function studyNow() {
+    return new Date(Date.now() - DAY_START_HOUR * 3600000);
+  }
   function getTodayKey() {
-    return dateKey(new Date());
+    return dateKey(studyNow());
   }
   function parseKey(k) {
     const [y, m, d] = k.split("-").map(Number);
@@ -362,6 +367,7 @@
 
   // ---------- State ----------
   const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const isDateKey = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(parseKey(v).getTime());
 
   function defaultState() {
     return {
@@ -373,7 +379,7 @@
       startDate: "",
       lastBackup: "",
       theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
-      sound: true
+      sound: false // off by default: it is mostly used late at night
     };
   }
 
@@ -381,12 +387,15 @@
   function normalize(raw) {
     const s = defaultState();
     if (!isObj(raw)) return s;
-    ["completedTasks", "weekNotes", "dailyLogs", "focusLog"].forEach((k) => {
-      if (isObj(raw[k])) s[k] = raw[k];
-    });
-    if (Number.isFinite(raw.bonusXp)) s.bonusXp = raw.bonusXp;
-    if (typeof raw.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.startDate)) s.startDate = raw.startDate;
-    if (typeof raw.lastBackup === "string") s.lastBackup = raw.lastBackup;
+    // Keep only entries of the right shape, so a hand-edited backup can't turn sums into strings.
+    const pick = (obj, ok) => (isObj(obj) ? Object.fromEntries(Object.entries(obj).filter(([k, v]) => ok(v, k))) : {});
+    s.completedTasks = pick(raw.completedTasks, (v) => v === true);
+    s.weekNotes = pick(raw.weekNotes, (v) => typeof v === "string" && v !== "");
+    s.dailyLogs = pick(raw.dailyLogs, (v, k) => isDateKey(k) && isObj(v));
+    s.focusLog = pick(raw.focusLog, (v, k) => isDateKey(k) && Number.isFinite(v) && v > 0);
+    if (Number.isFinite(raw.bonusXp) && raw.bonusXp >= 0) s.bonusXp = raw.bonusXp;
+    if (isDateKey(raw.startDate)) s.startDate = raw.startDate;
+    if (isDateKey(raw.lastBackup)) s.lastBackup = raw.lastBackup;
     if (raw.theme === "light" || raw.theme === "dark") s.theme = raw.theme;
     if (typeof raw.sound === "boolean") s.sound = raw.sound;
     return s;
@@ -405,11 +414,16 @@
   let lastRankLevel = 1;
   let renderedDay = getTodayKey();
 
+  let saveWarned = false;
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      saveWarned = false;
     } catch (e) {
-      showToast("บันทึกไม่ได้ พื้นที่เก็บข้อมูลของเบราว์เซอร์เต็ม");
+      // Private mode or a full disk: say it once, not on every keystroke in the notes.
+      if (saveWarned) return;
+      saveWarned = true;
+      showToast("บันทึกลงเครื่องไม่ได้ (โหมดส่วนตัวหรือพื้นที่เต็ม) ดาวน์โหลด Backup เก็บไว้ก่อน");
     }
   }
 
@@ -524,7 +538,7 @@
 
   function calculateStreak() {
     const active = new Set(Object.keys(state.dailyLogs).filter((k) => habitsDone(state.dailyLogs[k]) > 0));
-    const cursor = new Date();
+    const cursor = studyNow();
     if (!active.has(dateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
     let streak = 0;
     while (active.has(dateKey(cursor))) {
@@ -687,6 +701,7 @@
         tile.dataset.week = w.week;
         tile.style.setProperty("--p", done / w.tasks.length);
         tile.setAttribute("aria-pressed", String(w.week === selectedWeek));
+        tile.tabIndex = w.week === selectedWeek ? 0 : -1;
         const notes = [`${done}/${w.tasks.length} ภารกิจ`];
         if (w.week === cur) notes.push("สัปดาห์ปัจจุบัน");
         if (w.week === sched) notes.push("ตามปฏิทิน");
@@ -1056,7 +1071,7 @@
     } catch (e) {
       saved = null;
     }
-    if (saved && saved.endAt && saved.duration) {
+    if (saved && Number.isFinite(saved.endAt) && Number.isFinite(saved.duration) && saved.duration > 0 && saved.duration <= 3600) {
       const match = Array.from(presets).find((b) => Number(b.dataset.mins) * 60 === saved.duration);
       if (match) {
         markActive(presets, match);
@@ -1103,9 +1118,10 @@
     });
     path.addEventListener("keydown", (e) => {
       const tile = e.target.closest(".tile");
-      if (!tile || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1, Home: -24, End: 24 }[e.key];
+      if (!tile || !step) return;
       e.preventDefault();
-      selectWeek(Number(tile.dataset.week) + (e.key === "ArrowRight" ? 1 : -1));
+      selectWeek(Number(tile.dataset.week) + step);
       path.querySelector(`[data-week="${selectedWeek}"]`).focus();
     });
     window.addEventListener("hashchange", () => {
@@ -1205,6 +1221,17 @@
       selectWeek(1);
       renderAll();
       showToast("ล้างข้อมูลแล้ว เริ่มใหม่ได้เลย");
+    });
+
+    // Another tab saved: take its progress instead of overwriting it with ours on the next click.
+    window.addEventListener("storage", (e) => {
+      if (e.key !== STORAGE_KEY) return;
+      state = loadState();
+      lastRankLevel = computeMetrics().rank.level;
+      applyTheme();
+      applySound();
+      $("start-date-input").value = state.startDate;
+      renderAll();
     });
 
     // Keep "today" honest when the tab stays open past midnight.
