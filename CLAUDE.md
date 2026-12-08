@@ -14,11 +14,11 @@ Personal 6-month (24-week) learning roadmap and interactive gamified HTML5 track
 ## Cross-AI Sync & Safe Deployment Rules
 1. Before reading/editing code (when a Git remote is configured), always run `git status` and `git pull --rebase origin <branch>` (with `-c http.sslBackend=openssl` on Windows if `GIT_SSL_CAINFO` is set).
 2. Before committing/deploying: run `node --check app.js`, bump `?v=YYYYMMDDx` in `index.html`, update `## Latest Status` below, and never stage `.env`, secrets, `.firebase/`, or `*.zip`.
-3. Push to GitHub FIRST (`git push origin <branch>`), then deploy to Firebase SECOND (`firebase.cmd deploy` on Windows) only when `.firebaserc` is configured. Never deploy from code behind `origin`.
+3. Deploys are automatic: every push to `main` runs `.github/workflows/firebase-deploy.yml`, which deploys to Firebase Hosting (needs the `FIREBASE_SERVICE_ACCOUNT_ROADTO100K` repo secret). Manual `firebase.cmd deploy` is only a fallback, and never from code behind `origin`.
 
 ## Latest Status
-- **Date:** 2026-12-07
-- **Completed:** Created initial 6-month roadmap (`ROADMAP_100K.md`) and gamified HTML5 tracker (`index.html`, `styles.css`, `app.js` with `?v=20261207a`), configured Firebase (`roadto100k`) + GitHub (`Jittrakan-K/100k`), and deployed live.
+- **Date:** 2026-12-08
+- **Completed:** Created initial 6-month roadmap (`ROADMAP_100K.md`) and gamified HTML5 tracker (`index.html`, `styles.css`, `app.js` with `?v=20261207a`), configured Firebase (`roadto100k`) + GitHub (`Jittrakan-K/100k`), and deployed live. 2026-12-08: added GitHub Actions auto-deploy to Firebase on push to `main`.
 - **Live URLs:**
   - GitHub Repo: https://github.com/Jittrakan-K/100k
   - Firebase Hosting: https://roadto100k.web.app
