@@ -11,7 +11,7 @@
   --accent-2: #a855f7;
   --emerald: #10b981;
   --amber: #f59e0b;
-  --rose: #f43f5e;
+  --rose: #fb7185;
   --boss: #fbbf24;
   --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
   --radius: 16px;
@@ -27,17 +27,22 @@
   --border-strong: rgba(15, 23, 42, 0.22);
   --text: #0f172a;
   --text-muted: #475569;
-  --accent: #0284c7;
+  --accent: #0369a1;
   --accent-2: #7c3aed;
-  --emerald: #059669;
-  --amber: #d97706;
+  --emerald: #047857;
+  --amber: #b45309;
   --rose: #e11d48;
-  --boss: #d97706;
+  --boss: #b45309;
   --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 * {
   box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 html, body {
@@ -836,6 +841,11 @@ body[data-theme="light"] {
   border-color: var(--accent);
 }
 
+.note-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 /* Resources & Golden Rules */
 .resources-grid {
   display: grid;
@@ -933,5 +943,18 @@ body[data-theme="light"] {
   }
   .milestones {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .toast {
+    animation: fadeOut 0.35s ease 2.4s forwards;
+  }
+  .btn:hover, .resource-link:hover {
+    transform: none;
   }
 }

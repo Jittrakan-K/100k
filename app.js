@@ -348,7 +348,7 @@
       collapsedWeeks: {},
       dailyLogs: {}, // { 'YYYY-MM-DD': { code: true, shadow: true, ... } }
       bonusXp: 0,
-      theme: "dark",
+      theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
       sound: true
     };
   }
@@ -425,8 +425,18 @@
   window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
 
+  const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+  // Keeps the visual "active" class and the screen-reader pressed state in sync.
+  function markActive(nodes, activeEl) {
+    nodes.forEach((n) => {
+      n.classList.toggle("active", n === activeEl);
+      n.setAttribute("aria-pressed", String(n === activeEl));
+    });
+  }
+
   function launchConfetti(count) {
-    if (!canvas || !ctx) return;
+    if (!canvas || !ctx || reduceMotion.matches) return;
     const colors = ["#38bdf8", "#a855f7", "#10b981", "#fbbf24", "#f43f5e", "#ffffff"];
     for (let i = 0; i < (count || 80); i++) {
       confettiPieces.push({
@@ -655,7 +665,9 @@
       const done = Boolean(todayLog[h.id]);
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.dataset.habit = h.id;
       btn.className = "habit-btn" + (done ? " done" : "");
+      btn.setAttribute("aria-pressed", String(done));
       btn.innerHTML = `
         <span class="habit-check">${done ? "✓" : ""}</span>
         <span>${h.label}</span>
@@ -668,6 +680,8 @@
         saveState();
         renderDailyHabits();
         renderHUD();
+        const again = container.querySelector(`[data-habit="${h.id}"]`);
+        if (again) again.focus();
         if (nextVal) {
           playTone("check");
           const allDoneToday = DAILY_HABITS.every((item) => state.dailyLogs[todayKey][item.id]);
@@ -738,12 +752,24 @@
             </div>
             <h3 class="week-title">${w.title}</h3>
           </div>
-          <span class="week-chevron">▼</span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
         `;
-        head.addEventListener("click", () => {
+        head.setAttribute("role", "button");
+        head.tabIndex = 0;
+        head.setAttribute("aria-expanded", String(!isCollapsed));
+        head.setAttribute("aria-controls", `week-body-${w.week}`);
+        const toggleWeek = () => {
           state.collapsedWeeks[w.week] = !state.collapsedWeeks[w.week];
           saveState();
           card.classList.toggle("collapsed");
+          head.setAttribute("aria-expanded", String(!state.collapsedWeeks[w.week]));
+        };
+        head.addEventListener("click", toggleWeek);
+        head.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleWeek();
+          }
         });
 
         const miniBar = document.createElement("div");
@@ -752,6 +778,7 @@
 
         const body = document.createElement("div");
         body.className = "week-body";
+        body.id = `week-body-${w.week}`;
 
         const ul = document.createElement("ul");
         ul.className = "task-list";
@@ -765,6 +792,7 @@
           checkbox.type = "checkbox";
           checkbox.checked = isDone;
           checkbox.id = `chk-${t.id}`;
+          checkbox.setAttribute("aria-label", t.text);
 
           const content = document.createElement("div");
           content.className = "task-content";
@@ -805,6 +833,9 @@
 
             renderHUD();
             renderRoadmap();
+            // The list was rebuilt; put focus back where the user was.
+            const again = document.getElementById(`chk-${t.id}`);
+            if (again) again.focus({ preventScroll: true });
           };
 
           checkbox.addEventListener("click", (e) => {
@@ -845,6 +876,7 @@
 
         const note = document.createElement("textarea");
         note.className = "note-input";
+        note.setAttribute("aria-label", `บันทึกของสัปดาห์ที่ ${w.week}`);
         note.placeholder = "📝 บันทึกสิ่งที่ได้เรียนรู้ / ลิงก์ GitHub Repo ของสัปดาห์นี้...";
         note.value = state.weekNotes[w.week] || "";
         note.addEventListener("input", () => {
@@ -907,10 +939,14 @@
   }
 
   // Focus Timer (Pomodoro)
+  // Counts down to a fixed end time (saved to localStorage), so a throttled
+  // background tab, a locked phone or a reload doesn't make it drift or vanish.
+  const TIMER_KEY = "roadmap_100k_timer_v1";
   let timerDuration = 25 * 60;
   let timerRemaining = timerDuration;
+  let timerEndAt = 0;
   let timerInterval = null;
-  let timerModeLabel = "โค้ด 25 นาที";
+  let timerModeLabel = "💻 โค้ด 25 นาที";
 
   function formatTime(sec) {
     const m = Math.floor(sec / 60);
@@ -927,22 +963,73 @@
     }
   }
 
+  function saveTimer() {
+    try {
+      if (timerEndAt) {
+        localStorage.setItem(TIMER_KEY, JSON.stringify({ endAt: timerEndAt, duration: timerDuration, label: timerModeLabel }));
+      } else {
+        localStorage.removeItem(TIMER_KEY);
+      }
+    } catch (e) {
+      // ignore storage errors
+    }
+  }
+
   function stopTimer() {
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
     }
+    timerEndAt = 0;
+    saveTimer();
     document.getElementById("timer-start-btn").textContent = "▶ เริ่มโฟกัส";
     updateTimerUI();
+  }
+
+  function finishTimer() {
+    stopTimer();
+    timerRemaining = timerDuration;
+    updateTimerUI();
+    state.bonusXp = (state.bonusXp || 0) + 15;
+    saveState();
+    renderHUD();
+    playTone("timer");
+    launchConfetti(50);
+    const msg = `⏱ จบรอบ "${timerModeLabel}" สำเร็จ! รับโบนัส +15 XP`;
+    showToast(msg, true);
+    if (document.hidden && "Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification("Quest to 100K", { body: msg });
+      } catch (e) {
+        // some mobile browsers only allow notifications from a service worker
+      }
+    }
+  }
+
+  function tick() {
+    timerRemaining = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+    if (timerRemaining <= 0) {
+      finishTimer();
+    } else {
+      updateTimerUI();
+    }
+  }
+
+  function runTimer(endAt) {
+    timerEndAt = endAt;
+    saveTimer();
+    document.getElementById("timer-start-btn").textContent = "⏸ หยุดชั่วคราว";
+    timerInterval = setInterval(tick, 1000);
+    tick();
   }
 
   function initTimer() {
     const presets = document.querySelectorAll(".preset-btn");
     presets.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
       btn.addEventListener("click", () => {
         stopTimer();
-        presets.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        markActive(presets, btn);
         timerDuration = Number(btn.dataset.mins) * 60;
         timerRemaining = timerDuration;
         timerModeLabel = btn.textContent.trim();
@@ -955,23 +1042,10 @@
         stopTimer();
         return;
       }
-      document.getElementById("timer-start-btn").textContent = "⏸ หยุดชั่วคราว";
-      timerInterval = setInterval(() => {
-        timerRemaining -= 1;
-        updateTimerUI();
-        if (timerRemaining <= 0) {
-          stopTimer();
-          timerRemaining = timerDuration;
-          updateTimerUI();
-          state.bonusXp = (state.bonusXp || 0) + 15;
-          saveState();
-          renderHUD();
-          playTone("timer");
-          launchConfetti(50);
-          showToast(`⏱ จบรอบ "${timerModeLabel}" สำเร็จ! รับโบนัส +15 XP`, true);
-        }
-      }, 1000);
-      updateTimerUI();
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+      runTimer(Date.now() + timerRemaining * 1000);
     });
 
     document.getElementById("timer-reset-btn").addEventListener("click", () => {
@@ -979,6 +1053,22 @@
       timerRemaining = timerDuration;
       updateTimerUI();
     });
+
+    // Resume a round that was running before a reload (or award it if it ended meanwhile).
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(TIMER_KEY) || "null");
+    } catch (e) {
+      saved = null;
+    }
+    if (saved && saved.endAt && saved.duration) {
+      timerDuration = saved.duration;
+      timerRemaining = timerDuration;
+      timerModeLabel = saved.label || timerModeLabel;
+      const match = Array.from(presets).find((b) => Number(b.dataset.mins) * 60 === timerDuration);
+      if (match) markActive(presets, match);
+      runTimer(saved.endAt);
+    }
   }
 
   // Controls & Toolbar
@@ -1014,6 +1104,7 @@
     const allBtn = document.createElement("button");
     allBtn.type = "button";
     allBtn.className = "tab-btn active";
+    allBtn.setAttribute("aria-pressed", "true");
     allBtn.dataset.month = "all";
     allBtn.textContent = "🗺️ ทั้งหมด 6 เดือน";
     monthTabs.appendChild(allBtn);
@@ -1022,6 +1113,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tab-btn";
+      btn.setAttribute("aria-pressed", "false");
       btn.dataset.month = String(m.month);
       btn.textContent = `เดือน ${m.month}`;
       monthTabs.appendChild(btn);
@@ -1030,8 +1122,7 @@
     monthTabs.addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
-      monthTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      markActive(monthTabs.querySelectorAll(".tab-btn"), btn);
       activeMonth = btn.dataset.month;
       renderRoadmap();
     });
@@ -1041,8 +1132,7 @@
     filterPills.addEventListener("click", (e) => {
       const pill = e.target.closest(".pill");
       if (!pill) return;
-      filterPills.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
+      markActive(filterPills.querySelectorAll(".pill"), pill);
       activeFilter = pill.dataset.filter;
       renderRoadmap();
     });
@@ -1051,12 +1141,8 @@
     document.getElementById("jump-next-btn").addEventListener("click", () => {
       activeMonth = "all";
       activeFilter = "all";
-      monthTabs.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.month === "all");
-      });
-      filterPills.querySelectorAll(".pill").forEach((p) => {
-        p.classList.toggle("active", p.dataset.filter === "all");
-      });
+      markActive(monthTabs.querySelectorAll(".tab-btn"), monthTabs.querySelector('[data-month="all"]'));
+      markActive(filterPills.querySelectorAll(".pill"), filterPills.querySelector('[data-filter="all"]'));
 
       let targetWeek = 1;
       for (const m of MONTHS) {
@@ -1076,7 +1162,7 @@
       renderRoadmap();
       const el = document.getElementById(`week-card-${targetWeek}`);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
         showToast(`🎯 พามาที่สัปดาห์ที่ ${targetWeek} (ภารกิจปัจจุบัน)`);
       }
     });
@@ -1118,6 +1204,10 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result));
+          if (!parsed || typeof parsed !== "object" || typeof parsed.completedTasks !== "object") {
+            throw new Error("not a backup");
+          }
+          if (!confirm("ข้อมูลในเครื่องนี้จะถูกแทนที่ด้วยไฟล์ Backup ทั้งหมด ดำเนินการต่อไหมครับ?")) return;
           state = Object.assign(defaultState(), parsed);
           saveState();
           applyTheme();

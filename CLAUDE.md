@@ -18,9 +18,9 @@ Personal 6-month (24-week) learning roadmap and interactive gamified HTML5 track
 
 ## Latest Status
 - **Date:** 2026-12-08
-- **Completed:** Created initial 6-month roadmap (`ROADMAP_100K.md`) and gamified HTML5 tracker (`index.html`, `styles.css`, `app.js` with `?v=20261207a`), configured Firebase (`roadto100k`) + GitHub (`Jittrakan-K/100k`), and deployed live. 2026-12-08: added GitHub Actions auto-deploy to Firebase on push to `main`.
+- **Completed:** Created initial 6-month roadmap (`ROADMAP_100K.md`) and gamified HTML5 tracker (`index.html`, `styles.css`, `app.js` with `?v=20261207a`), configured Firebase (`roadto100k`) + GitHub (`Jittrakan-K/100k`), and deployed live. 2026-12-08: added GitHub Actions auto-deploy to Firebase on push to `main`. 2026-12-08 (`?v=20261208a`): accessibility + quick fixes (keyboard-operable week cards, labelled checkboxes/notes, aria-pressed toggles, live toasts, focus rings, AA contrast in light mode), drift-free focus timer that survives reload, favicon + meta tags, no theme flash, reduced-motion support, safer Restore.
 - **Live URLs:**
   - GitHub Repo: https://github.com/Jittrakan-K/100k
   - Firebase Hosting: https://roadto100k.web.app
   - GitHub Pages (if enabled): https://jittrakan-k.github.io/100k/
-- **Pending:** Optional cloud sync of checklist progress to Firestore (currently saved in `localStorage` with JSON Backup/Restore).
+- **Pending:** Plan start date / schedule tracking; installable PWA; optional cloud sync of checklist progress to Firestore (currently saved in `localStorage` with JSON Backup/Restore).
