@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>100K | แผน 24 สัปดาห์สู่ Remote Full-Stack / AI Engineer</title>
   <meta name="description" content="แผน 24 สัปดาห์ จากวิศวกรออกแบบเครื่องกลสู่ Remote Full-Stack / AI Engineer พร้อมเช็กลิสต์รายสัปดาห์ ภารกิจประจำวัน และตัวจับเวลาโฟกัส" />
-  <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f1ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#16181c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)" />
   <meta property="og:title" content="100K, แผน 24 สัปดาห์" />
   <meta property="og:description" content="แผน 24 สัปดาห์สู่งาน Remote Full-Stack / AI Engineer" />
   <meta property="og:type" content="website" />
@@ -22,52 +22,52 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261208c" />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css?v=20261208d" />
+  <link rel="stylesheet" href="base.css?v=20261208d" />
+  <link rel="stylesheet" href="styles.css?v=20261208d" />
 </head>
 <body>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <a class="skip" href="#week-panel">ข้ามไปที่ภารกิจสัปดาห์นี้</a>
 
   <header class="bar container">
     <a class="wordmark" href="#" aria-label="100K หน้าแรก">100K</a>
-    <p class="bar-sub">แผน 24 สัปดาห์สู่ Remote Full-Stack / AI Engineer</p>
-    <div class="bar-actions">
-      <button type="button" id="theme-toggle-btn" class="btn btn-quiet">โหมดสว่าง</button>
-      <button type="button" id="sound-toggle-btn" class="btn btn-quiet">เปิดเสียง</button>
-      <details id="data-menu" class="menu">
-        <summary class="btn btn-quiet">ข้อมูล</summary>
-        <div class="menu-panel">
-          <button type="button" id="export-btn" class="menu-item">ดาวน์โหลด Backup</button>
-          <button type="button" id="import-btn" class="menu-item">กู้คืนจาก Backup</button>
-          <input type="file" id="import-file-input" accept="application/json" hidden />
-          <button type="button" id="reset-btn" class="menu-item menu-danger">ล้างความคืบหน้าทั้งหมด</button>
-        </div>
-      </details>
-    </div>
+    <details id="data-menu" class="menu">
+      <summary class="btn btn-quiet">ตั้งค่า</summary>
+      <div class="menu-panel">
+        <button type="button" id="theme-toggle-btn" class="menu-item" aria-pressed="false">โหมดสว่าง</button>
+        <button type="button" id="sound-toggle-btn" class="menu-item" aria-pressed="false">เสียงเอฟเฟกต์</button>
+        <button type="button" id="export-btn" class="menu-item">ดาวน์โหลด Backup</button>
+        <button type="button" id="import-btn" class="menu-item">กู้คืนจาก Backup</button>
+        <input type="file" id="import-file-input" accept="application/json" hidden />
+        <button type="button" id="reset-btn" class="menu-item menu-danger">ล้างความคืบหน้าทั้งหมด</button>
+      </div>
+    </details>
   </header>
 
   <main class="container">
-    <section class="status" aria-label="สถานะ">
-      <div class="rank">
+    <div class="top">
+      <section class="status" aria-label="ระดับ">
         <h1 id="rank-badge">Lv.1 CAD Apprentice</h1>
-        <div class="xp">
-          <div class="track"><div id="xp-bar-fill" class="fill"></div></div>
-          <p id="xp-text" class="xp-text measure">0 / 250 XP</p>
+        <p class="reading xp-reading"><span id="xp-total">0</span><span class="unit">XP</span></p>
+        <div class="track xp-track"><div id="xp-bar-fill" class="fill"></div></div>
+        <p id="xp-text" class="xp-text">0 / 250 XP</p>
+        <p id="schedule-text" class="schedule" aria-live="polite"></p>
+      </section>
+
+      <section class="panel today" aria-labelledby="today-title">
+        <div class="panel-head">
+          <h2 id="today-title">วันนี้</h2>
+          <p class="muted"><span id="today-date-label"></span>, ต่อเนื่อง <span id="stat-streak" class="measured">0</span> วัน</p>
         </div>
-      </div>
-      <dl class="figures">
-        <div><dt>XP สะสม</dt><dd id="stat-xp" class="measure">0</dd></div>
-        <div><dt>ภารกิจ</dt><dd id="stat-quests" class="measure">0/74</dd></div>
-        <div><dt>บอสที่ผ่าน</dt><dd id="stat-bosses" class="measure">0/6</dd></div>
-        <div><dt>ทำต่อเนื่อง</dt><dd id="stat-streak" class="measure">0</dd></div>
-      </dl>
-    </section>
+        <div id="daily-habits-grid" class="habits"></div>
+      </section>
+    </div>
 
     <section class="map" aria-labelledby="map-title">
       <div class="map-head">
         <div>
-          <h2 id="map-title">แผนที่ 24 สัปดาห์</h2>
+          <h2 id="map-title">24 สัปดาห์</h2>
           <p id="overall-pct" class="muted">เสร็จแล้ว 0% ของแผน</p>
         </div>
         <div class="map-tools">
@@ -75,15 +75,16 @@
             <span class="label">วันเริ่มแผน</span>
             <input type="date" id="start-date-input" />
           </label>
-          <button type="button" id="jump-next-btn" class="btn btn-primary">ไปสัปดาห์ปัจจุบัน</button>
+          <button type="button" id="jump-next-btn" class="btn">ไปสัปดาห์ปัจจุบัน</button>
         </div>
       </div>
-      <p id="schedule-text" class="schedule" aria-live="polite"></p>
       <div id="path" class="path" role="group" aria-label="เลือกสัปดาห์"></div>
       <p class="legend muted">
-        <span class="key key-done" aria-hidden="true"></span> เสร็จ
-        <span class="key key-part" aria-hidden="true"></span> ทำไปบางส่วน
-        <span class="key key-sched" aria-hidden="true"></span> สัปดาห์ตามปฏิทิน
+        <span><span class="key key-done" aria-hidden="true"></span>เสร็จ</span>
+        <span><span class="key key-part" aria-hidden="true"></span>ทำไปบางส่วน</span>
+        <span><span class="key key-now" aria-hidden="true"></span>สัปดาห์ที่ทำอยู่</span>
+        <span><span class="key key-sched" aria-hidden="true"></span>ตามปฏิทิน</span>
+        <span><span class="key key-boss" aria-hidden="true">บอส</span>สัปดาห์บอส</span>
       </p>
     </section>
 
@@ -91,14 +92,6 @@
       <section id="week-panel" class="week" aria-labelledby="week-title"></section>
 
       <aside class="side">
-        <section class="panel" aria-labelledby="today-title">
-          <div class="panel-head">
-            <h2 id="today-title">วันนี้</h2>
-            <p id="today-date-label" class="muted"></p>
-          </div>
-          <div id="daily-habits-grid" class="habits"></div>
-        </section>
-
         <section class="panel timer" aria-labelledby="timer-title">
           <h2 id="timer-title">จับเวลาโฟกัส</h2>
           <div class="presets" role="group" aria-label="ความยาวรอบ">
@@ -106,8 +99,8 @@
             <button type="button" class="preset-btn" data-mins="15" aria-pressed="false">อังกฤษ 15 นาที</button>
             <button type="button" class="preset-btn" data-mins="5" data-kind="break" aria-pressed="false">พัก 5 นาที</button>
           </div>
-          <p id="timer-display" class="timer-display measure" role="timer" aria-live="off">25:00</p>
-          <div class="track"><div id="timer-bar" class="fill"></div></div>
+          <p id="timer-display" class="reading" role="timer" aria-live="off">25:00</p>
+          <div class="track cool"><div id="timer-bar" class="fill"></div></div>
           <div class="timer-controls">
             <button type="button" id="timer-start-btn" class="btn btn-primary">เริ่ม</button>
             <button type="button" id="timer-reset-btn" class="btn">รีเซ็ต</button>
@@ -119,23 +112,19 @@
           <h2 id="history-title">12 สัปดาห์ล่าสุด</h2>
           <div id="heatmap" class="heatmap" role="img" aria-label="ประวัติภารกิจประจำวัน"></div>
           <p id="heatmap-caption" class="muted small"></p>
-        </section>
-
-        <section class="panel" aria-labelledby="skills-title">
-          <h2 id="skills-title">ทักษะ 4 ด้าน</h2>
-          <ul class="skills">
-            <li><span>Web, JS และ TypeScript</span><span id="skill-pct-js" class="measure">0/0</span><div class="track"><div id="skill-bar-js" class="fill"></div></div></li>
-            <li><span>React, SQL และ Backend API</span><span id="skill-pct-react" class="measure">0/0</span><div class="track"><div id="skill-bar-react" class="fill"></div></div></li>
-            <li><span>AI Engineering และ Portfolio</span><span id="skill-pct-ai" class="measure">0/0</span><div class="track"><div id="skill-bar-ai" class="fill"></div></div></li>
-            <li><span>English Speaking และ Interview</span><span id="skill-pct-en" class="measure">0/0</span><div class="track"><div id="skill-bar-en" class="fill"></div></div></li>
+          <ul class="skills" aria-label="ทักษะ 4 ด้าน">
+            <li><span>Web, JS และ TypeScript</span><span id="skill-pct-js" class="measured">0/0</span><div class="track"><div id="skill-bar-js" class="fill"></div></div></li>
+            <li><span>React, SQL และ Backend API</span><span id="skill-pct-react" class="measured">0/0</span><div class="track"><div id="skill-bar-react" class="fill"></div></div></li>
+            <li><span>AI Engineering และ Portfolio</span><span id="skill-pct-ai" class="measured">0/0</span><div class="track"><div id="skill-bar-ai" class="fill"></div></div></li>
+            <li><span>English Speaking และ Interview</span><span id="skill-pct-en" class="measured">0/0</span><div class="track"><div id="skill-bar-en" class="fill"></div></div></li>
           </ul>
         </section>
       </aside>
     </div>
 
-    <section class="resources" aria-labelledby="res-title">
-      <h2 id="res-title">แหล่งเรียนฟรี</h2>
-      <ul class="res-list">
+    <details class="resources">
+      <summary><h2 id="res-title">แหล่งเรียนฟรี</h2></summary>
+      <ul class="res-list" aria-labelledby="res-title">
         <li><a href="https://www.theodinproject.com" target="_blank" rel="noopener">The Odin Project</a><span>เรียน Web, JS และ React แบบลงมือทำจริง เป็นภาษาอังกฤษ</span></li>
         <li><a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp</a><span>แบบฝึกหัด HTML, CSS และ JS แบบโต้ตอบทีละขั้น เหมาะกับมือใหม่</span></li>
         <li><a href="https://react.dev/learn" target="_blank" rel="noopener">React Docs</a><span>คู่มือ React ทางการ อ่านง่าย มีสนามลองเขียนโค้ดในหน้าเว็บ</span></li>
@@ -143,7 +132,7 @@
         <li><a href="https://sqlbolt.com" target="_blank" rel="noopener">SQLBolt</a><span>เรียนคำสั่ง SQL ผ่านแบบฝึกหัดโต้ตอบ จบพื้นฐานได้ในไม่กี่ชั่วโมง</span></li>
         <li><a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Gemini API Docs</a><span>สร้างฟีเจอร์ AI, Structured Output และ RAG สำหรับเดือนที่ 5</span></li>
       </ul>
-    </section>
+    </details>
   </main>
 
   <footer class="foot container">
@@ -153,6 +142,6 @@
   <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
 
   <noscript><p class="container">หน้านี้ต้องเปิด JavaScript เพื่อเก็บความคืบหน้า</p></noscript>
-  <script src="app.js?v=20261208c"></script>
+  <script src="app.js?v=20261208d"></script>
 </body>
 </html>

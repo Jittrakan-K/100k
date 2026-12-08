@@ -442,7 +442,7 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         const t = now + i * 0.08;
-        osc.type = "square"; // 8-bit voice, to match the pixel map
+        osc.type = "square";
         osc.frequency.setValueAtTime(freq, t);
         gain.gain.setValueAtTime(0.0001, t);
         gain.gain.exponentialRampToValueAtTime(0.04, t + 0.02);
@@ -457,54 +457,7 @@
     }
   }
 
-  // ---------- Pixel confetti ----------
-  const canvas = $("confetti-canvas");
-  const ctx = canvas ? canvas.getContext("2d") : null;
   const reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-  let pieces = [];
-  let confettiAnim = null;
-
-  function resizeCanvas() {
-    if (!canvas) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  window.addEventListener("resize", resizeCanvas);
-  resizeCanvas();
-
-  function launchConfetti(count) {
-    if (!ctx || reduceMotion.matches) return;
-    const cs = getComputedStyle(document.documentElement);
-    const colors = ["--color-accent", "--color-accent-2", "--color-ink"].map((v) => cs.getPropertyValue(v).trim());
-    for (let i = 0; i < count; i++) {
-      pieces.push({
-        x: Math.random() * canvas.width,
-        y: -10 - Math.random() * 120,
-        s: 4 + Math.floor(Math.random() * 3) * 2,
-        color: colors[i % colors.length],
-        vx: (Math.random() - 0.5) * 3,
-        vy: 2 + Math.random() * 3,
-        life: 150 + Math.random() * 60
-      });
-    }
-    if (!confettiAnim) animateConfetti();
-  }
-
-  function animateConfetti() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces = pieces.filter((p) => p.life > 0 && p.y < canvas.height + 20);
-    pieces.forEach((p) => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.06;
-      p.life -= 1;
-      ctx.globalAlpha = Math.min(1, p.life / 40);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
-    });
-    ctx.globalAlpha = 1;
-    confettiAnim = pieces.length ? requestAnimationFrame(animateConfetti) : null;
-  }
 
   // ---------- Toast ----------
   function showToast(message) {
@@ -582,41 +535,27 @@
   }
 
   // ---------- Rendering ----------
-  function setFigure(id, value, unit) {
-    const el = $(id);
-    el.textContent = value;
-    if (unit) {
-      const u = document.createElement("span");
-      u.className = "unit";
-      u.textContent = unit;
-      el.appendChild(u);
-    }
-  }
-
   function renderHUD() {
     const m = computeMetrics();
     if (m.rank.level > lastRankLevel) {
       showToast(`เลื่อนระดับ! Lv.${m.rank.level} ${m.rank.title}`);
-      launchConfetti(110);
       playTone("boss");
     }
     lastRankLevel = m.rank.level;
 
     $("rank-badge").textContent = `Lv.${m.rank.level} ${m.rank.title}`;
+    $("xp-total").textContent = m.totalXp;
     let pct = 1;
     if (m.nextRank) {
       pct = (m.totalXp - m.rank.minXp) / (m.nextRank.minXp - m.rank.minXp);
-      $("xp-text").textContent = `${m.totalXp} / ${m.nextRank.minXp} XP, อีก ${m.nextRank.minXp - m.totalXp} XP ถึง Lv.${m.nextRank.level}`;
+      $("xp-text").textContent = `อีก ${m.nextRank.minXp - m.totalXp} XP ถึง Lv.${m.nextRank.level} (${m.nextRank.minXp} XP)`;
     } else {
-      $("xp-text").textContent = `${m.totalXp} XP, ระดับสูงสุดแล้ว`;
+      $("xp-text").textContent = "ระดับสูงสุดแล้ว";
     }
     $("xp-bar-fill").style.transform = `scaleX(${Math.min(1, pct)})`;
 
-    setFigure("stat-xp", m.totalXp, "XP");
-    setFigure("stat-quests", m.doneCount, `/${ALL_TASKS.length}`);
-    setFigure("stat-bosses", m.bossDone, "/6");
-    setFigure("stat-streak", m.streak, "วัน");
-    $("overall-pct").textContent = `เสร็จแล้ว ${m.overallPct}% ของแผน`;
+    $("stat-streak").textContent = m.streak;
+    $("overall-pct").textContent = `เสร็จ ${m.doneCount}/${ALL_TASKS.length} ภารกิจ, บอส ${m.bossDone}/6, รวม ${m.overallPct}%`;
 
     ["js", "react", "ai", "en"].forEach((key) => {
       const s = m.skills[key];
@@ -633,7 +572,7 @@
     const sched = scheduledWeek();
     const cur = currentWeek();
     if (sched === null) {
-      el.textContent = "ใส่วันเริ่มแผน แล้วจะรู้ว่าเร็วหรือช้ากว่าแผนกี่สัปดาห์";
+      el.innerHTML = '<button type="button" class="link-btn" data-set-start>ใส่วันเริ่มแผน</button> แล้วจะรู้ว่าเร็วหรือช้ากว่าแผนกี่สัปดาห์';
     } else if (sched === 0) {
       el.textContent = `แผนจะเริ่ม ${thaiDate(state.startDate)}`;
     } else if (cur === null) {
@@ -661,16 +600,6 @@
     el.dataset.state = days >= 7 ? "stale" : "";
   }
 
-  // 7 x 7 pixel walker and flag, drawn on a grid so they stay crisp at any size.
-  const px = (cells, cls) => cells.map(([x, y, w, h]) => `<rect class="${cls}" x="${x}" y="${y}" width="${w || 1}" height="${h || 1}"/>`).join("");
-  const SPRITE_SVG = `<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">${px([[2, 0, 3, 2], [2, 4, 1, 2], [4, 4, 1, 2], [1, 6, 2, 1], [4, 6, 2, 1]], "px-ink")}${px([[1, 2, 5, 2], [0, 3, 1, 1], [6, 3, 1, 1]], "px-acc")}</svg>`;
-  const FLAG_SVG = `<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">${px([[2, 0, 1, 7]], "px-pole")}${px([[3, 0, 3, 3]], "px-flag")}</svg>`;
-
-  const sprite = document.createElement("div");
-  sprite.className = "sprite";
-  sprite.innerHTML = SPRITE_SVG;
-  let spriteWeek = null;
-
   function renderPath() {
     const path = $("path");
     const cur = currentWeek();
@@ -687,22 +616,15 @@
         const done = weekDone(w);
         monthDone += done;
         monthTotal += w.tasks.length;
-        const cell = document.createElement("div");
-        cell.className = "cell";
-        const slot = document.createElement("div");
-        slot.className = "slot";
-        if (w.week === cur) slot.appendChild(sprite);
-        else if (w.boss) slot.innerHTML = FLAG_SVG;
-        if (w.boss && done === w.tasks.length) slot.classList.add("won");
-
         const tile = document.createElement("button");
         tile.type = "button";
-        tile.className = "tile" + (done === w.tasks.length ? " done" : "") + (w.boss ? " boss" : "");
+        tile.className = "tile" + (done === w.tasks.length ? " done" : "") + (w.boss ? " boss" : "") + (w.week === cur ? " now" : "") + (w.week === sched ? " sched" : "");
         tile.dataset.week = w.week;
         tile.style.setProperty("--p", done / w.tasks.length);
         tile.setAttribute("aria-pressed", String(w.week === selectedWeek));
         tile.tabIndex = w.week === selectedWeek ? 0 : -1;
         const notes = [`${done}/${w.tasks.length} ภารกิจ`];
+        if (w.boss) notes.push("สัปดาห์บอส");
         if (w.week === cur) notes.push("สัปดาห์ปัจจุบัน");
         if (w.week === sched) notes.push("ตามปฏิทิน");
         tile.setAttribute("aria-label", `สัปดาห์ที่ ${w.week} ${w.title}, ${notes.join(", ")}`);
@@ -711,27 +633,20 @@
         num.className = "tile-num";
         num.textContent = w.week;
         tile.appendChild(num);
-
-        const mark = document.createElement("span");
-        mark.className = "sched" + (w.week === sched ? " on" : "");
-        mark.setAttribute("aria-hidden", "true");
-        cell.append(slot, tile, mark);
-        row.appendChild(cell);
+        if (w.boss) {
+          const tag = document.createElement("span");
+          tag.className = "tile-boss";
+          tag.textContent = "บอส";
+          tile.appendChild(tag);
+        }
+        row.appendChild(tile);
       });
       const label = document.createElement("p");
       label.className = "month-label";
-      label.innerHTML = `เดือน ${mo.month} <span class="measure">${Math.round((monthDone / monthTotal) * 100)}%</span>`;
+      label.innerHTML = `เดือน ${mo.month} <span class="measured">${Math.round((monthDone / monthTotal) * 100)}%</span>`;
       group.append(row, label);
       path.appendChild(group);
     });
-    if (spriteWeek !== null && spriteWeek !== cur) replay(sprite, "land");
-    spriteWeek = cur;
-  }
-
-  function replay(el, cls) {
-    el.classList.remove("land", "hop");
-    void el.offsetWidth; // restart the keyframe
-    el.classList.add(cls);
   }
 
   function renderWeek() {
@@ -748,7 +663,7 @@
       </div>
       <h2 id="week-title" tabindex="-1">${esc(w.title)}</h2>
       <p class="goal">เป้าหมายเดือนนี้: ${esc(w.monthGoal)}</p>
-      <p class="week-count"><span class="measure">${done}/${w.tasks.length}</span> ภารกิจเสร็จแล้ว</p>
+      <p class="week-count"><span class="measured">${done}/${w.tasks.length}</span> ภารกิจเสร็จแล้ว</p>
       <ul class="tasks"></ul>
       <div class="prompt">
         <div class="prompt-head">
@@ -771,7 +686,7 @@
         <input type="checkbox" id="chk-${t.id}"${isDone ? " checked" : ""} />
         <label for="chk-${t.id}">
           <span class="task-text">${esc(t.text)}</span>
-          <span class="task-meta">${CATEGORY[t.cat]} <span class="measure">+${t.xp} XP</span></span>
+          <span class="task-meta">${CATEGORY[t.cat]} <span class="measured">+${t.xp}</span></span>
         </label>`;
       li.querySelector("input").addEventListener("change", (e) => toggleTask(w, t, e.target.checked));
       ul.appendChild(li);
@@ -799,17 +714,14 @@
     if (checked) {
       if (!wasDone && isWeekDone(w)) {
         playTone("boss");
-        launchConfetti(w.boss ? 120 : 60);
         showToast(w.boss ? `ปราบบอสเดือนที่ ${w.month} สำเร็จ` : `เคลียร์สัปดาห์ที่ ${w.week} ครบแล้ว`);
       } else {
         playTone("check");
-        showToast(`+${t.xp} XP`);
       }
     }
     renderHUD();
     renderPath();
     renderWeek();
-    if (checked) replay(sprite, "hop");
     const again = $(`chk-${t.id}`);
     if (again) again.focus({ preventScroll: true });
   }
@@ -851,7 +763,7 @@
       btn.dataset.habit = h.id;
       btn.className = "habit" + (done ? " done" : "");
       btn.setAttribute("aria-pressed", String(done));
-      btn.innerHTML = `<span class="box" aria-hidden="true"></span><span class="habit-label">${esc(h.label)}</span><span class="measure">+${h.xp}</span>`;
+      btn.innerHTML = `<span class="box" aria-hidden="true"></span><span class="habit-label">${esc(h.label)}</span><span class="measured">+${h.xp}</span>`;
       box.appendChild(btn);
     });
   }
@@ -872,11 +784,9 @@
     if (state.dailyLogs[key] && state.dailyLogs[key][id]) {
       if (habitsDone(state.dailyLogs[key]) === DAILY_HABITS.length) {
         showToast("ครบภารกิจประจำวันแล้ว");
-        launchConfetti(50);
         playTone("boss");
       } else {
         playTone("check");
-        showToast(`+${DAILY_HABITS.find((h) => h.id === id).xp} XP`);
       }
     }
   }
@@ -994,7 +904,6 @@
       saveState();
       renderHUD();
       renderHeatmap();
-      launchConfetti(40);
       msg += `, +${FOCUS_XP} XP`;
     } else {
       msg += " ได้เวลากลับมาโฟกัส";
@@ -1090,10 +999,10 @@
   function initControls() {
     const applyTheme = () => {
       document.documentElement.setAttribute("data-theme", state.theme);
-      $("theme-toggle-btn").textContent = state.theme === "dark" ? "โหมดสว่าง" : "โหมดมืด";
+      $("theme-toggle-btn").setAttribute("aria-pressed", String(state.theme === "light"));
     };
     const applySound = () => {
-      $("sound-toggle-btn").textContent = state.sound ? "ปิดเสียง" : "เปิดเสียง";
+      $("sound-toggle-btn").setAttribute("aria-pressed", String(state.sound));
     };
     applyTheme();
     applySound();
@@ -1135,6 +1044,14 @@
       if (!cur) showToast("ครบทั้ง 24 สัปดาห์แล้ว");
       $("week-panel").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
       $("week-title").focus({ preventScroll: true });
+    });
+
+    $("schedule-text").addEventListener("click", (e) => {
+      if (!e.target.closest("[data-set-start]")) return;
+      const input = $("start-date-input");
+      input.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
+      input.focus({ preventScroll: true });
+      if (input.showPicker) try { input.showPicker(); } catch (err) { /* needs a user gesture in some browsers */ }
     });
 
     const startInput = $("start-date-input");
