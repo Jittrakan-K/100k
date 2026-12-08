@@ -1566,7 +1566,9 @@
   }
 
   // ---------- AI Tutor (Gemini via Firebase AI Logic, guarded by App Check) ----------
-  const TUTOR_MODEL = "gemini-3.8-flash";
+  // flash-lite: on the free tier the larger models answer 429 "overloaded" (checked 2026-12-08).
+  const TUTOR_MODEL = "gemini-3.5-flash-lite";
+  const TUTOR_TIMEOUT_MS = 60000;
   const RECAPTCHA_KEY = "6LeqaEIuAAAAACQpavc9Lbkwp7V8Q0d16I8lkzdE";
   let aiReady = null;
   const chats = {}; // week -> { chat, log: [{who, text}] }, this tab only
@@ -1622,16 +1624,18 @@
         entry.log.push({ who: "me", text });
         const reply = { who: "ai", text: "" };
         entry.log.push(reply);
-        return entry.chat.sendMessageStream(text).then(async (res) => {
+        const streamed = entry.chat.sendMessageStream(text).then(async (res) => {
           for await (const chunk of res.stream) {
             reply.text += chunk.text();
             if (selectedWeek === w.week) drawLog($("week-panel"), entry);
           }
         });
+        const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), TUTOR_TIMEOUT_MS));
+        return Promise.race([streamed, timeout]);
       })
       .catch((err) => {
         const msg = String((err && (err.code || err.message)) || err);
-        const why = /quota|429|exhausted/i.test(msg) ? "ใช้โควตาฟรีวันนี้หมดแล้ว ลองใหม่พรุ่งนี้" : /app-check|appCheck|recaptcha/i.test(msg) ? "ระบบป้องกันการใช้ผิด (App Check) ยังไม่ผ่าน ลองรีเฟรชหน้า" : "เรียก AI ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่";
+        const why = /overloaded/i.test(msg) ? "ระบบ AI ฟรีคนใช้เยอะอยู่ ลองใหม่อีกสักครู่" : /timeout/i.test(msg) ? "AI ตอบช้าเกินไป ลองถามใหม่อีกครั้ง" : /quota|429|exhausted/i.test(msg) ? "ใช้โควตาฟรีวันนี้หมดแล้ว ลองใหม่พรุ่งนี้" : /app-check|appCheck|recaptcha/i.test(msg) ? "ระบบป้องกันการใช้ผิด (App Check) ยังไม่ผ่าน ลองรีเฟรชหน้า" : "เรียก AI ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่";
         const entry = chats[w.week];
         if (entry) {
           if (entry.log.length && !entry.log[entry.log.length - 1].text) entry.log.pop();
