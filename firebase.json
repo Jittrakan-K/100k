@@ -13,7 +13,11 @@
       "CLAUDE.md",
       "AGENTS.md",
       ".agents/**",
-      "ROADMAP_100K.md"
+      "ROADMAP_100K.md",
+      "firestore.rules"
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }
