@@ -5,11 +5,11 @@
 /* Hallmark · dropped #month-tabs, #filter-pills, #expand-all-btn, #collapse-all-btn, #roadmap-container · the 24-week map now picks the week; one week shows at a time */
 /* Hallmark · dropped #ms-1 to #ms-4 · the salary ladder showed an employer name and pay on a public page, and its logic did not track the plan */
 /* Hallmark · answered: light colourway kept because the tracker already had a theme toggle; Rim only names dark colourways */
-@import url("./tokens.css?v=20261208b");
-@import url("./base.css?v=20261208b");
+@import url("./tokens.css?v=20261208c");
+@import url("./base.css?v=20261208c");
 
 body { line-height: 1.6; }
-h1, h2, h3 { letter-spacing: -0.01em; }
+h1, h2, h3 { letter-spacing: 0; line-height: 1.3; }
 .label { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 .muted { color: var(--color-muted); }
 .small { font-size: var(--text-sm); }
@@ -91,7 +91,7 @@ main { padding-bottom: var(--space-2xl); }
 }
 .field input:hover { border-color: var(--color-ink); }
 .schedule { margin-top: var(--space-sm); color: var(--color-ink-2); }
-.schedule[data-state="behind"] { color: var(--color-accent); }
+.schedule[data-state="behind"] { color: var(--color-accent-text); }
 .schedule:empty { display: none; }
 
 .path { margin-top: var(--space-lg); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); }
@@ -142,7 +142,7 @@ main { padding-bottom: var(--space-2xl); }
 .week { scroll-margin-top: var(--space-lg); }
 .week-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
 .week-nav { display: flex; gap: var(--space-xs); }
-.week h2 { font-size: var(--text-2xl); margin-top: var(--space-sm); }
+.week h2 { font-size: var(--text-2xl); margin-top: var(--space-sm); max-width: none; }
 .week h2:focus { outline: none; }
 .goal { margin-top: var(--space-xs); color: var(--color-muted); max-width: 60ch; }
 .week-count { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
@@ -169,14 +169,14 @@ main { padding-bottom: var(--space-2xl); }
 .prompt::after { right: calc(-1 * var(--space-xs)); bottom: calc(-1 * var(--space-xs)); border-width: 0 1px 1px 0; }
 .prompt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
 .prompt h3 { font-size: var(--text-md); }
-.prompt-text { margin-top: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.7; }
+.prompt-text { margin-top: var(--space-sm); color: var(--color-ink-2); line-height: 1.7; }
 
 .note { display: flex; flex-direction: column; gap: var(--space-xs); margin-top: var(--space-xl); }
 .note-input {
   min-height: 96px; padding: var(--space-sm); resize: vertical;
   border: var(--rule-hair) solid var(--color-muted); border-radius: 0; background: var(--color-paper); color: var(--color-ink);
 }
-.note-input::placeholder { color: var(--color-muted-2); }
+.note-input::placeholder { color: var(--color-muted); }
 .note-input:hover { border-color: var(--color-ink); }
 
 /* ---------- Side panels ---------- */
@@ -244,7 +244,7 @@ main { padding-bottom: var(--space-2xl); }
 .res-list a:hover { text-decoration-color: var(--color-accent); }
 .res-list span { color: var(--color-muted); }
 .foot { padding-block: 0 var(--space-2xl); }
-.foot [data-state="stale"] { color: var(--color-accent); }
+.foot [data-state="stale"] { color: var(--color-accent-text); }
 
 /* ---------- Toast and confetti ---------- */
 #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: var(--z-modal); }
@@ -269,4 +269,5 @@ main { padding-bottom: var(--space-2xl); }
   .res-list li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .bar-actions .btn { padding-inline: var(--space-xs); }
   .toast-container { left: var(--space-md); right: var(--space-md); align-items: stretch; }
+  .btn, .preset-btn, .field input { min-height: 44px; }
 }
