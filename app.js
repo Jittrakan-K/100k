@@ -379,7 +379,8 @@
       startDate: "",
       lastBackup: "",
       theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
-      sound: false // off by default: it is mostly used late at night
+      sound: false, // off by default: it is mostly used late at night
+      updatedAt: 0 // ms of the last change, used by cloud sync
     };
   }
 
@@ -398,6 +399,7 @@
     if (isDateKey(raw.lastBackup)) s.lastBackup = raw.lastBackup;
     if (raw.theme === "light" || raw.theme === "dark") s.theme = raw.theme;
     if (typeof raw.sound === "boolean") s.sound = raw.sound;
+    if (Number.isFinite(raw.updatedAt) && raw.updatedAt > 0) s.updatedAt = raw.updatedAt;
     return s;
   }
 
@@ -413,9 +415,18 @@
   let selectedWeek = 1;
   let lastRankLevel = 1;
   let renderedDay = getTodayKey();
+  let onStateReplaced = () => {}; // set in initControls
+  let cloud = null; // Firebase handles once sync is loaded: { auth, authMod, db, fs, user, ref, unsub, first }
+
+  // Every user change goes through here: stamp it, keep it, and send it to the cloud if signed in.
+  function saveState() {
+    state.updatedAt = Date.now();
+    writeLocal();
+    schedulePush();
+  }
 
   let saveWarned = false;
-  function saveState() {
+  function writeLocal() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       saveWarned = false;
@@ -587,12 +598,19 @@
     el.dataset.state = sched && cur && cur < sched ? "behind" : "";
   }
 
+  const hasProgress = (s) => Object.keys(s.completedTasks).length > 0 || Object.keys(s.dailyLogs).length > 0;
+
   function renderBackupNote() {
     const el = $("backup-note");
-    const hasProgress = Object.keys(state.completedTasks).length > 0 || Object.keys(state.dailyLogs).length > 0;
+    const user = cloud && cloud.user;
+    if (user) {
+      el.textContent = `ซิงก์กับบัญชี ${user.email || "Google"} แล้ว ข้อมูลตามไปทุกเครื่องที่เข้าสู่ระบบ`;
+      el.dataset.state = "";
+      return;
+    }
     if (!state.lastBackup) {
-      el.textContent = hasProgress ? "ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น และยังไม่เคยดาวน์โหลด Backup" : "ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น";
-      el.dataset.state = hasProgress ? "stale" : "";
+      el.textContent = hasProgress(state) ? "ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น และยังไม่เคยดาวน์โหลด Backup" : "ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น";
+      el.dataset.state = hasProgress(state) ? "stale" : "";
       return;
     }
     const days = daysBetween(state.lastBackup, getTodayKey());
@@ -1128,7 +1146,8 @@
     });
 
     $("reset-btn").addEventListener("click", () => {
-      if (!confirm("ล้างความคืบหน้าทั้งหมดเพื่อเริ่มใหม่ใช่ไหมครับ? (แนะนำให้ดาวน์โหลด Backup ก่อน)")) return;
+      const where = cloud && cloud.user ? "ทุกเครื่องที่ซิงก์ไว้" : "เครื่องนี้";
+      if (!confirm(`ล้างความคืบหน้าทั้งหมดใน${where}เพื่อเริ่มใหม่ใช่ไหมครับ? (แนะนำให้ดาวน์โหลด Backup ก่อน)`)) return;
       state = Object.assign(defaultState(), { theme: state.theme, sound: state.sound });
       lastRankLevel = 1;
       saveState();
@@ -1140,15 +1159,19 @@
       showToast("ล้างข้อมูลแล้ว เริ่มใหม่ได้เลย");
     });
 
-    // Another tab saved: take its progress instead of overwriting it with ours on the next click.
-    window.addEventListener("storage", (e) => {
-      if (e.key !== STORAGE_KEY) return;
-      state = loadState();
+    // Redraw everything after state was replaced from elsewhere (another tab, the cloud).
+    onStateReplaced = () => {
       lastRankLevel = computeMetrics().rank.level;
       applyTheme();
       applySound();
       $("start-date-input").value = state.startDate;
       renderAll();
+    };
+    // Another tab saved: take its progress instead of overwriting it with ours on the next click.
+    window.addEventListener("storage", (e) => {
+      if (e.key !== STORAGE_KEY) return;
+      state = loadState();
+      onStateReplaced();
     });
 
     // Keep "today" honest when the tab stays open past midnight.
@@ -1158,6 +1181,218 @@
     setInterval(checkDayChange, 60000);
   }
 
+  // ---------- Cloud sync (Firestore) ----------
+  // One document per Google account: users/{uid} = { data: JSON of the state, updatedAt }.
+  // localStorage stays the working copy; the cloud copy follows it, and the newest change wins.
+  // Theme and sound stay per device.
+  const SYNC_KEY = "roadmap_100k_sync_v1"; // { on: signed in on this device, seen: last cloud updatedAt this device holds }
+  const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/12.6.0/";
+  // Public web config (not a secret): access is guarded by the rules in firestore.rules.
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyB_O02SytKdenumUbBSBLb0xvsbjaAGJrk",
+    authDomain: "roadto100k.firebaseapp.com",
+    projectId: "roadto100k",
+    storageBucket: "roadto100k.firebasestorage.app",
+    messagingSenderId: "236811558375"
+  };
+  const LOCAL_ONLY = ["theme", "sound"];
+
+  function syncMeta() {
+    try {
+      return JSON.parse(localStorage.getItem(SYNC_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function setSyncMeta(patch) {
+    try {
+      localStorage.setItem(SYNC_KEY, JSON.stringify(Object.assign(syncMeta(), patch)));
+    } catch (e) {}
+  }
+
+  function cloudPayload(s) {
+    const data = Object.assign({}, s);
+    LOCAL_ONLY.forEach((k) => delete data[k]);
+    return { data: JSON.stringify(data), updatedAt: s.updatedAt };
+  }
+  function fromCloud(doc) {
+    let raw;
+    try {
+      raw = JSON.parse(doc.data);
+    } catch (e) {
+      return null;
+    }
+    const s = normalize(Object.assign(raw, { theme: state.theme, sound: state.sound }));
+    s.updatedAt = Number(doc.updatedAt) || s.updatedAt;
+    return s;
+  }
+
+  // Both sides changed since they last met (e.g. one device was offline): keep progress from both.
+  function mergeStates(local, remote) {
+    const m = normalize(JSON.parse(JSON.stringify(remote)));
+    Object.assign(m.completedTasks, local.completedTasks);
+    Object.assign(m.weekNotes, local.weekNotes);
+    for (const [k, day] of Object.entries(local.dailyLogs)) m.dailyLogs[k] = Object.assign({}, m.dailyLogs[k], day);
+    for (const [k, min] of Object.entries(local.focusLog)) m.focusLog[k] = Math.max(min, m.focusLog[k] || 0);
+    m.bonusXp = Math.max(local.bonusXp, m.bonusXp);
+    m.startDate = local.startDate || m.startDate;
+    if (local.lastBackup > m.lastBackup) m.lastBackup = local.lastBackup;
+    m.theme = local.theme;
+    m.sound = local.sound;
+    return m;
+  }
+  console.assert(
+    (() => {
+      const a = normalize({ completedTasks: { w1_1: true }, dailyLogs: { "2026-12-01": { code: true } }, focusLog: { "2026-12-01": 25 }, bonusXp: 15 });
+      const b = normalize({ completedTasks: { w2_1: true }, dailyLogs: { "2026-12-01": { shadow: true } }, focusLog: { "2026-12-01": 50 }, bonusXp: 30 });
+      const m = mergeStates(a, b);
+      return m.completedTasks.w1_1 && m.completedTasks.w2_1 && m.dailyLogs["2026-12-01"].code && m.dailyLogs["2026-12-01"].shadow && m.focusLog["2026-12-01"] === 50 && m.bonusXp === 30;
+    })(),
+    "mergeStates lost progress"
+  );
+
+  function replaceState(next) {
+    state = next;
+    writeLocal();
+    onStateReplaced();
+  }
+
+  let pushTimer = null;
+  function schedulePush() {
+    if (!cloud || !cloud.ref) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushNow, 1200); // typing a note shouldn't write on every key
+  }
+  function pushNow() {
+    clearTimeout(pushTimer);
+    pushTimer = null;
+    if (!cloud || !cloud.ref) return;
+    const stamp = state.updatedAt;
+    cloud.fs
+      .setDoc(cloud.ref, cloudPayload(state))
+      .then(() => setSyncMeta({ seen: stamp }))
+      .catch((err) => showToast(`ซิงก์ไม่สำเร็จ (${err.code || err.message}) ข้อมูลยังอยู่ในเครื่องนี้`));
+  }
+
+  function onRemote(snap) {
+    if (snap.metadata.hasPendingWrites) return; // our own write echoing back
+    const remote = snap.exists() ? fromCloud(snap.data()) : null;
+    const first = cloud.first;
+    cloud.first = false;
+    if (!remote) {
+      if (hasProgress(state) || state.startDate) pushNow(); // first sign-in anywhere: upload this device
+      return;
+    }
+    if (remote.updatedAt === state.updatedAt) return;
+    // On connect, local edits made since the last sync (offline, or before signing in) get merged, not dropped.
+    const localDirty = first && hasProgress(state) && state.updatedAt > (syncMeta().seen || 0);
+    if (localDirty) {
+      replaceState(Object.assign(mergeStates(state, remote), { updatedAt: Date.now() }));
+      pushNow();
+      showToast("รวมความคืบหน้าจากเครื่องนี้กับบน cloud แล้ว");
+    } else if (remote.updatedAt > state.updatedAt || first) {
+      if (pushTimer) return; // we have a newer local change on its way up
+      replaceState(remote);
+      setSyncMeta({ seen: remote.updatedAt });
+    }
+  }
+
+  function loadFirebase() {
+    return Promise.all(["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map((f) => import(FIREBASE_SDK + f))).then(([appMod, authMod, fs]) => {
+      const app = appMod.initializeApp(FIREBASE_CONFIG);
+      return { auth: authMod.getAuth(app), authMod, db: fs.getFirestore(app), fs };
+    });
+  }
+
+  function renderSyncButton() {
+    const user = cloud && cloud.user;
+    $("sync-btn").textContent = user ? `ออกจากระบบ (${user.email || "Google"})` : "เข้าสู่ระบบ Google เพื่อ sync";
+    renderBackupNote();
+  }
+
+  function attach(user) {
+    if (cloud.user && cloud.user.uid === user.uid) return;
+    detach();
+    cloud.user = user;
+    cloud.first = true;
+    cloud.ref = cloud.fs.doc(cloud.db, "users", user.uid);
+    cloud.unsub = cloud.fs.onSnapshot(cloud.ref, onRemote, (err) => showToast(`ซิงก์ขัดข้อง (${err.code || err.message})`));
+    setSyncMeta({ on: true });
+    renderSyncButton();
+  }
+  function detach() {
+    if (cloud.unsub) cloud.unsub();
+    cloud.user = cloud.ref = cloud.unsub = null;
+    renderSyncButton();
+  }
+
+  let loading = null;
+  function connectCloud() {
+    if (cloud) return Promise.resolve(cloud);
+    if (!loading) {
+      loading = loadFirebase().then((c) => {
+        cloud = c;
+        // Fires once with the remembered account (or null), then on every sign-in/out.
+        c.authMod.onAuthStateChanged(c.auth, (user) => (user ? attach(user) : detach()));
+        return c;
+      });
+      loading.catch(() => (loading = null));
+    }
+    return loading;
+  }
+
+  function initSync() {
+    if (syncMeta().on) connectCloud().catch(() => {}); // offline: stay local, try again next load
+
+    $("sync-btn").addEventListener("click", () => {
+      $("data-menu").open = false;
+      if (cloud && cloud.user) {
+        if (!confirm("ออกจากระบบ? ความคืบหน้ายังอยู่ในเครื่องนี้ แต่จะไม่ซิงก์จนกว่าจะเข้าสู่ระบบใหม่")) return;
+        if (pushTimer) pushNow();
+        setSyncMeta({ on: false });
+        cloud.authMod.signOut(cloud.auth);
+        return;
+      }
+      connectCloud()
+        .then((c) => c.authMod.signInWithPopup(c.auth, new c.authMod.GoogleAuthProvider()))
+        .catch((err) => {
+          if (err && (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request")) return;
+          showToast(err && err.code ? `เข้าสู่ระบบไม่สำเร็จ (${err.code})` : "โหลดระบบซิงก์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่");
+        });
+    });
+
+    // Leaving with a change still waiting: send it now (the next load merges it if this doesn't land).
+    window.addEventListener("pagehide", () => {
+      if (pushTimer) pushNow();
+    });
+  }
+
+  // ---------- Install (PWA) ----------
+  function initInstall() {
+    if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return; // file:// stays a plain page
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+    const btn = $("install-btn");
+    let prompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      prompt = e;
+      btn.hidden = false;
+    });
+    btn.addEventListener("click", () => {
+      $("data-menu").open = false;
+      if (!prompt) return;
+      prompt.prompt();
+      prompt.userChoice.finally(() => {
+        prompt = null;
+        btn.hidden = true;
+      });
+    });
+    window.addEventListener("appinstalled", () => {
+      btn.hidden = true;
+      showToast("ติดตั้งแล้ว เปิดได้จากหน้าจอหลัก");
+    });
+  }
+
   // ---------- Boot ----------
   const DEFAULT_TITLE = document.title;
   lastRankLevel = computeMetrics().rank.level;
@@ -1165,4 +1400,6 @@
   initControls();
   initTimer();
   renderAll();
+  initSync();
+  initInstall();
 })();
