@@ -566,7 +566,9 @@
     $("xp-bar-fill").style.transform = `scaleX(${Math.min(1, pct)})`;
 
     $("stat-streak").textContent = m.streak;
-    $("overall-pct").textContent = `เสร็จ ${m.doneCount}/${ALL_TASKS.length} ภารกิจ, บอส ${m.bossDone}/6, รวม ${m.overallPct}%`;
+    $("overall-pct").textContent = `เสร็จแล้ว ${m.overallPct}% ของแผน`;
+    $("stat-done").textContent = m.doneCount;
+    $("stat-bosses").textContent = `บอส ${m.bossDone}/6, ${m.overallPct}% ของแผน`;
 
     ["js", "react", "ai", "en"].forEach((key) => {
       const s = m.skills[key];
