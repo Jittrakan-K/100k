@@ -652,7 +652,10 @@
     const cur = currentWeek();
     const sched = scheduledWeek();
     path.innerHTML = "";
-    MONTHS.forEach((mo) => {
+    // The week view shows one month; the Roadmap view is the full 6-month map.
+    const mo0 = MONTHS.find((m) => m.weeks.some((w) => w.week === selectedWeek));
+    $("strip-title").textContent = `เดือน ${mo0.month}: ${mo0.title.replace(/^เดือนที่ \d+:\s*/, "")}`;
+    [mo0].forEach((mo) => {
       const group = document.createElement("div");
       group.className = "month";
       const row = document.createElement("div");
@@ -680,6 +683,10 @@
         num.className = "tile-num";
         num.textContent = w.week;
         tile.appendChild(num);
+        const name = document.createElement("span");
+        name.className = "tile-title";
+        name.textContent = w.title.replace(/^(FINAL )?BOSS เดือนที่ \d+:\s*/, "");
+        tile.appendChild(name);
         if (w.boss) {
           const tag = document.createElement("span");
           tag.className = "tile-boss";
@@ -690,7 +697,7 @@
       });
       const label = document.createElement("p");
       label.className = "month-label";
-      label.innerHTML = `เดือน ${mo.month} <span class="measured">${Math.round((monthDone / monthTotal) * 100)}%</span>`;
+      label.innerHTML = `เดือนนี้เสร็จแล้ว <span class="measured">${monthDone}/${monthTotal}</span> ภารกิจ`;
       group.append(row, label);
       path.appendChild(group);
     });
@@ -700,6 +707,9 @@
     const w = ALL_WEEKS.find((x) => x.week === selectedWeek);
     const done = weekDone(w);
     const panel = $("week-panel");
+    const oldInput = panel.querySelector(".tutor-input");
+    if (oldInput && panel.dataset.week) drafts[panel.dataset.week] = oldInput.value; // a tick re-renders the panel
+    panel.dataset.week = w.week;
     panel.innerHTML = `
       <div class="week-top">
         <p class="label">สัปดาห์ที่ ${w.week} จาก 24, เดือนที่ ${w.month}${w.boss ? ", สัปดาห์บอส" : ""}</p>
@@ -725,12 +735,12 @@
         </div>
         <div class="tutor-log" aria-live="polite"></div>
         <form class="tutor-form">
-          <textarea class="tutor-input" rows="2" placeholder="ถามอะไรก็ได้เกี่ยวกับสัปดาห์นี้ หรือวางโค้ดให้ตรวจ" aria-label="ข้อความถึง AI Tutor"></textarea>
+          <textarea class="tutor-input" rows="2" maxlength="4000" placeholder="ถามอะไรก็ได้เกี่ยวกับสัปดาห์นี้ หรือวางโค้ดให้ตรวจ" aria-label="ข้อความถึง AI Tutor"></textarea>
           <button type="submit" class="btn btn-primary">ส่ง</button>
         </form>
       </div>
       <label class="note">
-        <span class="label">บันทึกของสัปดาห์นี้</span>
+        <span class="label">บันทึกของสัปดาห์นี้ <span class="note-status" aria-live="polite"></span></span>
         <textarea class="note-input" rows="3" placeholder="สิ่งที่ได้เรียนรู้ หรือลิงก์ GitHub repo ของสัปดาห์นี้"></textarea>
       </label>`;
 
@@ -756,10 +766,15 @@
     bindTutor(panel, w);
     const note = panel.querySelector(".note-input");
     note.value = state.weekNotes[w.week] || "";
+    const status = panel.querySelector(".note-status");
+    let statusTimer = null;
     note.addEventListener("input", () => {
       if (note.value) state.weekNotes[w.week] = note.value;
       else delete state.weekNotes[w.week];
       saveState();
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => (status.textContent = "บันทึกแล้ว"), 600);
+      status.textContent = "";
     });
   }
 
@@ -889,7 +904,9 @@
       if (d <= today) focusMins += mins;
     }
     el.setAttribute("aria-label", `12 สัปดาห์ล่าสุด ทำภารกิจประจำวัน ${active} วัน`);
-    $("heatmap-caption").textContent = `${active} วันที่ลงมือทำ, โฟกัสรวม ${focusMins} นาที`;
+    $("heatmap-caption").textContent = active
+      ? `${active} วันที่ลงมือทำ, โฟกัสรวม ${focusMins} นาที`
+      : "ยังไม่มีประวัติ ติ๊กเช็กลิสต์ในหน้าวันนี้แล้วช่องของวันนี้จะเติมสี";
   }
 
   function selectWeek(n) {
@@ -1133,7 +1150,7 @@
   function initControls() {
     const applyTheme = () => {
       document.documentElement.setAttribute("data-theme", state.theme);
-      $("theme-toggle-btn").setAttribute("aria-pressed", String(state.theme === "light"));
+      $("theme-toggle-btn").setAttribute("aria-pressed", String(state.theme === "dark"));
     };
     const applySound = () => {
       $("sound-toggle-btn").setAttribute("aria-pressed", String(state.sound));
@@ -1171,6 +1188,7 @@
 
     $("jump-next-btn").addEventListener("click", () => {
       const cur = currentWeek();
+      if (cur && cur === selectedWeek) showToast("นี่คือสัปดาห์ปัจจุบันแล้ว");
       selectWeek(cur || 24);
       if (!cur) showToast("ครบทั้ง 24 สัปดาห์แล้ว");
       $("week-title").focus({ preventScroll: true });
@@ -1324,6 +1342,14 @@
     } catch (e) {}
   }
 
+  function syncErrText(err) {
+    const code = String((err && (err.code || err.message)) || "");
+    if (/permission-denied|unauthenticated/.test(code)) return "ซิงก์ไม่ได้ เพราะสิทธิ์บัญชีหมดอายุ ลองออกแล้วเข้าสู่ระบบใหม่";
+    if (/unavailable|network|offline|deadline/.test(code)) return "ออฟไลน์อยู่ จะซิงก์ให้เองเมื่อกลับมาออนไลน์";
+    if (/resource-exhausted|quota/.test(code)) return "วันนี้ใช้โควตาซิงก์ฟรีหมดแล้ว พรุ่งนี้จะซิงก์ต่อ";
+    return "ซิงก์ไม่สำเร็จ ลองรีเฟรชหน้า";
+  }
+
   function cloudPayload(s) {
     const data = Object.assign({}, s);
     LOCAL_ONLY.forEach((k) => delete data[k]);
@@ -1386,7 +1412,7 @@
     cloud.fs
       .setDoc(cloud.ref, cloudPayload(state))
       .then(() => setSyncMeta({ seen: stamp }))
-      .catch((err) => showToast(`ซิงก์ไม่สำเร็จ (${err.code || err.message}) ข้อมูลยังอยู่ในเครื่องนี้`));
+      .catch((err) => showToast(`${syncErrText(err)} ข้อมูลยังอยู่ในเครื่องนี้`));
   }
 
   function onRemote(snap) {
@@ -1431,7 +1457,7 @@
     cloud.user = user;
     cloud.first = true;
     cloud.ref = cloud.fs.doc(cloud.db, "users", user.uid);
-    cloud.unsub = cloud.fs.onSnapshot(cloud.ref, onRemote, (err) => showToast(`ซิงก์ขัดข้อง (${err.code || err.message})`));
+    cloud.unsub = cloud.fs.onSnapshot(cloud.ref, onRemote, (err) => showToast(syncErrText(err)));
     setSyncMeta({ on: true });
     renderSyncButton();
   }
@@ -1530,7 +1556,7 @@
     $("review-count").textContent = due.length ? `${due.length} ข้อ` : "";
     if (!due.length) {
       const any = Object.keys(state.completedTasks).length;
-      box.innerHTML = `<p class="empty">${any ? "วันนี้ทบทวนครบแล้ว เรื่องที่เรียนไปจะวนกลับมาให้ทวนตามรอบ 1, 3, 7 และ 21 วัน" : "ติ๊กภารกิจในหน้าสัปดาห์ก่อน แล้วพรุ่งนี้มันจะกลับมาให้ทวนที่นี่"}</p>`;
+      box.innerHTML = `<p class="empty">${any ? "ยังไม่มีเรื่องถึงรอบทวนวันนี้ เรื่องที่ติ๊กไว้จะกลับมาตามรอบ 1, 3, 7 และ 21 วัน" : "ติ๊กภารกิจในหน้าสัปดาห์ก่อน แล้วพรุ่งนี้มันจะกลับมาให้ทวนที่นี่"}</p>`;
       return;
     }
     const t = due[0];
@@ -1549,7 +1575,7 @@
         if (b.dataset.rev === "ai") {
           selectWeek(w.week);
           showView("week");
-          askTutor(w, `ถามคำถามฉัน 3 ข้อทีละข้อ เกี่ยวกับภารกิจนี้: "${t.text}" รอให้ฉันตอบก่อนทุกข้อ`);
+          askTutor(w, `ถามคำถามฉัน 3 ข้อทีละข้อ เกี่ยวกับภารกิจนี้: "${t.text}" รอให้ฉันตอบก่อนทุกข้อ`, "ถามฉันเรื่องที่ต้องทวน");
           return;
         }
         const prev = state.reviews[t.id] || { box: 1 };
@@ -1572,6 +1598,7 @@
   const RECAPTCHA_KEY = "6LeqaEIuAAAAACQpavc9Lbkwp7V8Q0d16I8lkzdE";
   let aiReady = null;
   const chats = {}; // week -> { chat, log: [{who, text}] }, this tab only
+  const drafts = {}; // week -> unsent text, survives panel re-renders
   function loadAI() {
     if (!aiReady) {
       aiReady = connectCloud()
@@ -1599,6 +1626,7 @@
       return chats[w.week];
     });
   }
+  const ASK_LABELS = { teach: "สอนหัวข้อนี้", quiz: "ทดสอบฉัน 5 ข้อ", review: "ตรวจโค้ดของฉัน", project: "วางแผนโปรเจคบอส" };
   const ASKS = {
     teach: (w) => `สอนหัวข้อ "${w.title}" แบบเข้าใจง่าย เริ่มจากภาพรวม แล้วให้โจทย์เล็กๆ ข้อแรกให้ฉันลองทำ`,
     quiz: (w) => `ทดสอบความเข้าใจฉันเรื่อง "${w.title}" 5 ข้อ ถามทีละข้อ รอฉันตอบก่อน แล้วค่อยบอกว่าถูกหรือผิดพร้อมอธิบายสั้นๆ ข้อท้ายๆ ให้เป็นโจทย์เขียนโค้ดหรือสถานการณ์จริง`,
@@ -1607,7 +1635,13 @@
   };
   function drawLog(panel, entry) {
     const log = panel.querySelector(".tutor-log");
-    log.innerHTML = entry.log.map((m) => `<div class="msg msg-${m.who}">${m.who === "ai" ? md(m.text) : esc(m.text).replace(/\n/g, "<br>")}</div>`).join("");
+    log.innerHTML = entry.log
+      .map((m) =>
+        m.who === "err"
+          ? `<div class="msg msg-err" title="${esc(m.detail || "")}">${esc(m.text)} <button type="button" class="link-btn retry-btn">ลองอีกครั้ง</button></div>`
+          : `<div class="msg msg-${m.who}">${m.who === "ai" ? md(m.text) : esc(m.show || m.text).replace(/\n/g, "<br>")}</div>`
+      )
+      .join("");
     log.hidden = !entry.log.length;
     log.scrollTop = log.scrollHeight;
   }
@@ -1620,16 +1654,20 @@
   }
   console.assert(md("**a** `b`\n```js\nx<1\n```") === "<strong>a</strong> <code>b</code><br><pre><code>x&lt;1</code></pre>", "md()");
   let tutorBusy = false;
-  function askTutor(w, text) {
+  const lastAsk = {}; // week -> [text, show] for "ลองอีกครั้ง"
+  function askTutor(w, text, show) {
     const panel = $("week-panel");
     if (tutorBusy || !text.trim()) return;
     tutorBusy = true;
+    lastAsk[w.week] = [text, show];
+    const prior = ((chats[w.week] && chats[w.week].log) || []).filter((m) => m.who !== "err");
+    if (chats[w.week]) chats[w.week].log = prior;
     panel.querySelectorAll(".tutor button, .tutor-input").forEach((el) => (el.disabled = true));
-    const pending = { log: [...((chats[w.week] && chats[w.week].log) || []), { who: "me", text }, { who: "ai", text: "กำลังคิด…" }] };
+    const pending = { log: [...prior, { who: "me", text, show }, { who: "ai", text: aiReady ? "กำลังคิด…" : "กำลังเชื่อมต่อ AI ครั้งแรกอาจใช้เวลาราว 20 วินาที…" }] };
     drawLog(panel, pending);
     tutorFor(w)
       .then((entry) => {
-        entry.log.push({ who: "me", text });
+        entry.log.push({ who: "me", text, show });
         const reply = { who: "ai", text: "" };
         entry.log.push(reply);
         const streamed = entry.chat.sendMessageStream(text).then(async (res) => {
@@ -1643,13 +1681,13 @@
       })
       .catch((err) => {
         const msg = String((err && (err.code || err.message)) || err);
-        const why = /overloaded/i.test(msg) ? "ระบบ AI ฟรีคนใช้เยอะอยู่ ลองใหม่อีกสักครู่" : /timeout/i.test(msg) ? "AI ตอบช้าเกินไป ลองถามใหม่อีกครั้ง" : /quota|429|exhausted/i.test(msg) ? "ใช้โควตาฟรีวันนี้หมดแล้ว ลองใหม่พรุ่งนี้" : /app-check|appCheck|recaptcha/i.test(msg) ? "ระบบป้องกันการใช้ผิด (App Check) ยังไม่ผ่าน ลองรีเฟรชหน้า" : "เรียก AI ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่";
-        const entry = chats[w.week];
-        if (entry) {
-          if (entry.log.length && !entry.log[entry.log.length - 1].text) entry.log.pop();
-          entry.log.push({ who: "ai", text: `${why} (${msg.slice(0, 80)})` });
-          drawLog($("week-panel"), entry);
-        } else drawLog($("week-panel"), { log: [{ who: "me", text }, { who: "ai", text: `${why} (${msg.slice(0, 80)})` }] });
+        const why = /Failed to fetch|NetworkError|dynamically imported/i.test(msg) ? "เชื่อมต่ออินเทอร์เน็ตไม่ได้ ตรวจเน็ตแล้วลองอีกครั้ง" : /overloaded/i.test(msg) ? "ระบบ AI ฟรีคนใช้เยอะอยู่ ลองใหม่อีกสักครู่" : /timeout/i.test(msg) ? "AI ตอบช้าเกินไป ลองถามใหม่อีกครั้ง" : /quota|429|exhausted/i.test(msg) ? "ใช้โควตาฟรีวันนี้หมดแล้ว ลองใหม่พรุ่งนี้" : /app-check|appCheck|recaptcha/i.test(msg) ? "ระบบป้องกันการใช้ผิด (App Check) ยังไม่ผ่าน ลองรีเฟรชหน้า" : "เรียก AI ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่";
+        const entry = chats[w.week] || (chats[w.week] = { chat: null, log: [] });
+        if (entry.log.length && entry.log[entry.log.length - 1].who === "ai" && !entry.log[entry.log.length - 1].text) entry.log.pop();
+        if (!entry.log.length || entry.log[entry.log.length - 1].who !== "me") entry.log.push({ who: "me", text, show });
+        entry.log.push({ who: "err", text: why, detail: msg.slice(0, 300) });
+        if (selectedWeek === w.week) drawLog($("week-panel"), entry);
+        if (!entry.chat) delete chats[w.week]; // the model never loaded: build it fresh on retry
       })
       .finally(() => {
         tutorBusy = false;
@@ -1659,13 +1697,26 @@
   function bindTutor(panel, w) {
     if (chats[w.week]) drawLog(panel, chats[w.week]);
     else panel.querySelector(".tutor-log").hidden = true;
-    panel.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => askTutor(w, ASKS[b.dataset.ask](w))));
+    panel.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => askTutor(w, ASKS[b.dataset.ask](w), ASK_LABELS[b.dataset.ask])));
+    panel.querySelector(".tutor-log").addEventListener("click", (e) => {
+      if (!e.target.closest(".retry-btn") || !lastAsk[w.week]) return;
+      const entry = chats[w.week];
+      if (entry) {
+        const lastMe = entry.log.map((m) => m.who).lastIndexOf("me");
+        entry.log = entry.log.slice(0, Math.max(0, lastMe)); // drop the failed turn; it is re-sent
+      }
+      askTutor(w, ...lastAsk[w.week]);
+    });
     const form = panel.querySelector(".tutor-form");
     const input = panel.querySelector(".tutor-input");
+    input.value = drafts[w.week] || "";
+    input.addEventListener("input", () => (drafts[w.week] = input.value));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const text = input.value;
+      if (tutorBusy || !text.trim()) return;
       input.value = "";
+      drafts[w.week] = "";
       askTutor(w, text);
     });
     input.addEventListener("keydown", (e) => {
