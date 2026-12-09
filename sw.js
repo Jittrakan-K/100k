@@ -1,6 +1,6 @@
 // Offline support. Network first, so a deploy shows up on the next load;
 // the cache is only used when the network is unreachable.
-const CACHE = "100k-v2";
+const CACHE = "100k-v3";
 const SHELL = ["./", "index.html", "styles.css", "tokens.css", "base.css", "app.js", "favicon.svg", "manifest.webmanifest", "icons/icon-192.png", "illo/study.svg", "illo/review.svg", "illo/focus.svg", "illo/roadmap.svg", "illo/helpers.svg"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "api.fontshare.com", "cdn.fontshare.com"];
 
