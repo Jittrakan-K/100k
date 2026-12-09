@@ -301,7 +301,7 @@ main { padding-block: var(--space-xl) var(--space-2xl); }
 .methods span { color: var(--color-muted); }
 .sub-title { margin-top: var(--space-xl); font-size: var(--text-md); }
 .res-list { list-style: none; margin: var(--space-xs) 0 0; padding: 0; }
-.res-list li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: 1px dashed var(--color-rule-soft); font-size: var(--text-sm); }
+.res-list li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: baseline; gap: var(--space-md); padding-block: var(--space-sm); border-top: 1px dashed var(--color-rule-soft); font-size: var(--text-sm); }
 .res-list a { padding-block: 12px; color: var(--color-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .res-list a:hover { color: var(--color-accent-text); }
 .res-list span { color: var(--color-muted); }
