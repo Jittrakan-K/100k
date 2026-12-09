@@ -33,7 +33,7 @@
           boss: false,
           prompt: "ฉันเป็นวิศวกรเครื่องกลที่เริ่มเรียนเขียนเว็บจาก 0 ช่วยสอน HTML5 พื้นฐาน (Semantic tags, form, table) แบบเข้าใจง่าย พร้อมให้โจทย์สร้างหน้า Resume ส่วนตัวทีละขั้นโดยไม่เฉลยโค้ดทั้งหมดในทีเดียว",
           tasks: [
-            { id: "w1_1", cat: "coding", skill: "js", xp: 30, text: "เรียน HTML5 พื้นฐาน (div, section, form, input, button, table) จาก The Odin Project / freeCodeCamp" },
+            { id: "w1_1", cat: "coding", skill: "js", xp: 30, text: "เรียน HTML5 พื้นฐาน (div, section, form, input, button, table) จากคลิปภาษาไทยในส่วน เรียนภาษาไทย ด้านล่าง" },
             { id: "w1_2", cat: "handson", skill: "js", xp: 40, text: "พิมพ์สร้างหน้า Resume/Profile Page ด้วย HTML ล้วน 100% ด้วยตัวเอง" },
             { id: "w1_3", cat: "english", skill: "en", xp: 35, text: "Shadowing คลิป YouTube ซับอังกฤษวันละ 15 นาที (5 วัน) + พูดแนะนำตัวเอง 30 วินาที" },
             { id: "w1_4", cat: "coding", skill: "js", xp: 25, text: "ให้ AI ตรวจโค้ด HTML ที่เขียนเองและอธิบายจุดที่ปรับให้สะอาดขึ้นได้" }
@@ -188,7 +188,7 @@
           boss: false,
           prompt: "ช่วยสอน Relational Database (PK, FK, 1-to-Many) และ SQL (SELECT, INSERT, UPDATE, DELETE, JOIN) พร้อมให้โจทย์ออกแบบตารางระบบแจ้งซ่อมโรงงาน",
           tasks: [
-            { id: "w13_1", cat: "coding", skill: "react", xp: 40, text: "เรียน SQL พื้นฐานผ่าน SQLBolt (SELECT, WHERE, INSERT, UPDATE, DELETE, JOIN)" },
+            { id: "w13_1", cat: "coding", skill: "react", xp: 40, text: "เรียน SQL พื้นฐาน (SELECT, WHERE, INSERT, UPDATE, DELETE, JOIN) จากแหล่งภาษาไทยด้านล่าง แล้วฝึกโจทย์ต่อใน SQLBolt" },
             { id: "w13_2", cat: "handson", skill: "react", xp: 45, text: "ออกแบบ Database Schema ระบบแจ้งซ่อมโรงงาน (users, machines, tickets, check_logs)" },
             { id: "w13_3", cat: "english", skill: "en", xp: 35, text: "ฝึกอ่านโจทย์ SQL เป็นภาษาอังกฤษ + คุย AI Voice วันละ 10 นาที (5 วัน)" }
           ]
@@ -332,6 +332,33 @@
     }
   ];
 
+
+  // Thai-first sources per month (each link checked 2026-12-09) + a Thai YouTube search per week.
+  const KONG = { name: "KongRuksiam (YouTube)", url: "https://www.youtube.com/playlist?list=PLltVQYLz1BMDLxLEWmPuTUGLpG1g_yCEK", note: "คลิปสอนภาษาไทยฟรีกว่า 60 ชั่วโมง ไล่ตั้งแต่ HTML, CSS, JavaScript จนถึง React" };
+  const THAI_LEARN = {
+    1: [KONG],
+    2: [KONG, { name: "web.dev Learn JavaScript", url: "https://web.dev/learn/javascript/welcome?hl=th", note: "บทเรียน JavaScript ของ Google ฉบับแปลไทย (แปลด้วย AI)" }],
+    3: [KONG],
+    4: [
+      { name: "DataCamp SQL เบื้องต้น", url: "https://www.datacamp.com/th/courses/introduction-to-sql", note: "คอร์ส SQL หน้าภาษาไทย มีแบบฝึกหัดในเว็บ ต้องสมัครบัญชีก่อน" },
+      { name: "KongRuksiam Tutorial", url: "https://www.youtube.com/@KongRuksiamTutorial", note: "ช่องภาษาไทย มีชุดสอน FastAPI สำหรับทำ API" }
+    ],
+    5: [
+      { name: "Gemini API Docs (ไทย)", url: "https://ai.google.dev/gemini-api/docs/quickstart?hl=th", note: "คู่มือทางการฉบับภาษาไทย เริ่มเรียก API, JSON Output และ Function Calling" },
+      { name: "Microsoft Learn: แนะนำ Git", url: "https://learn.microsoft.com/th-th/training/modules/intro-to-git/", note: "บทเรียน Git ภาษาไทย มีแบบฝึกหัดลองใช้จริง" },
+      { name: "AI Agents for Beginners (ไทย)", url: "https://microsoft.github.io/ai-agents-for-beginners/translations/th/", note: "หลักสูตร AI ของ Microsoft ฉบับแปลไทย อ่านต่อหลังทำ RAG ได้" }
+    ],
+    6: []
+  };
+  const THAI_Q = [
+    "สอน HTML พื้นฐาน", "สอน CSS Flexbox Grid", "สอน Tailwind CSS", "สอนทำเว็บ Portfolio GitHub Pages",
+    "สอน JavaScript พื้นฐาน", "สอน JavaScript DOM Array", "สอน JavaScript async await fetch", "สอน JavaScript localStorage โปรเจค",
+    "สอน React พื้นฐาน", "สอน React useEffect React Router", "สอน TypeScript พื้นฐาน", "สอน React TypeScript โปรเจค",
+    "สอน SQL พื้นฐาน", "สอน Supabase", "สอน FastAPI สร้าง REST API", "สอนทำเว็บ Full Stack",
+    "สอนใช้ Gemini API", "สอน RAG AI", "สอน Git GitHub", "สอนทำ AI Chatbot เว็บ",
+    "ทำ Portfolio โปรแกรมเมอร์", "เขียน Resume สายไอที", "สัมภาษณ์งาน โปรแกรมเมอร์", "หางาน Remote Developer"
+  ];
+  if (THAI_Q.length !== 24) console.error("THAI_Q needs one query per week");
 
   const ALL_WEEKS = MONTHS.flatMap((m) => m.weeks.map((w) => ({ ...w, month: m.month, monthGoal: m.goal })));
   const ALL_TASKS = ALL_WEEKS.flatMap((w) => w.tasks);
@@ -723,6 +750,13 @@
       <p class="goal">เป้าหมายเดือนนี้: ${esc(w.monthGoal)}</p>
       <p class="week-count"><span class="measured">${done}/${w.tasks.length}</span> ภารกิจเสร็จแล้ว</p>
       <ul class="tasks"></ul>
+      <div class="learn">
+        <h3>เรียนภาษาไทย</h3>
+        <ul class="res-list">
+          ${THAI_LEARN[w.month].map((r) => `<li><a href="${r.url}" target="_blank" rel="noopener">${esc(r.name)}</a><span>${esc(r.note)}</span></li>`).join("")}
+          <li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(THAI_Q[w.week - 1])}" target="_blank" rel="noopener">คลิปไทยเรื่องนี้</a><span>ค้น YouTube ว่า "${esc(THAI_Q[w.week - 1])}" แล้วเลือกคลิปที่ยอดวิวสูงและอัปเดตไม่เกิน 2 ปี</span></li>
+        </ul>
+      </div>
       <div class="tutor">
         <div class="prompt-head">
           <h3>AI Tutor ของสัปดาห์นี้</h3>
