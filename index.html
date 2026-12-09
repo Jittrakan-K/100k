@@ -26,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="tokens.css?v=20261209a" />
-  <link rel="stylesheet" href="base.css?v=20261209a" />
-  <link rel="stylesheet" href="styles.css?v=20261209a" />
+  <link rel="stylesheet" href="tokens.css?v=20261209b" />
+  <link rel="stylesheet" href="base.css?v=20261209b" />
+  <link rel="stylesheet" href="styles.css?v=20261209b" />
 </head>
 <body>
   <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
@@ -80,7 +80,7 @@
       <div class="grid-3">
         <section class="card today" aria-labelledby="today-title">
           <div class="card-head">
-            <h2 id="today-title"><span class="hl">วันนี้</span> <span id="today-count" class="today-count">0/4</span></h2>
+            <h2 id="today-title">วันนี้ <span id="today-count" class="today-count">0/4</span></h2>
             <p class="muted small"><span id="today-date-label"></span></p>
           </div>
           <div class="track today-track"><div id="today-bar" class="fill"></div></div>
@@ -89,16 +89,14 @@
 
         <section class="card review" aria-labelledby="review-title">
           <div class="card-head">
-            <h2 id="review-title"><span class="hl">ทบทวน</span> <span id="review-count" class="today-count"></span></h2>
-            <img class="illo illo-sm" src="illo/review.svg" alt="" loading="lazy" width="200" height="160" />
+            <h2 id="review-title">ทบทวน <span id="review-count" class="today-count"></span></h2>
           </div>
           <div id="review-box" class="review-box" aria-live="polite"></div>
         </section>
 
         <section class="card timer" aria-labelledby="timer-title">
           <div class="card-head">
-            <h2 id="timer-title"><span class="hl">โฟกัส</span></h2>
-            <img class="illo illo-sm" src="illo/focus.svg" alt="" loading="lazy" width="200" height="160" />
+            <h2 id="timer-title">โฟกัส</h2>
           </div>
           <div class="presets" role="group" aria-label="ความยาวรอบ">
             <button type="button" class="preset-btn" data-mins="25" aria-pressed="true">โค้ด 25</button>
@@ -121,7 +119,7 @@
       <h1 class="visually-hidden">ภารกิจรายสัปดาห์</h1>
       <div class="card strip-card">
         <div class="card-head">
-          <h2 id="map-title"><span class="hl" id="strip-title">เดือน 1</span></h2>
+          <h2 id="map-title"><span id="strip-title">เดือน 1</span></h2>
           <div class="strip-tools">
             <a class="link-btn" href="#roadmap">ดูทั้ง 6 เดือน</a>
             <button type="button" id="jump-next-btn" class="btn btn-small">ไปสัปดาห์ปัจจุบัน</button>
@@ -138,7 +136,7 @@
       <div class="card roadmap" aria-labelledby="roadmap-title">
         <div class="card-head roadmap-head">
           <div>
-            <h1 id="roadmap-title" class="view-title"><span class="hl">Roadmap 6 เดือน</span></h1>
+            <h1 id="roadmap-title" class="view-title">Roadmap 6 เดือน</h1>
             <p class="muted small">กดสัปดาห์ไหนก็ได้เพื่อเปิดภารกิจ</p>
           </div>
           <label class="field">
@@ -151,7 +149,7 @@
       </div>
       <div class="grid-2">
         <section class="card" aria-labelledby="history-title">
-          <h2 id="history-title"><span class="hl">12 สัปดาห์ล่าสุด</span></h2>
+          <h2 id="history-title">12 สัปดาห์ล่าสุด</h2>
           <div class="heat-wrap">
             <div class="heat-days" aria-hidden="true"><span>จ.</span><span></span><span>พ.</span><span></span><span>ศ.</span><span></span><span>อา.</span></div>
             <div id="heatmap" class="heatmap" role="img" aria-label="ประวัติภารกิจประจำวัน"></div>
@@ -160,7 +158,7 @@
           <p id="heatmap-caption" class="muted small"></p>
         </section>
         <section class="card" aria-labelledby="skills-title">
-          <h2 id="skills-title"><span class="hl">ทักษะ 4 ด้าน</span></h2>
+          <h2 id="skills-title">ทักษะ 4 ด้าน</h2>
           <ul class="skills">
             <li><span>Web, JS และ TypeScript</span><span id="skill-pct-js" class="measured">0/0</span><div class="track"><div id="skill-bar-js" class="fill"></div></div></li>
             <li><span>React, SQL และ Backend API</span><span id="skill-pct-react" class="measured">0/0</span><div class="track"><div id="skill-bar-react" class="fill"></div></div></li>
@@ -175,8 +173,7 @@
     <section id="view-help" class="view" data-view="help" aria-label="ตัวช่วย" hidden>
     <section id="helpers" class="card helpers" aria-labelledby="helpers-title">
       <div class="card-head">
-        <h1 id="helpers-title" class="view-title"><span class="hl">ตัวช่วยให้เก่งไว</span></h1>
-        <img class="illo illo-sm" src="illo/helpers.svg" alt="" loading="lazy" width="200" height="160" />
+        <h1 id="helpers-title" class="view-title">ตัวช่วยให้เก่งไว</h1>
       </div>
       <ol class="methods">
         <li><strong>ลงมือก่อน ค่อยดูเฉลย</strong><span>เขียนเองให้ติดก่อน ติดเกิน 20 นาทีค่อยถาม AI ให้ใบ้ทีละขั้น ไม่ขอโค้ดทั้งก้อน</span></li>
@@ -213,6 +210,6 @@
   <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
 
   <noscript><p class="container">หน้านี้ต้องเปิด JavaScript เพื่อเก็บความคืบหน้า</p></noscript>
-  <script src="app.js?v=20261209a"></script>
+  <script src="app.js?v=20261209b"></script>
 </body>
 </html>

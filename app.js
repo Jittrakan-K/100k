@@ -281,7 +281,7 @@
     },
     {
       month: 6,
-      title: "เดือนที่ 6: Portfolio, Resume, Mock Interview & เปิดเกมสมัครงาน Remote!",
+      title: "เดือนที่ 6: Portfolio, Resume, Mock Interview & เปิดเกมสมัครงาน Remote",
       goal: "แปลงผลงาน 5 เดือนให้เป็นโปรไฟล์ที่บริษัท Remote เรียกสัมภาษณ์ และเริ่มลงสนามจริง",
       weeks: [
         {
@@ -319,7 +319,7 @@
         },
         {
           week: 24,
-          title: "FINAL BOSS เดือนที่ 6: เปิดเกมสมัครงาน Remote แรก (เป้า 35K–55K)!",
+          title: "FINAL BOSS เดือนที่ 6: เปิดเกมสมัครงาน Remote แรก (เป้า 35K–55K)",
           boss: true,
           prompt: "ช่วยวางแผนกลยุทธ์การสมัครงาน Remote 20-30 บริษัท (วิธีคัดบริษัท, จดหมายแนะนำตัวสั้นๆ, วิธีติดตามผล และวิธีปรับปรุงหลังการสัมภาษณ์แต่ละรอบ)",
           tasks: [
@@ -595,7 +595,8 @@
     $("stat-done").textContent = m.doneCount;
     $("stat-bosses").textContent = `บอส ${m.bossDone}/6`;
     const cw = ALL_WEEKS.find((w) => w.week === currentWeek());
-    $("hero-week").textContent = cw ? `สัปดาห์ที่ ${cw.week}: ${cw.title.replace(/^(FINAL )?BOSS เดือนที่ \d+:\s*/, "บอส: ")}` : "จบแผน 24 สัปดาห์แล้ว!";
+    // Signature: the yellow marker sits only on what you are doing now.
+    $("hero-week").innerHTML = `<span class="hl">${esc(cw ? `สัปดาห์ที่ ${cw.week}: ${cw.title.replace(/^(FINAL )?BOSS เดือนที่ \d+:\s*/, "บอส: ")}` : "จบแผน 24 สัปดาห์แล้ว")}</span>`;
 
     ["js", "react", "ai", "en"].forEach((key) => {
       const s = m.skills[key];
@@ -724,7 +725,7 @@
       <ul class="tasks"></ul>
       <div class="tutor">
         <div class="prompt-head">
-          <h3><span class="hl">AI Tutor</span> ของสัปดาห์นี้</h3>
+          <h3>AI Tutor ของสัปดาห์นี้</h3>
           <button type="button" class="link-btn copy-prompt-btn">คัดลอก prompt ไปใช้ที่อื่น</button>
         </div>
         <div class="tutor-chips">
@@ -803,7 +804,7 @@
     if (again) again.focus({ preventScroll: true });
     if (checked) {
       pop(again, `+${t.xp} XP`);
-      if (!wasDone && isWeekDone(w)) pop($("week-title"), w.boss ? "ปราบบอสแล้ว!" : "สัปดาห์นี้ครบ!", true);
+      if (!wasDone && isWeekDone(w)) pop($("week-title"), w.boss ? "ปราบบอสแล้ว" : "สัปดาห์นี้ครบ", true);
     }
   }
 
@@ -869,7 +870,7 @@
     if (state.dailyLogs[key] && state.dailyLogs[key][id]) {
       const h = DAILY_HABITS.find((x) => x.id === id);
       const all = habitsDone(state.dailyLogs[key]) === DAILY_HABITS.length;
-      pop(again && again.querySelector(".box"), all ? "ครบวันนี้!" : `+${h.xp} XP`, all);
+      pop(again && again.querySelector(".box"), all ? "ครบวันนี้" : `+${h.xp} XP`, all);
       if (habitsDone(state.dailyLogs[key]) === DAILY_HABITS.length) {
         showToast("ครบภารกิจประจำวันแล้ว");
         playTone("boss");
@@ -1556,7 +1557,7 @@
     $("review-count").textContent = due.length ? `${due.length} ข้อ` : "";
     if (!due.length) {
       const any = Object.keys(state.completedTasks).length;
-      box.innerHTML = `<p class="empty">${any ? "ยังไม่มีเรื่องถึงรอบทวนวันนี้ เรื่องที่ติ๊กไว้จะกลับมาตามรอบ 1, 3, 7 และ 21 วัน" : "ติ๊กภารกิจในหน้าสัปดาห์ก่อน แล้วพรุ่งนี้มันจะกลับมาให้ทวนที่นี่"}</p>`;
+      box.innerHTML = `<img class="illo empty-illo" src="illo/review.svg" alt="" width="200" height="160" /><p class="empty">${any ? "ยังไม่มีเรื่องถึงรอบทวนวันนี้ เรื่องที่ติ๊กไว้จะกลับมาตามรอบ 1, 3, 7 และ 21 วัน" : "ติ๊กภารกิจในหน้าสัปดาห์ก่อน แล้วพรุ่งนี้มันจะกลับมาให้ทวนที่นี่"}</p>`;
       return;
     }
     const t = due[0];
