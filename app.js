@@ -4,7 +4,7 @@
   const STORAGE_KEY = "roadmap_100k_quest_v1";
 
   const RANKS = [
-    { level: 1, minXp: 0, title: "CAD Apprentice" },
+    { level: 1, minXp: 0, title: "Code Apprentice" },
     { level: 2, minXp: 250, title: "HTML & CSS Forger" },
     { level: 3, minXp: 600, title: "JS Mechanic" },
     { level: 4, minXp: 1050, title: "React Builder" },
@@ -31,7 +31,7 @@
           week: 1,
           title: "โครงสร้างเว็บ & HTML5 พื้นฐาน",
           boss: false,
-          prompt: "ฉันเป็นวิศวกรเครื่องกลที่เริ่มเรียนเขียนเว็บจาก 0 ช่วยสอน HTML5 พื้นฐาน (Semantic tags, form, table) แบบเข้าใจง่าย พร้อมให้โจทย์สร้างหน้า Resume ส่วนตัวทีละขั้นโดยไม่เฉลยโค้ดทั้งหมดในทีเดียว",
+          prompt: "ฉันเริ่มเรียนเขียนเว็บจาก 0 ช่วยสอน HTML5 พื้นฐาน (Semantic tags, form, table) แบบเข้าใจง่าย พร้อมให้โจทย์สร้างหน้า Resume ส่วนตัวทีละขั้นโดยไม่เฉลยโค้ดทั้งหมดในทีเดียว",
           tasks: [
             { id: "w1_1", cat: "coding", skill: "js", xp: 30, text: "เรียน HTML5 พื้นฐาน (div, section, form, input, button, table) จากคลิปภาษาไทยในส่วน เรียนภาษาไทย ด้านล่าง" },
             { id: "w1_2", cat: "handson", skill: "js", xp: 40, text: "พิมพ์สร้างหน้า Resume/Profile Page ด้วย HTML ล้วน 100% ด้วยตัวเอง" },
@@ -43,11 +43,11 @@
           week: 2,
           title: "CSS Layout (Flexbox / Grid) & Responsive",
           boss: false,
-          prompt: "ช่วยอธิบาย CSS Box Model, Flexbox และ Grid ด้วยภาพเปรียบเทียบแบบงานออกแบบวิศวกรรม แล้วออกโจทย์ 3 ข้อให้ฉันจัดหน้าเว็บให้รองรับมือถือด้วยตัวเอง",
+          prompt: "ช่วยอธิบาย CSS Box Model, Flexbox และ Grid ด้วยภาพเปรียบเทียบจากชีวิตจริง แล้วออกโจทย์ 3 ข้อให้ฉันจัดหน้าเว็บให้รองรับมือถือด้วยตัวเอง",
           tasks: [
             { id: "w2_1", cat: "coding", skill: "js", xp: 30, text: "เรียน CSS Box Model, Flexbox, Grid และ Media Queries (รองรับจอมือถือ)" },
             { id: "w2_2", cat: "handson", skill: "js", xp: 40, text: "แต่งหน้า Profile Page จากสัปดาห์ที่ 1 ให้สวยและเปิดบนมือถือไม่เพี้ยน" },
-            { id: "w2_3", cat: "english", skill: "en", xp: 35, text: "พูดกับ AI Voice วันละ 10 นาที เล่ากิจวัตรทำงานที่โรงงาน (5 วัน)" },
+            { id: "w2_3", cat: "english", skill: "en", xp: 35, text: "พูดกับ AI Voice วันละ 10 นาที เล่ากิจวัตรการทำงานของตัวเอง (5 วัน)" },
             { id: "w2_4", cat: "coding", skill: "js", xp: 25, text: "ฝึก git init, add, commit, push ด้วยตัวเอง และเขียน Commit เป็นภาษาอังกฤษ" }
           ]
         },
@@ -55,21 +55,21 @@
           week: 3,
           title: "Tailwind CSS & UI แบบมืออาชีพ",
           boss: false,
-          prompt: "ช่วยปูพื้น Tailwind CSS เฉพาะคลาสที่ใช้บ่อย 80% (flex, grid, p/m, rounded, shadow, dark mode) แล้วพาฉันออกแบบหน้า Dashboard แสดงสถานะเครื่องจักร 4 เครื่อง",
+          prompt: "ช่วยปูพื้น Tailwind CSS เฉพาะคลาสที่ใช้บ่อย 80% (flex, grid, p/m, rounded, shadow, dark mode) แล้วพาฉันออกแบบหน้า Dashboard แสดงสถานะงาน 4 รายการ จากงานที่ฉันทำอยู่",
           tasks: [
             { id: "w3_1", cat: "coding", skill: "js", xp: 30, text: "ฝึกใช้ Tailwind CSS (Spacing, Colors, Flex/Grid, Cards, Buttons)" },
-            { id: "w3_2", cat: "handson", skill: "js", xp: 45, text: "สร้างหน้า Dashboard จำลองของโรงงาน (Static UI แสดงสถานะเครื่องจักร 4 เครื่อง)" },
+            { id: "w3_2", cat: "handson", skill: "js", xp: 45, text: "สร้างหน้า Dashboard จำลองจากงานของตัวเอง (Static UI แสดงสถานะงาน 4 รายการ)" },
             { id: "w3_3", cat: "english", skill: "en", xp: 35, text: "Shadowing คลิป Tech 5 วัน + อัดเสียงอธิบายหน้า Dashboard เป็นอังกฤษ 1 นาที" }
           ]
         },
         {
           week: 4,
-          title: "BOSS เดือนที่ 1: Engineering Utility & Profile Page",
+          title: "BOSS เดือนที่ 1: Portfolio & Reference Page",
           boss: true,
-          prompt: "ฉันพร้อมทำ Boss Project เดือนที่ 1 คือเว็บ Personal Portfolio + Engineering Reference Page ขึ้น GitHub Pages ช่วยรีวิวโครงสร้างไฟล์และตรวจโค้ดแบบ Senior Mentor ให้หน่อย",
+          prompt: "ฉันพร้อมทำ Boss Project เดือนที่ 1 คือเว็บ Personal Portfolio + Reference Page จากความรู้สายงานของฉัน ขึ้น GitHub Pages ช่วยรีวิวโครงสร้างไฟล์และตรวจโค้ดแบบ Senior Mentor ให้หน่อย",
           tasks: [
-            { id: "w4_1", cat: "boss", skill: "js", xp: 100, text: "สร้างเว็บ Personal Portfolio + Engineering Reference Page ออนไลน์บน GitHub Pages" },
-            { id: "w4_2", cat: "english", skill: "en", xp: 60, text: "อัดคลิปสั้น 1 นาที แนะนำตัวเองเป็นภาษาอังกฤษ (ชื่อ, เครื่องกล, งานปัจจุบัน, เป้าหมาย)" },
+            { id: "w4_1", cat: "boss", skill: "js", xp: 100, text: "สร้างเว็บ Personal Portfolio + Reference Page (ความรู้สายงานของตัวเอง) ออนไลน์บน GitHub Pages" },
+            { id: "w4_2", cat: "english", skill: "en", xp: 60, text: "อัดคลิปสั้น 1 นาที แนะนำตัวเองเป็นภาษาอังกฤษ (ชื่อ, พื้นฐานเดิม, งานปัจจุบัน, เป้าหมาย)" },
             { id: "w4_3", cat: "handson", skill: "js", xp: 25, text: "ทบทวนสิ่งที่ติดขัดในเดือนที่ 1 และจดสรุปในช่องบันทึกสัปดาห์นี้" }
           ]
         }
@@ -88,17 +88,17 @@
           tasks: [
             { id: "w5_1", cat: "coding", skill: "js", xp: 35, text: "เรียน let/const, Data Types, if/else, for loop, function และ Arrow Function" },
             { id: "w5_2", cat: "handson", skill: "js", xp: 45, text: "ทำโจทย์ JavaScript พื้นฐานด้วยตัวเองอย่างน้อย 15 ข้อ (คิดเองก่อน 10 นาที)" },
-            { id: "w5_3", cat: "english", skill: "en", xp: 35, text: "ฝึกพูดศัพท์วิศวกรรม/โค้ด + คุย AI Voice วันละ 10 นาที (5 วัน)" }
+            { id: "w5_3", cat: "english", skill: "en", xp: 35, text: "ฝึกพูดศัพท์สายงาน/โค้ด + คุย AI Voice วันละ 10 นาที (5 วัน)" }
           ]
         },
         {
           week: 6,
           title: "Array, Object & DOM Manipulation",
           boss: false,
-          prompt: "ช่วยสอน .map(), .filter(), .find(), .reduce() และ DOM addEventListener โดยยกตัวอย่างข้อมูลเครื่องจักรในโรงงาน แล้วให้โจทย์ฉันสร้างเครื่องคิดเลขแปลงหน่วยวิศวกรรมเอง",
+          prompt: "ช่วยสอน .map(), .filter(), .find(), .reduce() และ DOM addEventListener โดยยกตัวอย่างข้อมูลจากงานที่ฉันทำอยู่ แล้วให้โจทย์ฉันสร้างเครื่องคิดเลข/ตัวแปลงหน่วยที่ใช้ในงานเอง",
           tasks: [
             { id: "w6_1", cat: "coding", skill: "js", xp: 35, text: "เรียน Object, Array (.map, .filter, .find, .reduce) และ DOM Events" },
-            { id: "w6_2", cat: "handson", skill: "js", xp: 50, text: "สร้างเครื่องคิดเลขวิศวกรรม / แปลงหน่วย (mm↔inch, Tolerance, Torque) คำนวณสดบนเว็บ" },
+            { id: "w6_2", cat: "handson", skill: "js", xp: 50, text: "สร้างเครื่องคิดเลข / ตัวแปลงหน่วยที่ใช้ในงานของตัวเอง (เช่น mm↔inch, ค่าเงิน, เวลา) คำนวณสดบนเว็บ" },
             { id: "w6_3", cat: "english", skill: "en", xp: 35, text: "Shadowing 5 วัน + พูดอธิบายการทำงานของเครื่องคิดเลขเป็นภาษาอังกฤษ 1 นาที" }
           ]
         },
@@ -135,10 +135,10 @@
           week: 9,
           title: "React พื้นฐาน (Component, Props, State)",
           boss: false,
-          prompt: "ช่วยสอน React (Vite + JSX + Component + Props + useState) โดยเทียบกับ Vanilla JS ที่ฉันเพิ่งเรียน แล้วให้โจทย์แปลงเครื่องคิดเลขวิศวกรรมมาเป็น React",
+          prompt: "ช่วยสอน React (Vite + JSX + Component + Props + useState) โดยเทียบกับ Vanilla JS ที่ฉันเพิ่งเรียน แล้วให้โจทย์แปลงเครื่องคิดเลขจากเดือนที่ 2 มาเป็น React",
           tasks: [
             { id: "w9_1", cat: "coding", skill: "react", xp: 35, text: "ตั้งโปรเจค Vite + React และเข้าใจ JSX, Component, Props, useState" },
-            { id: "w9_2", cat: "handson", skill: "react", xp: 50, text: "แปลงเครื่องคิดเลขวิศวกรรมหรือ Checklist จากเดือนที่ 2 เป็น React Component" },
+            { id: "w9_2", cat: "handson", skill: "react", xp: 50, text: "แปลงเครื่องคิดเลขหรือ Checklist จากเดือนที่ 2 เป็น React Component" },
             { id: "w9_3", cat: "english", skill: "en", xp: 35, text: "อ่านเอกสาร react.dev ภาษาอังกฤษวันละ 1 หัวข้อ + Shadowing 5 วัน" }
           ]
         },
@@ -166,11 +166,11 @@
         },
         {
           week: 12,
-          title: "BOSS เดือนที่ 3: ระบบโรงงานเวอร์ชัน React + TypeScript",
+          title: "BOSS เดือนที่ 3: ระบบติดตามงานเวอร์ชัน React + TypeScript",
           boss: true,
           prompt: "ฉันจะสร้างระบบ Job Request / Check Sheet เวอร์ชัน React + TypeScript + Tailwind แบบแยก Component สะอาด ช่วยออกแบบโครงสร้างโฟลเดอร์และตรวจ Code Quality ให้หน่อย",
           tasks: [
-            { id: "w12_1", cat: "boss", skill: "react", xp: 120, text: "สร้างระบบโรงงานเวอร์ชัน React + TypeScript + Tailwind โครงสร้างสะอาดแยก Component ชัด" },
+            { id: "w12_1", cat: "boss", skill: "react", xp: 120, text: "สร้างระบบติดตามงาน (Dashboard + Check Sheet) เวอร์ชัน React + TypeScript + Tailwind โครงสร้างสะอาดแยก Component ชัด" },
             { id: "w12_2", cat: "handson", skill: "react", xp: 50, text: "ปิด AI แล้วเพิ่มฟีเจอร์ใหม่ 1 อย่างด้วยมือตัวเอง (เช่น ตัวกรองสถานะ + ช่องค้นหา)" },
             { id: "w12_3", cat: "english", skill: "en", xp: 60, text: "พูดสรุปโครงสร้างโปรเจค React + TypeScript เป็นภาษาอังกฤษ 2 นาที" }
           ]
@@ -186,10 +186,10 @@
           week: 13,
           title: "พื้นฐาน SQL & การออกแบบฐานข้อมูล",
           boss: false,
-          prompt: "ช่วยสอน Relational Database (PK, FK, 1-to-Many) และ SQL (SELECT, INSERT, UPDATE, DELETE, JOIN) พร้อมให้โจทย์ออกแบบตารางระบบแจ้งซ่อมโรงงาน",
+          prompt: "ช่วยสอน Relational Database (PK, FK, 1-to-Many) และ SQL (SELECT, INSERT, UPDATE, DELETE, JOIN) พร้อมให้โจทย์ออกแบบตารางระบบแจ้งปัญหา/ติดตามงาน",
           tasks: [
             { id: "w13_1", cat: "coding", skill: "react", xp: 40, text: "เรียน SQL พื้นฐาน (SELECT, WHERE, INSERT, UPDATE, DELETE, JOIN) จากแหล่งภาษาไทยด้านล่าง แล้วฝึกโจทย์ต่อใน SQLBolt" },
-            { id: "w13_2", cat: "handson", skill: "react", xp: 45, text: "ออกแบบ Database Schema ระบบแจ้งซ่อมโรงงาน (users, machines, tickets, check_logs)" },
+            { id: "w13_2", cat: "handson", skill: "react", xp: 45, text: "ออกแบบ Database Schema ระบบแจ้งปัญหา/ติดตามงาน (users, items, tickets, check_logs)" },
             { id: "w13_3", cat: "english", skill: "en", xp: 35, text: "ฝึกอ่านโจทย์ SQL เป็นภาษาอังกฤษ + คุย AI Voice วันละ 10 นาที (5 วัน)" }
           ]
         },
@@ -200,7 +200,7 @@
           prompt: "ช่วยไกด์การเชื่อมโปรเจค React+TS เข้ากับ Supabase (PostgreSQL) พร้อมสอนหลักการ Row-Level Security (RLS) แยกสิทธิ์ User กับ Admin แบบปลอดภัย",
           tasks: [
             { id: "w14_1", cat: "coding", skill: "react", xp: 40, text: "เชื่อมโปรเจค React+TS เข้ากับ Supabase (PostgreSQL จริง) ทำระบบ Login/Logout" },
-            { id: "w14_2", cat: "handson", skill: "react", xp: 50, text: "ตั้ง Row-Level Security (RLS) แยกสิทธิ์ User ทั่วไป vs Admin/Engineer จริง" },
+            { id: "w14_2", cat: "handson", skill: "react", xp: 50, text: "ตั้ง Row-Level Security (RLS) แยกสิทธิ์ User ทั่วไป vs Admin จริง" },
             { id: "w14_3", cat: "english", skill: "en", xp: 35, text: "Shadowing คลิปอธิบาย System Design ระดับเริ่มต้น 5 วัน" }
           ]
         },
@@ -221,7 +221,7 @@
           boss: true,
           prompt: "ช่วยทำ Security & Architecture Review ให้ Full-Stack App ของฉัน (React+TS+Supabase/API) ตรวจว่ามีช่องโหว่ API Key หรือสิทธิ์ RLS ตรงไหนบ้าง",
           tasks: [
-            { id: "w16_1", cat: "boss", skill: "react", xp: 130, text: "อัปเกรดระบบโรงงานเชื่อม PostgreSQL มี Login แยกสิทธิ์ บันทึก/แก้/ลบข้อมูลจริง" },
+            { id: "w16_1", cat: "boss", skill: "react", xp: 130, text: "อัปเกรดระบบติดตามงานเชื่อม PostgreSQL มี Login แยกสิทธิ์ บันทึก/แก้/ลบข้อมูลจริง" },
             { id: "w16_2", cat: "coding", skill: "react", xp: 40, text: "ตรวจ Security: ไม่มี secret key หลุดฝั่ง Frontend และ RLS/Rules แน่นหนา" },
             { id: "w16_3", cat: "english", skill: "en", xp: 60, text: "อัดคลิปอธิบาย Architecture (Frontend ↔ API ↔ DB) เป็นภาษาอังกฤษ 2 นาที" }
           ]
@@ -237,7 +237,7 @@
           week: 17,
           title: "เรียกใช้ LLM API & Structured Output",
           boss: false,
-          prompt: "ช่วยสอนวิธีเรียก Gemini API จากฝั่ง Backend อย่างปลอดภัย และบังคับ Structured JSON Output เพื่อทำฟีเจอร์สรุปรายงานปัญหาเครื่องจักรอัตโนมัติ",
+          prompt: "ช่วยสอนวิธีเรียก Gemini API จากฝั่ง Backend อย่างปลอดภัย และบังคับ Structured JSON Output เพื่อทำฟีเจอร์สรุปรายงานปัญหาอัตโนมัติ",
           tasks: [
             { id: "w17_1", cat: "coding", skill: "ai", xp: 45, text: "เรียนเรียก Gemini / OpenAI API จากฝั่ง Backend และบังคับ Structured JSON Output" },
             { id: "w17_2", cat: "handson", skill: "ai", xp: 55, text: "สร้างฟีเจอร์ AI สรุปใบแจ้งซ่อม/วิเคราะห์สาเหตุเบื้องต้นจากข้อความสั้นๆ ของช่าง" },
@@ -248,10 +248,10 @@
           week: 18,
           title: "RAG พื้นฐาน (AI ตอบจากคู่มือ SOP จริง)",
           boss: false,
-          prompt: "ช่วยอธิบายหลักการ RAG (Chunking, Embedding, Retrieval) แบบเข้าใจง่าย และไกด์การสร้างหน้าแชทถาม-ตอบจากไฟล์คู่มือเครื่องจักร/SOP โดยอ้างอิงแหล่งที่มา",
+          prompt: "ช่วยอธิบายหลักการ RAG (Chunking, Embedding, Retrieval) แบบเข้าใจง่าย และไกด์การสร้างหน้าแชทถาม-ตอบจากไฟล์คู่มือ/SOP ในงานของฉัน โดยอ้างอิงแหล่งที่มา",
           tasks: [
             { id: "w18_1", cat: "coding", skill: "ai", xp: 45, text: "เข้าใจแนวคิด RAG (Chunking, Embedding, Search) เพื่อลดอาการ AI ตอบมั่ว" },
-            { id: "w18_2", cat: "handson", skill: "ai", xp: 55, text: "สร้างหน้าแชทถาม-ตอบจากคู่มือ SOP/มาตรฐานเครื่องจักรจำลอง" },
+            { id: "w18_2", cat: "handson", skill: "ai", xp: 55, text: "สร้างหน้าแชทถาม-ตอบจากคู่มือ SOP/มาตรฐานงานจำลอง" },
             { id: "w18_3", cat: "english", skill: "en", xp: 40, text: "ฝึกพูดอธิบาย Business Impact ของฟีเจอร์ AI เป็นตัวเลขเป็นภาษาอังกฤษ" }
           ]
         },
@@ -268,7 +268,7 @@
         },
         {
           week: 20,
-          title: "BOSS เดือนที่ 5: Flagship AI-Powered Industrial Web App",
+          title: "BOSS เดือนที่ 5: Flagship AI-Powered Web App",
           boss: true,
           prompt: "ช่วยตรวจ Flagship Project ของฉันให้พร้อมโชว์สมัครงาน (Architecture, README อังกฤษ, Impact Metrics, Live Demo Checklist)",
           tasks: [
@@ -299,7 +299,7 @@
           week: 22,
           title: "Resume + LinkedIn สาย Tech/AI (ภาษาอังกฤษ)",
           boss: false,
-          prompt: "ช่วยแปลงประสบการณ์ Design Engineer (ออกแบบเครื่องกล) + โปรเจค Full-Stack/AI ของฉันให้เป็น Resume 1 หน้าภาษาอังกฤษแบบ ATS-friendly และร่าง Headline/About สำหรับ LinkedIn",
+          prompt: "ช่วยแปลงประสบการณ์งานเดิมของฉัน + โปรเจค Full-Stack/AI ของฉันให้เป็น Resume 1 หน้าภาษาอังกฤษแบบ ATS-friendly และร่าง Headline/About สำหรับ LinkedIn",
           tasks: [
             { id: "w22_1", cat: "handson", skill: "ai", xp: 50, text: "ทำ Resume 1 หน้าภาษาอังกฤษ (ATS-friendly) เน้นผลงานจริง + Tech Stack + ตัวเลข" },
             { id: "w22_2", cat: "handson", skill: "ai", xp: 40, text: "อัปเดต LinkedIn เป็นอังกฤษทั้งหมด และโพสต์แชร์โปรเจค Flagship พร้อมคลิป Demo" },
@@ -323,7 +323,7 @@
           boss: true,
           prompt: "ช่วยวางแผนกลยุทธ์การสมัครงาน Remote 20-30 บริษัท (วิธีคัดบริษัท, จดหมายแนะนำตัวสั้นๆ, วิธีติดตามผล และวิธีปรับปรุงหลังการสัมภาษณ์แต่ละรอบ)",
           tasks: [
-            { id: "w24_1", cat: "boss", skill: "ai", xp: 150, text: "คัดรายชื่อ 20–30 บริษัท Tech Remote (ไทย/เชียงใหม่/ต่างชาติ) และเริ่มส่งใบสมัครจริง" },
+            { id: "w24_1", cat: "boss", skill: "ai", xp: 150, text: "คัดรายชื่อ 20–30 บริษัท Tech Remote (ไทย/ต่างชาติ) และเริ่มส่งใบสมัครจริง" },
             { id: "w24_2", cat: "handson", skill: "ai", xp: 50, text: "สร้างตารางติดตามใบสมัครและจดทุกคำถามสัมภาษณ์เพื่ออัปเกรดตัวเองทุกสัปดาห์" },
             { id: "w24_3", cat: "english", skill: "en", xp: 70, text: "ประเมินผลครบ 6 เดือน ฉลองความก้าวหน้า และตั้งเป้าเฟสถัดไปสู่ 100K+" }
           ]
@@ -1646,15 +1646,24 @@
     }
     return aiReady;
   }
+  // The free Gemini quota is shared by the whole project, so only signed-in people use it.
+  // shortcut: a client-side check only (App Check stops other sites, not someone editing this page), add a server proxy if the quota is abused.
+  function requireSignIn() {
+    return connectCloud()
+      .then((c) => c.auth.authStateReady().then(() => c.auth.currentUser))
+      .then((user) => {
+        if (!user) throw new Error("signin-required");
+      });
+  }
   function tutorFor(w) {
     if (chats[w.week]) return Promise.resolve(chats[w.week]);
-    return loadAI().then(({ ai, aiMod }) => {
+    return requireSignIn().then(loadAI).then(({ ai, aiMod }) => {
       const model = aiMod.getGenerativeModel(ai, {
         model: TUTOR_MODEL,
         systemInstruction:
-          `คุณคือติวเตอร์เขียนโปรแกรมของผู้เรียนที่เป็นวิศวกรเครื่องกล กำลังเปลี่ยนสายไปเป็น Remote Full-Stack / AI Engineer ภายใน 6 เดือน ` +
+          `คุณคือติวเตอร์เขียนโปรแกรมของผู้เรียนที่กำลังเปลี่ยนสายไปเป็น Remote Full-Stack / AI Engineer ภายใน 6 เดือน ` +
           `ตอนนี้อยู่สัปดาห์ที่ ${w.week}: ${w.title} (เป้าหมายเดือนนี้: ${w.monthGoal}) ภารกิจสัปดาห์นี้: ${w.tasks.map((t) => t.text).join("; ")}. ` +
-          `ตอบเป็นภาษาไทย กระชับ ใช้ตัวอย่างจากงานโรงงานหรือวิศวกรรมเมื่อช่วยให้เข้าใจ ห้ามเฉลยโค้ดทั้งหมดในครั้งเดียว ให้ใบ้ทีละขั้นและถามกลับให้ผู้เรียนคิดเอง ` +
+          `ตอบเป็นภาษาไทย กระชับ ใช้ตัวอย่างจากชีวิตจริงหรืองานที่ผู้เรียนทำอยู่เมื่อช่วยให้เข้าใจ (ถามได้ถ้ายังไม่รู้ว่าเขาทำงานอะไร) ห้ามเฉลยโค้ดทั้งหมดในครั้งเดียว ให้ใบ้ทีละขั้นและถามกลับให้ผู้เรียนคิดเอง ` +
           `ถ้าผู้เรียนขอให้ทดสอบ ให้ถามทีละข้อและรอคำตอบก่อนเสมอ ถ้าตรวจโค้ด ให้ชี้ปัญหา 3 อันดับแรกพร้อมเหตุผล แล้วให้ผู้เรียนแก้เอง`
       });
       chats[w.week] = { chat: model.startChat(), log: [] };
@@ -1716,7 +1725,7 @@
       })
       .catch((err) => {
         const msg = String((err && (err.code || err.message)) || err);
-        const why = /Failed to fetch|NetworkError|dynamically imported/i.test(msg) ? "เชื่อมต่ออินเทอร์เน็ตไม่ได้ ตรวจเน็ตแล้วลองอีกครั้ง" : /overloaded/i.test(msg) ? "ระบบ AI ฟรีคนใช้เยอะอยู่ ลองใหม่อีกสักครู่" : /timeout/i.test(msg) ? "AI ตอบช้าเกินไป ลองถามใหม่อีกครั้ง" : /quota|429|exhausted/i.test(msg) ? "ใช้โควตาฟรีวันนี้หมดแล้ว ลองใหม่พรุ่งนี้" : /app-check|appCheck|recaptcha/i.test(msg) ? "ระบบป้องกันการใช้ผิด (App Check) ยังไม่ผ่าน ลองรีเฟรชหน้า" : "เรียก AI ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่";
+        const why = /signin-required/.test(msg) ? "AI Tutor ใช้ได้หลังเข้าสู่ระบบ Google: เปิดเมนูตั้งค่า แล้วกดเข้าสู่ระบบ" : /Failed to fetch|NetworkError|dynamically imported/i.test(msg) ? "เชื่อมต่ออินเทอร์เน็ตไม่ได้ ตรวจเน็ตแล้วลองอีกครั้ง" : /overloaded/i.test(msg) ? "ระบบ AI ฟรีคนใช้เยอะอยู่ ลองใหม่อีกสักครู่" : /timeout/i.test(msg) ? "AI ตอบช้าเกินไป ลองถามใหม่อีกครั้ง" : /quota|429|exhausted/i.test(msg) ? "ใช้โควตาฟรีวันนี้หมดแล้ว ลองใหม่พรุ่งนี้" : /app-check|appCheck|recaptcha/i.test(msg) ? "ระบบป้องกันการใช้ผิด (App Check) ยังไม่ผ่าน ลองรีเฟรชหน้า" : "เรียก AI ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่";
         const entry = chats[w.week] || (chats[w.week] = { chat: null, log: [] });
         if (entry.log.length && entry.log[entry.log.length - 1].who === "ai" && !entry.log[entry.log.length - 1].text) entry.log.pop();
         if (!entry.log.length || entry.log[entry.log.length - 1].who !== "me") entry.log.push({ who: "me", text, show });
