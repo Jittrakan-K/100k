@@ -14,10 +14,11 @@
     { level: 8, minXp: 3200, title: "100K Challenger" }
   ];
 
+  // Sized to fit 1 hour a day: 35 + 10 + 10 + 5 minutes.
   const DAILY_HABITS = [
-    { id: "code", label: "โค้ดเอง / แกะโค้ด (60 นาที)", xp: 15 },
-    { id: "shadow", label: "Shadowing อังกฤษออกเสียง (15 นาที)", xp: 15 },
-    { id: "voice", label: "พูดคุยกับ AI Voice (15 นาที)", xp: 15 },
+    { id: "code", label: "โค้ดเอง / แกะโค้ด (35 นาที)", xp: 15 },
+    { id: "shadow", label: "Shadowing อังกฤษออกเสียง (10 นาที)", xp: 15 },
+    { id: "voice", label: "พูดคุยกับ AI Voice (10 นาที)", xp: 15 },
     { id: "log", label: "สรุปสิ่งที่เรียนจากความจำ ไม่เปิดดู (5 นาที)", xp: 10 }
   ];
 
@@ -1039,11 +1040,11 @@
   // Counts down to a fixed end time (saved to localStorage), so a throttled
   // background tab, a locked phone or a reload doesn't make it drift or vanish.
   const TIMER_KEY = "roadmap_100k_timer_v1";
-  let timerDuration = 25 * 60;
+  let timerDuration = 35 * 60;
   let timerRemaining = timerDuration;
   let timerEndAt = 0;
   let timerInterval = null;
-  let timerModeLabel = "โค้ด 25 นาที";
+  let timerModeLabel = "โค้ด 35 นาที";
   let timerIsFocus = true;
 
   function formatTime(sec) {
@@ -1675,7 +1676,7 @@
     teach: (w) => `สอนหัวข้อ "${w.title}" แบบเข้าใจง่าย เริ่มจากภาพรวม แล้วให้โจทย์เล็กๆ ข้อแรกให้ฉันลองทำ`,
     quiz: (w) => `ทดสอบความเข้าใจฉันเรื่อง "${w.title}" 5 ข้อ ถามทีละข้อ รอฉันตอบก่อน แล้วค่อยบอกว่าถูกหรือผิดพร้อมอธิบายสั้นๆ ข้อท้ายๆ ให้เป็นโจทย์เขียนโค้ดหรือสถานการณ์จริง`,
     review: () => `ฉันจะวางโค้ดหรือลิงก์ GitHub ในข้อความถัดไป ช่วยรีวิวให้หน่อย บอกปัญหา 3 อันดับแรก จุดที่ดีแล้ว และสิ่งที่บริษัทจะดูตอนสัมภาษณ์`,
-    project: (w) => `ช่วยวางแผนโปรเจค "${w.title}" ให้หน่อย แตกเป็นขั้นเล็กๆ ที่ทำเสร็จได้ทีละ 1 ถึง 2 ชั่วโมง บอก feature ขั้นต่ำที่ต้องมี และโครง README ที่ทำให้ดูเป็นมืออาชีพ แต่ไม่ต้องเขียนโค้ดให้`
+    project: (w) => `ช่วยวางแผนโปรเจค "${w.title}" ให้หน่อย แตกเป็นขั้นเล็กๆ ที่ทำเสร็จได้ทีละ 30 ถึง 35 นาที (ฉันมีเวลาเรียนวันละ 1 ชั่วโมง) บอก feature ขั้นต่ำที่ต้องมี และโครง README ที่ทำให้ดูเป็นมืออาชีพ แต่ไม่ต้องเขียนโค้ดให้`
   };
   function drawLog(panel, entry) {
     const log = panel.querySelector(".tutor-log");
