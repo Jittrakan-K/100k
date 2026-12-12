@@ -26,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="tokens.css?v=20261210b" />
-  <link rel="stylesheet" href="base.css?v=20261210b" />
-  <link rel="stylesheet" href="styles.css?v=20261210b" />
+  <link rel="stylesheet" href="tokens.css?v=20261212a" />
+  <link rel="stylesheet" href="base.css?v=20261212a" />
+  <link rel="stylesheet" href="styles.css?v=20261212a" />
 </head>
 <body>
   <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
@@ -36,7 +36,7 @@
   <header class="bar">
     <div class="container bar-inner">
       <a class="wordmark" href="#today" aria-label="100K หน้าแรก"><span class="mark">100K</span></a>
-      <nav class="tabs" aria-label="หน้า"><a class="tab" href="#today" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>วันนี้</span></a><a class="tab" href="#week" data-view="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>สัปดาห์</span></a><a class="tab" href="#roadmap" data-view="roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c4 0 4-6 8-6s4-8 6-10"/><path d="M19 4v5M19 4h-4"/><circle cx="5" cy="20" r="1.5"/></svg><span>Roadmap</span></a><a class="tab" href="#help" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>ตัวช่วย</span></a></nav>
+      <nav class="tabs" aria-label="หน้า"><a class="tab" href="#today" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>วันนี้</span></a><a class="tab" href="#week" data-view="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>สัปดาห์</span></a><a class="tab" href="#roadmap" data-view="roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c4 0 4-6 8-6s4-8 6-10"/><path d="M19 4v5M19 4h-4"/><circle cx="5" cy="20" r="1.5"/></svg><span>Roadmap</span></a><a class="tab" href="#career" data-view="career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20h18"/></svg><span>เส้นทาง</span></a><a class="tab" href="#help" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>ตัวช่วย</span></a></nav>
       <details id="data-menu" class="menu">
         <summary class="btn btn-quiet" aria-label="ตั้งค่า"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span class="menu-label">ตั้งค่า</span></summary>
         <div class="menu-panel">
@@ -169,6 +169,38 @@
       </div>
     </section>
 
+    <!-- ===== เส้นทางอาชีพ ===== -->
+    <section id="view-career" class="view" data-view="career" aria-label="เส้นทาง" hidden>
+      <div class="card career" aria-labelledby="career-title">
+        <div class="card-head">
+          <div>
+            <h1 id="career-title" class="view-title">เส้นทางสู่เงินเดือน 100K</h1>
+            <p class="muted small">3 เฟส ใช้เวลา 3 ถึง 5 ปี โดยไม่ต้องย้ายเมือง: ทักษะ tech บวกพื้นฐานสายงานเดิม แล้วรับงานจากตลาดที่จ่ายสูงกว่า</p>
+          </div>
+        </div>
+        <ol id="career-steps" class="career-steps" aria-label="ระดับเงินเดือนแต่ละเฟส"></ol>
+        <ol id="career-list" class="roadmap-list"></ol>
+      </div>
+      <div class="grid-2">
+        <section class="card" aria-labelledby="rules-title">
+          <h2 id="rules-title">กฎเหล็ก 3 ข้อ</h2>
+          <ol class="methods methods-1">
+            <li><strong>อย่ารอขึ้นเงินเดือนปีละ 5 ถึง 7%</strong><span>เงินเดือนโตจากการเปลี่ยนระดับทักษะและเปลี่ยนตลาดนายจ้าง ทุก 1.5 ถึง 2 ปี</span></li>
+            <li><strong>มีหลักฐานที่จับต้องได้</strong><span>ลิงก์ GitHub คลิปเดโมระบบที่ใช้งานได้จริง และผลงานที่วัดเป็นตัวเลข ไม่ใช่แค่คำว่า "ทำเป็น" ในเรซูเม่</span></li>
+            <li><strong>รักษาสุขภาพและเงินให้ไม่สะดุด</strong><span>นี่คือมาราธอน 3 ถึง 5 ปี วันละชั่วโมงทุกวันไปได้ไกลกว่าอดนอนทำหนักแล้วหยุด</span></li>
+          </ol>
+        </section>
+        <section class="card" aria-labelledby="wins-title">
+          <h2 id="wins-title">สมุดผลงานเป็นตัวเลข</h2>
+          <p class="muted small">จดทุกครั้งที่ทำงานเสร็จ เอาไปใส่เรซูเม่และเล่าตอนสัมภาษณ์ ไม่ต้องใส่ข้อมูลลับของบริษัท</p>
+          <label class="note">
+            <span class="label">ผลงานของฉัน <span id="wins-status" class="note-status" aria-live="polite"></span></span>
+            <textarea id="wins-input" class="note-input" rows="6" placeholder="เช่น ออกแบบอุปกรณ์จับยึดใหม่ ลดเวลาประกอบจาก 12 เหลือ 8 นาที (33%)"></textarea>
+          </label>
+        </section>
+      </div>
+    </section>
+
     <!-- ===== ตัวช่วย ===== -->
     <section id="view-help" class="view" data-view="help" aria-label="ตัวช่วย" hidden>
     <section id="helpers" class="card helpers" aria-labelledby="helpers-title">
@@ -208,11 +240,11 @@
     <p class="muted small">AI Tutor ใช้ Gemini ผ่าน Firebase และป้องกันการใช้ผิดด้วย reCAPTCHA (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a>, <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a>) · ภาพประกอบวาดใหม่ในสไตล์ line spot illustration</p>
   </footer>
 
-  <nav class="bottom-tabs" aria-label="หน้า"><a class="tab" href="#today" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>วันนี้</span></a><a class="tab" href="#week" data-view="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>สัปดาห์</span></a><a class="tab" href="#roadmap" data-view="roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c4 0 4-6 8-6s4-8 6-10"/><path d="M19 4v5M19 4h-4"/><circle cx="5" cy="20" r="1.5"/></svg><span>Roadmap</span></a><a class="tab" href="#help" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>ตัวช่วย</span></a></nav>
+  <nav class="bottom-tabs" aria-label="หน้า"><a class="tab" href="#today" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>วันนี้</span></a><a class="tab" href="#week" data-view="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>สัปดาห์</span></a><a class="tab" href="#roadmap" data-view="roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c4 0 4-6 8-6s4-8 6-10"/><path d="M19 4v5M19 4h-4"/><circle cx="5" cy="20" r="1.5"/></svg><span>Roadmap</span></a><a class="tab" href="#career" data-view="career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20h18"/></svg><span>เส้นทาง</span></a><a class="tab" href="#help" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>ตัวช่วย</span></a></nav>
 
   <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
 
   <noscript><p class="container">หน้านี้ต้องเปิด JavaScript เพื่อเก็บความคืบหน้า</p></noscript>
-  <script src="app.js?v=20261210b"></script>
+  <script src="app.js?v=20261212a"></script>
 </body>
 </html>
