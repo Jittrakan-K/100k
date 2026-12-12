@@ -363,6 +363,59 @@
 
   const ALL_WEEKS = MONTHS.flatMap((m) => m.weeks.map((w) => ({ ...w, month: m.month, monthGoal: m.goal })));
   const ALL_TASKS = ALL_WEEKS.flatMap((w) => w.tasks);
+  // Career path to 100K in 3 phases. Ticks live in completedTasks under these ids (never rename them).
+  const CAREER = [
+    {
+      phase: 1,
+      title: "ปลดล็อกฐานแรก",
+      pay: "35–45K",
+      when: "6 ถึง 12 เดือน",
+      goal: "ย้ายไปงานที่ฐานเงินเดือนสูงกว่า พร้อมผลงานจริง 1 ชิ้นที่เอาไปโชว์ได้ รายได้เฟสนี้มาจากการย้ายงาน ไม่ใช่จากการรอขึ้นเงินเดือน",
+      tip: "มีวันละชั่วโมง ทำโปรเจคเดียวให้ใช้งานได้จริงดีกว่าทำหลายชิ้นครึ่งๆ กลางๆ",
+      items: [
+        { id: "p1_1", text: "เริ่มจดผลงานในงานปัจจุบันเป็นตัวเลขตั้งแต่วันนี้ ทุกโปรเจค (ลดเวลาได้กี่ %, ลดของเสียกี่ชิ้น, ประหยัดเงินเท่าไร) ในสมุดด้านล่าง" },
+        { id: "p1_2", text: "ฝึกพูดอังกฤษทุกวันวันละ 10 ถึง 15 นาที จนแนะนำตัวและเล่าโปรเจคของตัวเองเป็นภาษาอังกฤษได้ 2 นาที" },
+        { id: "p1_3", text: "ทำแผน 24 สัปดาห์ในเว็บนี้ให้ครบ (หน้า Roadmap)" },
+        { id: "p1_4", text: "ทำโปรเจคหลัก 1 ชิ้นที่แก้ปัญหาจากงานของคุณเอง ให้ใช้งานได้จริง: ฐานข้อมูลจริง แจ้งเตือนอัตโนมัติ และ README ภาษาอังกฤษพร้อมภาพหน้าจอ" },
+        { id: "p1_5", text: "เรซูเม่ภาษาอังกฤษ, LinkedIn และ GitHub พร้อม ใส่ผลงานเป็นตัวเลขและลิงก์โปรเจคหลัก" },
+        { id: "p1_6", text: "เริ่มส่งใบสมัครตั้งแต่เดือนที่ 4 ถึง 5 สัปดาห์ละอย่างน้อย 3 ที่ ไม่ต้องรอให้พร้อมทุกอย่าง" },
+        { id: "p1_7", text: "งานเสริม (ไม่บังคับ): รับงานเล็กจากทักษะเดิม เช่น เขียนแบบ ไว้ฝึกคุยกับลูกค้า แต่อย่าให้กินเวลาสร้างผลงาน tech" },
+        { id: "p1_8", text: "ได้งานใหม่ เงินเดือน 35–45K" }
+      ]
+    },
+    {
+      phase: 2,
+      title: "ข้ามเพดานตลาดในพื้นที่",
+      pay: "70–80K",
+      when: "ปีที่ 2 ถึง 3",
+      goal: "เปลี่ยนนายจ้างจากตลาดในพื้นที่ ไปเป็นบริษัทซอฟต์แวร์ บริษัท System Integrator หรือบริษัทต่างประเทศที่รับงาน remote",
+      tip: "จุดขายของคุณคือคนที่เข้าใจงานจริงในสายเดิม และเขียนซอฟต์แวร์มาแก้ปัญหานั้นได้",
+      items: [
+        { id: "p2_1", text: "เลือกตำแหน่งเป้าหมาย 1 สาย: Full-Stack Developer, Automation / Solutions Engineer, Manufacturing IT, IoT หรือ Data Engineer" },
+        { id: "p2_2", text: "ผลงานชิ้นที่ 2 และ 3 บน GitHub ตรงกับตำแหน่งเป้าหมาย (ต่อยอดโปรเจคหลัก หรือจากงานที่ทำอยู่)" },
+        { id: "p2_3", text: "ภาษาอังกฤษใช้งานได้คล่อง: ตอบคำถามเทคนิคและเขียนเอกสารได้ ไม่ต้องสำเนียงเป๊ะ" },
+        { id: "p2_4", text: "สัมภาษณ์งานเป็นภาษาอังกฤษจริงอย่างน้อย 5 ครั้ง แล้วจดคำถามที่ตอบไม่ได้ไว้ฝึกต่อ" },
+        { id: "p2_5", text: "ได้งานสาย tech หรือ remote เงินเดือน 70–80K" }
+      ]
+    },
+    {
+      phase: 3,
+      title: "แตะหลักแสน",
+      pay: "100K+",
+      when: "ปีที่ 3 ถึง 5",
+      goal: "ขึ้นระดับ Senior / Specialist หรือมีรายได้ 2 ทางที่มั่นคง แบบ A: งาน remote เต็มเวลาให้บริษัทต่างประเทศ ระดับ mid ถึง senior ราว $2,500–3,500 ต่อเดือน (85–120K) แบบ B: งาน remote 65–75K บวกงานเสริมเดือนละ 30–40K",
+      tip: "งานที่จ่ายเป็นดอลลาร์คือทางที่เร็วที่สุด ถ้าอยากอยู่ที่เดิมโดยไม่ต้องย้ายเมือง",
+      items: [
+        { id: "p3_1", text: "เลือกแบบ A (remote เต็มเวลา) หรือ B (remote บวกงานเสริม)" },
+        { id: "p3_2", text: "รับผิดชอบระบบทั้งก้อนได้เอง และสอนหรือรีวิวงานคนอื่นได้ (ระดับ Senior)" },
+        { id: "p3_3", text: "แบบ A: สมัครงานบริษัทต่างประเทศที่จ่ายเป็นดอลลาร์ หรือแบบ B: มีลูกค้างานเสริมประจำ 1 ถึง 2 ราย" },
+        { id: "p3_4", text: "รายได้รวมถึง 100K ต่อเดือน" }
+      ]
+    }
+  ];
+  const CAREER_ITEMS = CAREER.flatMap((p) => p.items);
+  console.assert(!CAREER_ITEMS.some((c) => ALL_TASKS.some((t) => t.id === c.id)), "career id clashes with a task id");
+
   const CATEGORY = { coding: "Coding", handson: "Hands-on", english: "English", boss: "Boss" };
   const FOCUS_XP = 15;
   const DAY_MS = 86400000;
@@ -1017,6 +1070,65 @@
     }).join("");
   }
 
+  // ---------- Career path (3 phases to 100K) ----------
+  const careerDone = (p) => p.items.filter((c) => state.completedTasks[c.id]).length;
+  function renderCareer() {
+    const list = $("career-list");
+    if (!list) return;
+    const nowIdx = CAREER.findIndex((p) => careerDone(p) < p.items.length);
+    $("career-steps").innerHTML = ['<li><span class="label">ตอนนี้</span><strong>20K</strong></li>']
+      .concat(CAREER.map((p, i) => `<li class="${i < nowIdx || nowIdx < 0 ? "done" : i === nowIdx ? "now" : ""}"><span class="label">เฟส ${p.phase} · ${esc(p.when)}</span><strong>${esc(p.pay)}</strong></li>`))
+      .join("");
+    list.innerHTML = "";
+    CAREER.forEach((p, i) => {
+      const st = i < nowIdx || nowIdx < 0 ? "done" : i === nowIdx ? "now" : "next";
+      const li = document.createElement("li");
+      li.className = `rm-month rm-${st}`;
+      li.innerHTML = `
+        <span class="rm-node" aria-hidden="true">${st === "now" ? AVATAR_SVG : ""}</span>
+        <div class="rm-body">
+          <p class="label">เฟส ${p.phase} · ${esc(p.when)} · ${careerDone(p)}/${p.items.length}${st === "now" ? " · คุณอยู่ตรงนี้" : ""}</p>
+          <h3>${esc(p.title)} <span class="pay">${esc(p.pay)}</span></h3>
+          <p class="goal">${esc(p.goal)}</p>
+          <p class="goal tip">${esc(p.tip)}</p>
+          <ul class="tasks"></ul>
+        </div>`;
+      const ul = li.querySelector(".tasks");
+      p.items.forEach((c) => {
+        const isDone = Boolean(state.completedTasks[c.id]);
+        const item = document.createElement("li");
+        item.className = "task" + (isDone ? " done" : "");
+        item.innerHTML = `<input type="checkbox" id="chk-${c.id}"${isDone ? " checked" : ""} /><label for="chk-${c.id}"><span class="task-text">${esc(c.text)}</span></label>`;
+        item.querySelector("input").addEventListener("change", (e) => {
+          if (e.target.checked) state.completedTasks[c.id] = true;
+          else delete state.completedTasks[c.id];
+          saveState();
+          if (e.target.checked) playTone(careerDone(p) === p.items.length ? "boss" : "check");
+          renderCareer();
+          const again = $(`chk-${c.id}`);
+          if (again) again.focus({ preventScroll: true });
+        });
+        ul.appendChild(item);
+      });
+      list.appendChild(li);
+    });
+    const wins = $("wins-input");
+    if (document.activeElement !== wins) wins.value = state.weekNotes.wins || "";
+  }
+  function initCareer() {
+    const wins = $("wins-input");
+    const status = $("wins-status");
+    let t = null;
+    wins.addEventListener("input", () => {
+      if (wins.value) state.weekNotes.wins = wins.value; // weekNotes already syncs and backs up any string key
+      else delete state.weekNotes.wins;
+      saveState();
+      clearTimeout(t);
+      status.textContent = "";
+      t = setTimeout(() => (status.textContent = "บันทึกแล้ว"), 600);
+    });
+  }
+
   function renderAll() {
     renderHUD();
     renderPath();
@@ -1025,6 +1137,7 @@
     renderHeatmap();
     renderRoadmap();
     renderReview();
+    renderCareer();
   }
 
   // Returns true (and redraws) if the date rolled over since the last draw.
@@ -1545,8 +1658,8 @@
   }
 
 
-  // ---------- Views (วันนี้ / สัปดาห์ / Roadmap / ตัวช่วย) ----------
-  const VIEWS = ["today", "week", "roadmap", "help"];
+  // ---------- Views (วันนี้ / สัปดาห์ / Roadmap / เส้นทาง / ตัวช่วย) ----------
+  const VIEWS = ["today", "week", "roadmap", "career", "help"];
   let currentView = "today";
   function showView(v) {
     if (!VIEWS.includes(v)) v = "today";
@@ -1591,7 +1704,7 @@
     const due = dueReviews();
     $("review-count").textContent = due.length ? `${due.length} ข้อ` : "";
     if (!due.length) {
-      const any = Object.keys(state.completedTasks).length;
+      const any = ALL_TASKS.some((t) => state.completedTasks[t.id]);
       box.innerHTML = `<img class="illo empty-illo" src="illo/review.svg" alt="" width="200" height="160" /><p class="empty">${any ? "ยังไม่มีเรื่องถึงรอบทวนวันนี้ เรื่องที่ติ๊กไว้จะกลับมาตามรอบ 1, 3, 7 และ 21 วัน" : "ติ๊กภารกิจในหน้าสัปดาห์ก่อน แล้วพรุ่งนี้มันจะกลับมาให้ทวนที่นี่"}</p>`;
       return;
     }
@@ -1800,6 +1913,7 @@
   lastRankLevel = computeMetrics().rank.level;
   selectedWeek = weekFromHash() || currentWeek() || 24;
   initControls();
+  initCareer();
   initTimer();
   renderAll();
   initSync();
